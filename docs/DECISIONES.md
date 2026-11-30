@@ -210,3 +210,7 @@ Valores aprobados por Julián; quedan por calibrar en bodystorming.
 - Las desapariciones y separaciones confirmadas se registran con la hora en que **empezaron**, para coincidir con el video.
 
 **Motivo:** tarea 6 del plan del 09-11: que reacomodar la mano no cuente como separación, porque eso contaminaría la comparación entre trabajo encajado y separado. Los valores son provisorios hasta probarlos con los tokens reales.
+
+### 2026-11-30 · Tokens fabricados: A equilátero, B isósceles
+**Decisión:** los tokens fabricados son un triángulo **equilátero (A)** y uno **isósceles (B)**, en vez del B escaleno (15 / 23,25 / 35 mm) de docs/TOKENS.md v1. Empiezan las pruebas con los tokens reales (tarea 7).
+**Motivo:** decisión de Julián en la fabricación. Pendiente: medir las distancias reales entre almohadillas para actualizar `tokenSidesMm` e `interlockedCentroidDistMm`, y verificar con el modo diagnóstico qué letra reconoce el sistema para B.
