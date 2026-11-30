@@ -16,6 +16,37 @@ static float toMm(float px) {
 	return px / (settings().pxPerCm / 10.0f);
 }
 
+// Calibración: lados de un trío en mm (ordenados) y su error contra cada token de tokenSidesMm.
+using Sides = std::array<float, 3>;
+static Sides sidesMm(const glm::vec2 & a, const glm::vec2 & b, const glm::vec2 & c) {
+	Sides s { toMm(glm::distance(a, b)), toMm(glm::distance(b, c)), toMm(glm::distance(c, a)) };
+	std::sort(s.begin(), s.end());
+	return s;
+}
+static float sqErr(const Sides & s, std::vector<float> t) {
+	std::sort(t.begin(), t.end());
+	float e = 0;
+	for (int i = 0; i < 3; ++i)
+		e += (s[i] - t[i]) * (s[i] - t[i]);
+	return e;
+}
+static std::string sidesText(const Sides & s) {
+	return dec(s[0]) + " / " + dec(s[1]) + " / " + dec(s[2]) + " mm";
+}
+// "A 0,4 mm | B 6,1 mm": error medio por lado contra cada token (el menor es al que más se parece).
+static std::string matchText(const Sides & s) {
+	std::string out;
+	std::string best;
+	float bestErr = FLT_MAX;
+	for (auto & [label, t] : settings().tokenSidesMm) {
+		if (t.size() != 3) continue;
+		float e = std::sqrt(sqErr(s, t) / 3.0f);
+		out += (out.empty() ? "" : " | ") + label + " " + dec(e) + " mm";
+		if (e < bestErr) bestErr = e, best = label;
+	}
+	return best.empty() ? "" : "se parece a " + best + "  (" + out + ")";
+}
+
 void Diagnostic::setup() {
 	ofAddListener(Events::token(), this, &Diagnostic::onToken);
 	resetCounters();
@@ -172,8 +203,55 @@ void Diagnostic::draw(const TokenTracker & tracker) const {
 		left.push_back("  " + t.label + " #" + ofToString(t.uid) + "  forma '" + std::string(1, t.rawLetter) + "'  "
 			+ ofToString(t.points.size()) + " pts  (" + dec(toMm(t.pos.x)) + "; " + dec(toMm(t.pos.y)) + ") mm"
 			+ (t.visible ? "" : "  [perdido " + ofToString(t.missingFrames) + " cuadros]"));
+		if (t.points.size() == 3) {
+			auto s = sidesMm(t.points[0], t.points[1], t.points[2]);
+			left.push_back("      lados " + sidesText(s) + "   " + matchText(s));
+		}
 	}
 	left.push_back("  Par encajado: " + std::string(pair ? "SI" : "no"));
+
+	// Calibración del par: con 6 contactos, el mejor reparto en dos tríos (como decodePair) y
+	// la distancia entre sus centros. Se muestra aunque el sistema no lo haya aceptado como par.
+	auto & tmpl = settings().tokenSidesMm;
+	if (contacts.size() == 6 && tmpl.size() == 2) {
+		auto first = tmpl.begin(), second = std::next(tmpl.begin());
+		float bestErr = FLT_MAX;
+		std::vector<int> bestT0, bestT1; // tríos asignados al primer y segundo token
+		for (int i = 1; i < 6; ++i) {
+			for (int j = i + 1; j < 6; ++j) {
+				std::vector<int> trio { 0, i, j }, rest;
+				for (int k = 1; k < 6; ++k)
+					if (k != i && k != j) rest.push_back(k);
+				auto s1 = sidesMm(contacts[trio[0]].pos, contacts[trio[1]].pos, contacts[trio[2]].pos);
+				auto s2 = sidesMm(contacts[rest[0]].pos, contacts[rest[1]].pos, contacts[rest[2]].pos);
+				float e1 = sqErr(s1, first->second) + sqErr(s2, second->second);
+				float e2 = sqErr(s2, first->second) + sqErr(s1, second->second);
+				if (e1 < bestErr) bestErr = e1, bestT0 = trio, bestT1 = rest;
+				if (e2 < bestErr) bestErr = e2, bestT0 = rest, bestT1 = trio;
+			}
+		}
+		auto center = [&](const std::vector<int> & idx) {
+			glm::vec2 c(0);
+			for (int k : idx)
+				c += contacts[k].pos;
+			return c / 3.0f;
+		};
+		auto trioSides = [&](const std::vector<int> & idx) {
+			return sidesMm(contacts[idx[0]].pos, contacts[idx[1]].pos, contacts[idx[2]].pos);
+		};
+		float rms = std::sqrt(bestErr / 6.0f);
+		float dist = toMm(glm::distance(center(bestT0), center(bestT1)));
+		auto & s = settings();
+		left.push_back("");
+		left.push_back("Calibracion del par (6 contactos):");
+		left.push_back("  " + first->first + ": lados " + sidesText(trioSides(bestT0)) + "   " + second->first + ": lados "
+			+ sidesText(trioSides(bestT1)));
+		left.push_back("  Error del reparto: " + dec(rms) + " mm  (limite pairFitTolMm " + dec(s.pairFitTolMm) + ") -> "
+			+ (rms <= s.pairFitTolMm ? "OK" : "NO reconoce los tokens"));
+		left.push_back("  Distancia entre centros: " + dec(dist) + " mm  (esperada interlockedCentroidDistMm "
+			+ dec(s.interlockedCentroidDistMm) + " +/- " + dec(s.interlockedTolMm) + ") -> "
+			+ (std::fabs(dist - s.interlockedCentroidDistMm) < s.interlockedTolMm ? "encajados" : "NO encajados"));
+	}
 	left.push_back("");
 	left.push_back("Contactos (posicion desde la esquina superior izquierda):");
 	if (contacts.empty()) left.push_back("  (ninguno)");

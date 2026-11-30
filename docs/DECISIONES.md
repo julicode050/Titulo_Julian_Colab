@@ -214,3 +214,11 @@ Valores aprobados por Julián; quedan por calibrar en bodystorming.
 ### 2026-11-30 · Tokens fabricados: A equilátero, B isósceles
 **Decisión:** los tokens fabricados son un triángulo **equilátero (A)** y uno **isósceles (B)**, en vez del B escaleno (15 / 23,25 / 35 mm) de docs/TOKENS.md v1. Empiezan las pruebas con los tokens reales (tarea 7).
 **Motivo:** decisión de Julián en la fabricación. Pendiente: medir las distancias reales entre almohadillas para actualizar `tokenSidesMm` e `interlockedCentroidDistMm`, y verificar con el modo diagnóstico qué letra reconoce el sistema para B.
+
+### 2026-11-30 · Modo diagnóstico con datos de calibración de los tokens
+**Decisión:** el modo diagnóstico (P) muestra, bajo cada token, sus 3 lados en mm y a qué token se parece (error en mm contra A y contra B, según `tokenSidesMm`). Con exactamente 6 contactos muestra el mejor reparto en A y B, su error frente a `pairFitTolMm` y la distancia entre los dos centros frente a `interlockedCentroidDistMm` ± `interlockedTolMm`; se muestra aunque el sistema no reconozca el par, para poder calibrar. No cambia la detección.
+**Motivo:** los tokens fabricados (A casi equilátero, B isósceles, encajan uno al lado del otro) no coinciden con el diseño v1; hay que medir sus valores reales en la mesa antes de ponerlos en `settings.json`.
+
+### 2026-11-30 · Identificar un token solo por sus lados: en espera
+**Decisión:** no se implementa por ahora. Se propuso reconocer A y B (cuando están solos) comparando sus lados con `tokenSidesMm`, en vez de la letra del núcleo antiguo, porque A fabricado es casi equilátero (lados 23,6 / 23,6 / 26 mm) y el núcleo lo llama equilátero solo si sus lados difieren menos de ~3,7 mm.
+**Motivo:** Julián no está seguro de que sea el cambio correcto. Se decide con los datos del modo diagnóstico: si A se lee como B, se retoma.
