@@ -54,7 +54,7 @@ All values are in `bin/data/settings.json` and can be changed without recompilin
 
 ## 5. Documentation
 - [ ] More bodystorming, and **photos for the final report**.
-- [ ] Claude: update [docs/TOKENS.md](docs/TOKENS.md) with the fabricated geometry (A ≈ 26.8 / 28.9 / 30.6 mm, B ≈ 19.4 / 20.5 / 33.5 mm, centres 59.6 mm apart when interlocked).
+- [x] Claude: update [docs/TOKENS.md](docs/TOKENS.md) with the fabricated geometry (done 2026-12-01, version 2).
 - [ ] Claude: progress report when Julián asks.
 
 ## 6. Later / ideas

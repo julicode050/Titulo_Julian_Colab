@@ -1,69 +1,66 @@
 # Especificación de los tokens A y B (Mecánica B)
 
-**Versión:** 1 · **Fecha:** 2026-10-15 · **Estado:** diseñados, no fabricados.
-**Fuente:** planos de Julián en Fusion (tokens A y B, y su posición al encajar).
+**Versión:** 2 · **Fecha:** 2026-12-01 · **Estado:** fabricados, finalizados y validados en la mesa.
+**Fuentes:** planos de Julián (`docs/tokens/token final 28.6x1.8 v4 Dibujo.pdf` y `.dxf`) y mediciones en el modo diagnóstico (30-11 y 01-12-2026). Las fotos de las pruebas están en `docs/tokens/fotos/`, solo en el computador (excluidas de Git).
 
-Dos tokens pasivos, uno por persona. Cada uno toca la pantalla con 3 almohadillas conductoras. Al encajarse, sus patrones se superponen y los 6 puntos quedan en un arreglo aproximadamente circular. Así el par unido ocupa casi la misma superficie que un token solo.
+Dos tokens pasivos, uno por persona. Cada uno toca la pantalla con **3 almohadillas conductoras**. Los tokens **encajan uno al lado del otro**, con sus centros a unos 6 cm. Encajados, el programa los reconoce como un par unido. Separados, reconoce a cada uno por las medidas de su triángulo.
+
+Todas las medidas de esta página son **las que lee la pantalla** (centro a centro de cada contacto). Son las que usa el programa, y difieren algunos milímetros de las cotas del plano.
+
+## Token A: triángulo casi equilátero
+- Lados medidos: **26,8 / 28,9 / 30,6 mm** (10 lecturas, ± 1 mm).
+- Según el plano: ≈ 23,6 / 23,6 / 26,0 mm (estimado de capturas, ± 1 mm).
+- El clasificador por forma suele leerlo como 'A', pero a veces como 'C'. Por eso el programa identifica los tokens **por las medidas de sus lados**, no por la letra (ver abajo).
+
+## Token B: triángulo isósceles
+- Lados medidos: **19,4 / 20,5 / 33,5 mm**.
+- Según el plano: ≈ 17,0 / 17,0 / 28,7 mm.
+- Originalmente tenía **4 almohadillas**. La del medio, en el eje central y del lado de la pestaña, se **quitó físicamente** el 01-12-2026: con 4, el par sumaba 7 contactos y no se reconocía. Se descartó ignorarla por software.
 
 ## Almohadillas
-- Diámetro: **5 mm** (las 6).
-
-## Coordenadas (mm)
-Los centros de las almohadillas se dan con el par **encajado**, con origen en el punto de abajo de A. El eje X va hacia la derecha y el eje Y hacia arriba.
-
-| Punto | X | Y | Token |
-|---|---|---|---|
-| A1 | 0,00 | 0,00 | A (abajo) |
-| A2 | 0,00 | 30,00 | A (arriba) |
-| A3 | 25,98 | 15,00 | A (derecha) |
-| B1 | −11,51 | 25,68 | B (izquierda) |
-| B2 | 10,50 | 33,18 | B (arriba) |
-| B3 | 23,49 | 25,68 | B (derecha) |
-
-## Token A: triángulo equilátero
-- Lados: **30 / 30 / 30 mm**.
-- El clasificador del programa lo lee como **'A'**.
-
-## Token B: triángulo escaleno
-- Lados: B1–B3 = **35,00 mm** (horizontal), B2–B3 = **15,00 mm**, B1–B2 = **23,25 mm** (este último resulta de las otras restricciones).
-- Ángulos: 18,8° en B1, 131,2° en B2 y 30,0° en B3.
-- El clasificador lo lee como **'E'** (escaleno). Para que el programa lo reconozca como B, hay que agregar la letra E al token B en `settings.json` (`deteccion.tokenLetters`).
-
-## Cómo se definen en el plano
-- **A:** equilátero de 30 mm, con un lado vertical (A1–A2).
-- **B respecto de A:**
-  - el lado B2–B3 (15 mm) es **paralelo** al lado A2–A3;
-  - está **desplazado 8 mm** hacia afuera de él;
-  - y está **centrado** en él (la perpendicular desde el punto medio de B2–B3 cae en el punto medio de A2–A3).
-- **B1:** está a la misma altura que B3, a **35 mm** hacia la izquierda. Así queda a 12,299 mm de A2 (cota de referencia).
+- Las que fallaban (una de la base de B y una de A cercana a B) se **agrandaron** el 01-12-2026 porque eran demasiado pequeñas. Desde entonces los contactos se leen estables, según Julián. El diámetro final no está medido.
 
 ## Par encajado
-- **Huella** de los 6 puntos, con almohadillas: **42,5 × 38,2 mm**.
-- **Separaciones más chicas** (centro a centro / borde a borde):
+Medidas con los tokens bien encajados (7 lecturas el 01-12, con las 6 almohadillas leídas):
 
-  | Par | Centro a centro | Borde a borde |
-  |---|---|---|
-  | A2–B2 | 10,97 mm | 5,97 mm |
-  | A3–B3 | 10,97 mm | 5,97 mm |
-  | A2–B1 | 12,30 mm | 7,30 mm |
+| Medida | Valor | Tolerancia en el programa |
+|---|---|---|
+| Distancia entre el centro de A y el centro de B | **59,6 mm** (58,5–60,3) | ± 2 mm |
+| Distancias del centro de A a las 3 almohadillas de B | **58,3 / 59,0 / 66,6 mm** | ± 2,5 mm |
+| Almohadillas más cercanas entre A y B | ≈ 46–50 mm | — |
 
-  La primera versión del diseño tenía B1 a 30 mm de B3, y A2–B1 quedaba a solo 7,8 mm. Julián alejó B1 a 35 mm para ir a la segura.
-- **Centros de los triángulos al encajar:** A en (8,66; 15,00), B en (7,49; 28,18). Están a 13,2 mm de distancia.
+Las posiciones mal encajadas (lado a lado, en diagonal, más separados) dieron entre 45 y 72 mm entre centros, y el programa las rechazó en todas las fotos.
 
-## Análisis de reconocimiento (hecho en el computador, 2026-10-15)
-- **Por separado:** A se lee como 'A' y B como 'E'.
-- **Encajados:** la pantalla ve un solo grupo de 6 puntos. Para saber qué punto es de cada token, se prueban los 10 repartos posibles en dos tríos y se elige el que mejor calza con las medidas conocidas de A y B. Simulando error de posición en cada punto (impresión + ruido de la pantalla), la identificación correcta fue:
+### Posición aproximada de las almohadillas (mm, par encajado)
+Origen en una almohadilla de A; eje X hacia la derecha y eje Y hacia abajo, como en la pantalla. Reconstruidas de las fotos del diagnóstico; son las que usa el simulador.
 
-  | Error por punto | 0,5 mm | 1,0 mm | 1,5 mm | 2,0 mm |
-  |---|---|---|---|---|
-  | Identificación correcta | 100 % | 99,8 % | 96,4 % | 84,6 % |
+| Punto | X | Y |
+|---|---|---|
+| A1 | 0,0 | 0,0 |
+| A2 | 25,1 | −17,2 |
+| A3 | −0,4 | −28,8 |
+| B1 | 45,3 | 40,7 |
+| B2 | 24,9 | 40,6 |
+| B3 | 53,6 | 23,3 |
 
-- **Importante:** el código actual **no** usa este método. Hoy divide el grupo de 6 puntos por cercanía espacial, lo que con puntos intercalados mezclaría los de A y B. Hay que implementar el calce de medidas en `TokenTracker` (ver `PENDING.md`).
-- **"Encajados" vs. "muy cerca":** con el reparto correcto, el programa puede comprobar que los 6 puntos forman la configuración encajada de esta tabla y no dos tokens que solo están cerca. Esto resuelve una limitación abierta desde el inicio del proyecto.
-- **Umbral de agrupación:** la mayor distancia dentro de un token es 35 mm (128 px), menor que el umbral actual de 150 px, así que cada token se sigue agrupando bien.
+## Cómo los reconoce el programa
+1. **Agrupación:** los contactos a menos de 220 px (≈ 60 mm) se juntan en un grupo (`clusterThresholdPx`). Como los tokens encajados tienen sus almohadillas a 46–50 mm, el par forma un solo grupo de 6 contactos.
+2. **Token solo (grupo de 3):** se comparan sus lados con los de A y B (`tokenSidesMm`). Se asigna el que calce con menos de 3,5 mm de error (`singleFitTolMm`). Si ninguno calza, se usa la letra del clasificador por forma como respaldo.
+3. **Par (grupo de 6):** se prueban los 10 repartos posibles en dos tríos y se elige el que mejor calza con A y B (error ≤ 2,5 mm, `pairFitTolMm`). Cuenta como **encajado** solo si además se cumplen las dos medidas de la tabla del par. Si no, son dos tokens que solo están cerca. Ya no hay unión por proximidad (`proximityJoinFallback` = false, `joinDistanceCm` = 0).
+4. **Pérdidas breves:** un token puede desaparecer hasta 0,5 s y el par desencajarse hasta 0,75 s sin que cuente como retiro o separación.
 
-## Pruebas físicas pendientes (con probetas, antes de fabricar)
-Con la app abierta y el panel de debug (tecla D), revisar "Contactos" y que se mantenga estable al mover y girar las probetas.
-1. **Separación mínima:** dos almohadillas de Ø5 mm a **11 mm** entre centros. Es la separación más chica del par encajado. La pantalla debe contar 2 contactos, no 1.
-2. **Tamaño de almohadilla:** que una almohadilla de Ø5 mm se registre de forma estable como contacto.
-3. **Token A y token B por separado:** que el debug muestre 3 puntos y la forma esperada ('A' y 'E').
+Todos estos valores están en `bin/data/settings.json` → `deteccion`.
+
+## Resultados en la mesa
+- **30-11-2026 (primera prueba):** A se confundía a veces con B por ser casi equilátero, lo que se resolvió identificando por lados. B con 4 almohadillas no se reconocía. Con el respaldo antiguo, cualquier grupo de 6 o más contactos contaba como unido, incluso mal encajado.
+- **01-12-2026 (segunda prueba, 31 fotos, B con 3 almohadillas):** la identificación por lados acertó siempre (error de A 0,3–1,8 mm; de B 0,6–1,6 mm). El par se reconoció en todas las fotos con las 6 almohadillas leídas y se rechazaron todas las posiciones mal encajadas. El problema principal fueron almohadillas que se perdían (A incompleto en 8 de 31 fotos, B en 6), lo que llevó a agrandarlas.
+- **01-12-2026 (después de agrandarlas):** según Julián, los contactos se leen estables, el par se reconoce bien, no hubo separaciones falsas y se jugaron los tres juegos con dos personas y el modo ancla.
+
+## Limitaciones conocidas
+- **Aislamiento eléctrico:** cada token solo se registra mientras su dueño lo toca. Si alguien suelta su token estando encajados, se registra una separación aunque sigan unidos.
+- **Dedos cerca:** un dedo a menos de ~6 cm de un token se suma a su grupo, y el token no se reconoce mientras esté ahí.
+- **Lecturas sin explicar:** en tres fotos con los tokens encajados aparecieron 6 contactos a 9–10 mm entre sí, que no corresponden a ningún token.
+- **Rotación:** el programa no distingue giros de A en pasos de 120° (es casi equilátero).
+
+## Historia
+- **Versión 1 (15-10-2026):** diseño previo a la fabricación. A equilátero de 30 mm y B escaleno (35 / 15 / 23,25 mm) que encajaban superpuestos, con los 6 puntos intercalados en un arreglo circular de 42,5 × 38,2 mm y los centros a 13,2 mm. Al fabricarlos, el diseño cambió a A casi equilátero y B isósceles, encajados lado a lado. La versión 1 completa está en el historial de Git.
