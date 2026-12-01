@@ -61,7 +61,7 @@ All values below live in `bin/data/settings.json` and can be changed without rec
 - [ ] Single-node spacing 6 / 14 / 24 cm, balanced (each twice) and shuffled with a **fixed seed**. If 4 nodes don't fit at a cycle's spacing (always the case at 24 cm), fewer nodes are used; the spacing is never shrunk. Single nodes stay ≥ 7 cm from the double node (`centerClearCm`).
 - [ ] Activation radius 3.5 cm; fill drains at 0.25/s when the token leaves. A joined pair can also activate single nodes. Completed nodes don't respawn within a cycle.
 - [ ] Calibrate in bodystorming whether 20 s per cycle really makes splitting up necessary, and the double node's value (3).
-- [ ] **Changed 2026-12-01 (later):** 4–5 single nodes requested, 18 s rounds, double node respawns 1 s after completion. Actually placed: 5 at 6 cm, 4 at 14 cm, 3 at 24 cm (regular-polygon layout). Julián to decide whether to change the layout so more fit at 14/24 cm.
+- [ ] **Changed 2026-12-01 (later):** 4–5 single nodes requested, 18 s rounds, double node respawns 1 s after completion. Actually placed: 5 at 6 cm, 4 at 14 cm, 3 at 24 cm (regular-polygon layout). Julián tests first with the current layout; the "chain" layout (each node at the round's distance from the previous, none closer than that to another) is on hold until he asks for it.
 - [ ] **Changed 2026-12-01:** single node 3.5 s with one token, **1.5 s joined** (`joinedFillSec`). Check at the table that the difference is noticeable and splitting still pays off with far nodes.
 - [ ] **Spacing and node count aren't independent:** at 24 cm there are always 3 single nodes (4 don't fit), while at 6 and 14 cm there can be 4. Keep this in mind when analysing far-spacing cycles. (Report 2026-11-10.)
 
