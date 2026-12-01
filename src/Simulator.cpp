@@ -1,5 +1,6 @@
 #include "Simulator.h"
 #include "Settings.h"
+#include "Anchors.h"
 
 // Tokens fabricados (A casi equilátero, B isósceles de 3 almohadillas): centros de los contactos en mm
 // con el par encajado, tal como los midió la pantalla en la mesa (modo diagnóstico, 2026-11-30).
@@ -101,12 +102,25 @@ std::vector<ofVec2f> Simulator::getPoints() const {
 		auto p = shapePoints(t);
 		pts.insert(pts.end(), p.begin(), p.end());
 	}
+	// Un dedo simulado en cada ancla sostenida
+	for (auto & z : Anchors::layout())
+		if (heldAnchors.count(z.label)) pts.emplace_back(z.center.x, z.center.y);
 	return pts;
 }
 
 bool Simulator::mousePressed(int x, int y) {
 	if (!active) return false;
 	glm::vec2 m(x, y);
+	// Clic en un ancla: la sostiene o la suelta (con el mouse no se pueden mantener dos a la vez)
+	if (settings().ancla.modoAncla)
+		for (auto & z : Anchors::layout())
+			if (glm::distance(m, z.center) < z.radius) {
+				if (heldAnchors.count(z.label))
+					heldAnchors.erase(z.label);
+				else
+					heldAnchors.insert(z.label);
+				return true;
+			}
 	float grab = settings().cm(2.5f);
 	for (int i = 0; i < 2; ++i) {
 		if (tokens[i].present && glm::distance(m, tokens[i].pos) < grab) {
@@ -178,7 +192,7 @@ void Simulator::draw() const {
 	}
 	ofSetColor(255, 255, 255, 200);
 	ofDrawBitmapString(std::string("SIMULADOR (") + (newTokens ? "tokens fabricados" : "tokens actuales")
-			+ ")  arrastrar: mover | J: unir/separar | T: tokens nuevos/actuales | Z/X: poner/quitar A/B | Q/E: rotar | S: apagar",
+			+ ")  arrastrar: mover | J: unir/separar | T: tokens nuevos/actuales | Z/X: poner/quitar A/B | Q/E: rotar | clic en ancla: tocar/soltar | S: apagar",
 		20, ofGetHeight() - 20);
 	ofPopStyle();
 }

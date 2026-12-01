@@ -296,13 +296,30 @@ void TokenTracker::updatePairs() {
 		for (int j = i + 1; j < (int)tokens.size(); ++j) {
 			auto & a = tokens[i];
 			auto & b = tokens[j];
+			auto key = std::make_pair(std::min(a.uid, b.uid), std::max(a.uid, b.uid));
+
+			// Modo ancla: sin las dos anclas tocadas no hay par. Si estaban unidos, la separación se
+			// confirma de inmediato (la tolerancia del ancla ya pasó) con la hora en que empezó el suelte.
+			if (gate && !(isActive(a) && isActive(b))) {
+				auto it = pairs.find(key);
+				if (it != pairs.end()) {
+					if (it->second.joined) {
+						float since = ofGetElapsedTimef();
+						for (auto * t : { &a, &b })
+							if (!isActive(*t) && releasedAt.count(t->label)) since = std::min(since, releasedAt.at(t->label));
+						emit(TokenEventArgs::SEPARATED, a, &b, since);
+					}
+					it->second = PairState();
+				}
+				continue;
+			}
+
 			// Si uno está oculto (gracia), su estado de unión se congela.
 			if (!a.visible || !b.visible) continue;
 
 			bool raw = (a.mergeId >= 0 && a.mergeId == b.mergeId)
 				|| (joinDist > 0 && glm::distance(a.pos, b.pos) < joinDist);
 
-			auto key = std::make_pair(std::min(a.uid, b.uid), std::max(a.uid, b.uid));
 			auto & st = pairs[key];
 			if (!st.joined) {
 				// Unión: se confirma tras unos frames seguidos encajados.
@@ -360,6 +377,25 @@ void TokenTracker::update(const std::vector<ofVec2f> & pts) {
 	matchObservations(obs);
 	updatePairs();
 	rebuildGroups();
+
+	// Vista para los juegos: los tokens inactivos (ancla sin tocar) se quitan, así cada juego
+	// los trata igual que a un token retirado, sin cambiar su código.
+	if (gate) {
+		view = std::make_shared<TokenTracker>(*this);
+		view->view.reset();
+		view->gate = false;
+		auto & vt = view->tokens;
+		vt.erase(std::remove_if(vt.begin(), vt.end(), [&](const TrackedToken & t) { return !isActive(t); }), vt.end());
+		view->rebuildGroups();
+	} else {
+		view.reset();
+	}
+}
+
+void TokenTracker::setGate(bool enabled, const std::set<std::string> & active, const std::map<std::string, float> & released) {
+	gate = enabled;
+	activeLabels = active;
+	releasedAt = released;
 }
 
 const TokenTracker::TrackedToken * TokenTracker::findToken(int uid) const {

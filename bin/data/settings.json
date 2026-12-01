@@ -1,4 +1,21 @@
 {
+    "ancla": {
+        "clearanceCm": 6.0,
+        "modo_ancla": true,
+        "releaseToleranceSec": 0.5,
+        "zonas": {
+            "A": {
+                "radiusCm": 3.0,
+                "xCm": 4.0,
+                "yCm": -4.0
+            },
+            "B": {
+                "radiusCm": 3.0,
+                "xCm": -4.0,
+                "yCm": -4.0
+            }
+        }
+    },
     "deteccion": {
         "clusterThresholdPx": 220.0,
         "interlockedCentroidDistMm": 59.6,

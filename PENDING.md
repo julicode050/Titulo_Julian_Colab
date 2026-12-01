@@ -169,4 +169,9 @@ Most urgent first. Everything on branch `tokens-v1` (`git pull` first, then `mak
 - [ ] Measure the enlarged contacts in diagnostic mode: "Contactos ahora" must stay fixed with the tokens still (no photos after the fix yet).
 - [ ] Play Ensamblaje with the real tokens under the new rule (joined can fix several pieces), then Resonancia and Marea full games, then Modo testeo with a test code.
 - [ ] All table games so far were played by **one person holding both tokens**; test with two people.
-- [ ] 💡 Idea on hold (Julián, 2026-12-01): **"modo ancla"** — each token only active while someone touches a fixed screen zone linked to it, so each token needs a different person. Not implemented.
+- [x] **Modo ancla implemented (2026-12-01, simulator only).** Anchors A (bottom-left) and B (bottom-right), 3 cm radius; on by default; **K** toggles it.
+- [ ] Test the anchors at the table:
+  - check that the screen accepts 8+ simultaneous contacts (pair + 2 anchors + stray fingers); the diagnostic shows "Contactos totales en pantalla";
+  - check that the anchor positions are reachable and comfortable for two people;
+  - check that resting a palm on an anchor doesn't leak contacts outside it, closer than 6 cm to a token.
+- [ ] Julián (outside the code): rewrite spec 3.3 of the thesis (with anchors on, the software, not the token's shape, prevents one-person use; the physical interlock sustains codependence) and add the 4 new events to `Planilla_analisis_sesiones.xlsx`.

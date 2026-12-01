@@ -8,7 +8,8 @@
 // No hace falta tocar el tracker ni los minijuegos.
 
 struct TokenEventArgs {
-	enum Type { ADDED, REMOVED, JOINED, SEPARATED };
+	// ANCHOR_*: modo ancla (labelA = token del ancla; MODE_ON/OFF sin token)
+	enum Type { ADDED, REMOVED, JOINED, SEPARATED, ANCHOR_TOUCHED, ANCHOR_RELEASED, ANCHOR_MODE_ON, ANCHOR_MODE_OFF };
 	Type type;
 	int uidA = -1; // token principal
 	int uidB = -1; // segundo token (solo JOINED / SEPARATED)

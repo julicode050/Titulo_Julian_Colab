@@ -1,4 +1,5 @@
 #pragma once
+#include "Anchors.h"
 #include "Events.h"
 #include "TokenTracker.h"
 #include "ofMain.h"
@@ -15,7 +16,7 @@ public:
 	void setup();
 	void exit();
 	void update(const std::vector<ofVec2f> & pts);
-	void draw(const TokenTracker & tracker) const;
+	void draw(const TokenTracker & tracker, const Anchors & anchors) const;
 	void resetCounters();
 
 private:

@@ -1,4 +1,5 @@
 #pragma once
+#include <set>
 #include "ofMain.h"
 
 // Simulador de escritorio: dos tokens virtuales que se arrastran con el mouse.
@@ -38,6 +39,7 @@ private:
 	void applyJoin();
 
 	SimToken tokens[2];
+	std::set<std::string> heldAnchors; // anclas "tocadas" con un clic (modo ancla)
 	bool joined = false;
 	bool newTokens = true; // true: tokens fabricados (A + B isósceles); false: tokens anteriores
 	int dragging = -1;

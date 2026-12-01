@@ -81,6 +81,10 @@ void Diagnostic::onToken(TokenEventArgs & e) {
 	case TokenEventArgs::REMOVED: log("TOKEN " + a + " desaparece"); break;
 	case TokenEventArgs::JOINED: log("UNION " + a + " + " + b); break;
 	case TokenEventArgs::SEPARATED: log("SEPARACION " + a + " / " + b); break;
+	case TokenEventArgs::ANCHOR_TOUCHED: log("ANCLA " + e.labelA + " tocada"); break;
+	case TokenEventArgs::ANCHOR_RELEASED: log("ANCLA " + e.labelA + " soltada"); break;
+	case TokenEventArgs::ANCHOR_MODE_ON: log("MODO ANCLA encendido"); break;
+	case TokenEventArgs::ANCHOR_MODE_OFF: log("MODO ANCLA apagado"); break;
 	}
 }
 
@@ -123,7 +127,7 @@ void Diagnostic::update(const std::vector<ofVec2f> & pts) {
 		countHistory.pop_front();
 }
 
-void Diagnostic::draw(const TokenTracker & tracker) const {
+void Diagnostic::draw(const TokenTracker & tracker, const Anchors & anchors) const {
 	if (!active) return;
 	float pxPerCm = settings().pxPerCm;
 	ofPushStyle();
@@ -135,6 +139,8 @@ void Diagnostic::draw(const TokenTracker & tracker) const {
 		ofDrawLine(x, 0, x, ofGetHeight());
 	for (float y = 0; y < ofGetHeight(); y += pxPerCm)
 		ofDrawLine(0, y, ofGetWidth(), y);
+
+	anchors.draw(tracker);
 
 	// Distancias entre contactos cercanos (los que podrían ser del mismo token)
 	std::vector<std::tuple<float, int, int>> pairs;
@@ -193,8 +199,22 @@ void Diagnostic::draw(const TokenTracker & tracker) const {
 		"Apariciones: " + ofToString(appearances) + "   Desapariciones: " + ofToString(disappearances)
 			+ "   Breves (<" + dec(kBriefSec) + " s): " + ofToString(briefContacts),
 		"",
-		"Reconocido:",
 	};
+	// Modo ancla: estado de cada ancla y toques excluidos (no entran a la lista de contactos)
+	if (anchors.enabled()) {
+		std::string st;
+		for (auto & z : anchors.states())
+			st += "   " + z.label + ": " + (z.active ? "TOCADA" : "libre") + " (" + ofToString(z.touches) + ")";
+		left.push_back("Modo ancla ON (K apaga)" + st);
+		left.push_back("Toques excluidos en anclas: " + ofToString(anchors.excludedCount()) + "   Contactos totales en pantalla: "
+			+ ofToString(contacts.size() + anchors.excludedCount()));
+		for (auto & w : anchors.warnings())
+			left.push_back("  AVISO: " + w);
+	} else {
+		left.push_back("Modo ancla OFF (K enciende)");
+	}
+	left.push_back("");
+	left.push_back("Reconocido:");
 	if (tracker.getTokens().empty()) left.push_back("  (ningun token)");
 	bool pair = false;
 	for (auto & g : tracker.getGroups())
@@ -202,7 +222,12 @@ void Diagnostic::draw(const TokenTracker & tracker) const {
 	for (auto & t : tracker.getTokens()) {
 		left.push_back("  " + t.label + " #" + ofToString(t.uid) + "  forma '" + std::string(1, t.rawLetter) + "'  "
 			+ ofToString(t.points.size()) + " pts  (" + dec(toMm(t.pos.x)) + "; " + dec(toMm(t.pos.y)) + ") mm"
-			+ (t.visible ? "" : "  [perdido " + ofToString(t.missingFrames) + " cuadros]"));
+			+ (t.visible ? "" : "  [perdido " + ofToString(t.missingFrames) + " cuadros]")
+			// Distinguir una falla de lectura de un ancla sin tocar
+			+ (t.label != "A" && t.label != "B" ? "  NO RECONOCIDO"
+					: !anchors.enabled()        ? ""
+					: tracker.isActive(t)       ? "  activo"
+												: "  SIN ANCLA"));
 		if (t.points.size() == 3) {
 			auto s = sidesMm(t.points[0], t.points[1], t.points[2]);
 			left.push_back("      lados " + sidesText(s) + "   " + matchText(s));

@@ -110,6 +110,22 @@ void Settings::load(const std::string & path) {
 		read(m, "fusionMinTokens", marea.fusionMinTokens);
 		read(m, "seed", marea.seed);
 	}
+	if (j.contains("ancla")) {
+		auto & a = j["ancla"];
+		read(a, "modo_ancla", ancla.modoAncla);
+		read(a, "releaseToleranceSec", ancla.releaseToleranceSec);
+		read(a, "clearanceCm", ancla.clearanceCm);
+		if (a.contains("zonas") && a["zonas"].is_object()) {
+			ancla.zones.clear();
+			for (auto & [label, z] : a["zonas"].items()) {
+				AnchorZone zone;
+				read(z, "xCm", zone.xCm);
+				read(z, "yCm", zone.yCm);
+				read(z, "radiusCm", zone.radiusCm);
+				ancla.zones[label] = zone;
+			}
+		}
+	}
 	if (j.contains("simulador")) {
 		read(j["simulador"], "tokenSideCm", simTokenSideCm);
 	}
@@ -207,6 +223,15 @@ void Settings::save(const std::string & path) const {
 		{ "fusionDistanceCm", marea.fusionDistanceCm },
 		{ "fusionMinTokens", marea.fusionMinTokens },
 		{ "seed", marea.seed },
+	};
+	ofJson zonas = ofJson::object();
+	for (auto & [label, z] : ancla.zones)
+		zonas[label] = { { "xCm", z.xCm }, { "yCm", z.yCm }, { "radiusCm", z.radiusCm } };
+	j["ancla"] = {
+		{ "modo_ancla", ancla.modoAncla },
+		{ "releaseToleranceSec", ancla.releaseToleranceSec },
+		{ "clearanceCm", ancla.clearanceCm },
+		{ "zonas", zonas },
 	};
 	j["simulador"] = { { "tokenSideCm", simTokenSideCm } };
 	tidy(j);

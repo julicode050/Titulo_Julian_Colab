@@ -1,3 +1,4 @@
+#include "Anchors.h"
 #include "Resonancia.h"
 
 void Resonancia::start() {
@@ -45,6 +46,7 @@ bool Resonancia::layoutIndividualNodes(int count, float spacing) {
 			glm::vec2 p = c + glm::vec2(cos(a), sin(a)) * circumradius;
 			if (p.x < margin || p.x > ofGetWidth() - margin || p.y < margin || p.y > ofGetHeight() - margin) fits = false;
 			if (glm::distance(p, screenCenter) < clear) fits = false;
+			if (Anchors::inKeepOut(p)) fits = false; // modo ancla: lejos de las anclas
 			pts.push_back(p);
 		}
 		if (!fits) continue;

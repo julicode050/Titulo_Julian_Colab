@@ -1,3 +1,4 @@
+#include "Anchors.h"
 #include "Ensamblaje.h"
 
 // Contornos de las figuras (radio unitario, en estrella desde el centro).
@@ -112,8 +113,12 @@ void Ensamblaje::startCycle() {
 		bool left = i < leftCount;
 		int k = left ? i : i - leftCount;
 		int count = left ? leftCount : n - leftCount;
-		float y = margin + (k + 0.5f) * (ofGetHeight() - 2 * margin) / count;
 		float x = center.x + (left ? -sideX : sideX) + ofRandom(-cm(1.0f), cm(1.0f));
+		// Modo ancla: la columna se acorta para no dejar piezas cerca de un ancla.
+		float top = margin, bottom = ofGetHeight() - margin;
+		while (bottom > top + cm(2.0f) && Anchors::inKeepOut(glm::vec2(x, bottom))) bottom -= cm(0.5f);
+		while (top < bottom - cm(2.0f) && Anchors::inKeepOut(glm::vec2(x, top))) top += cm(0.5f);
+		float y = top + (k + 0.5f) * (bottom - top) / count;
 		fragments[order[i]].pos = glm::vec2(x, y);
 	}
 

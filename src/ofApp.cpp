@@ -27,6 +27,11 @@ void ofApp::setup() {
 	games.push_back(std::make_unique<Marea>());
 
 	layoutButtons();
+
+	// Modo ancla: avisar si la configuración deja un ancla fuera de pantalla o cerca del juego.
+	anchors.filter({});
+	for (auto & w : anchors.warnings())
+		ofLogWarning("Anclas") << w;
 }
 
 void ofApp::layoutButtons() {
@@ -64,11 +69,15 @@ void ofApp::update() {
 	pts.insert(pts.end(), simPts.begin(), simPts.end());
 
 	contactCount = pts.size();
-	tracker.update(pts);
+	// Modo ancla: los toques sobre un ancla se sacan antes de agrupar contactos.
+	auto playPts = anchors.filter(pts);
+	anchors.update();
+	tracker.setGate(anchors.enabled(), anchors.activeLabels(), anchors.releaseTimes());
+	tracker.update(playPts);
 
 	// Modo diagnóstico: sin reglas de juego; el juego en curso queda en pausa.
 	if (diagnostic.active) {
-		diagnostic.update(pts);
+		diagnostic.update(playPts);
 		return;
 	}
 
@@ -79,7 +88,7 @@ void ofApp::update() {
 		else if (chosen >= 0)
 			startGame(chosen);
 	} else if (state == APP_PLAYING) {
-		games[currentGame]->update(dt, tracker);
+		games[currentGame]->update(dt, tracker.forGames()); // sin los tokens inactivos (modo ancla)
 		if (games[currentGame]->isFinished()) {
 			state = APP_RESULTS;
 			resultsTime = 0;
@@ -150,6 +159,7 @@ void ofApp::startGame(int index) {
 	currentGame = index;
 	state = APP_PLAYING;
 	games[index]->start();
+	anchors.gameStarted(); // las anclas ya tocadas quedan registradas en el juego nuevo
 }
 
 void ofApp::goToMenu() {
@@ -171,7 +181,7 @@ void ofApp::draw() {
 	ofBackground(Ui::background);
 
 	if (diagnostic.active) {
-		diagnostic.draw(tracker);
+		diagnostic.draw(tracker, anchors);
 		simulator.draw();
 		drawClock();
 		return;
@@ -202,6 +212,7 @@ void ofApp::draw() {
 			drawButtons(resultButtons);
 		}
 	}
+	anchors.draw(tracker);
 	if (state != APP_PLAYING) Minigame::drawTokens(tracker);
 
 	simulator.draw();
@@ -288,6 +299,15 @@ void ofApp::drawDebugPanel() {
 	lines.push_back("FPS " + ofToString(ofGetFrameRate(), 0) + "  |  " + screen);
 	lines.push_back("Contactos: " + ofToString(contactCount) + "  |  Dedos/sueltos: " + ofToString(tracker.getFingers().size())
 		+ "  |  Simulador: " + (simulator.active ? "ON" : "off"));
+	{
+		std::string st = std::string("Modo ancla: ") + (anchors.enabled() ? "ON" : "off");
+		if (anchors.enabled())
+			for (auto & z : anchors.states())
+				st += "  |  " + z.label + ": " + (z.active ? "tocada" : "libre");
+		lines.push_back(st);
+		for (auto & w : anchors.warnings())
+			lines.push_back("  AVISO: " + w);
+	}
 	lines.push_back("");
 
 	auto & tokens = tracker.getTokens();
@@ -299,6 +319,7 @@ void ofApp::drawDebugPanel() {
 			+ "  " + ofToString(t.points.size()) + " pts"
 			+ "  (" + ofToString(t.pos.x / settings().pxPerCm, 1) + ", " + ofToString(t.pos.y / settings().pxPerCm, 1) + ") cm";
 		if (!t.visible) line += "  [perdido " + ofToString(t.missingFrames) + " frames]";
+		if (anchors.enabled() && !tracker.isActive(t)) line += "  [sin ancla]";
 
 		int g = tracker.groupIndexOf(t.uid);
 		if (g >= 0 && tracker.getGroups()[g].isJoined()) {
@@ -318,7 +339,7 @@ void ofApp::drawDebugPanel() {
 		if (g.isJoined()) joined++;
 	lines.push_back("Grupos unidos: " + ofToString(joined));
 	lines.push_back("");
-	lines.push_back("1/2/3 juego | 4 modo testeo | M menu | R reiniciar | S simulador | I instrucciones | P diagnostico | N nueva sesion | F pantalla completa");
+	lines.push_back("1/2/3 juego | 4 modo testeo | M menu | R reiniciar | S simulador | I instrucciones | P diagnostico | K anclas | N nueva sesion | F pantalla completa");
 
 	ofPushStyle();
 	int y = 24;
@@ -411,6 +432,10 @@ void ofApp::keyPressed(int key) {
 	case 'd':
 	case 'D':
 		showDebug = !showDebug;
+		break;
+	case 'k':
+	case 'K': // modo ancla: encender / apagar (queda en el registro)
+		anchors.toggle();
 		break;
 	case 'f':
 	case 'F':

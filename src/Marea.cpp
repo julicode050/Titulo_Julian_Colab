@@ -1,3 +1,4 @@
+#include "Anchors.h"
 #include "Marea.h"
 
 float Marea::randomRange(float a, float b) {
@@ -20,11 +21,12 @@ void Marea::start() {
 void Marea::spawnPoint() {
 	auto & s = settings().marea;
 	float margin = cm(s.edgeMarginCm);
-	glm::vec2 best;
+	glm::vec2 best(ofGetWidth() * 0.5f, ofGetHeight() * 0.5f);
 	float bestDist = -1;
 	// Busca una posición lejos de los puntos activos (o la más lejana encontrada).
 	for (int attempt = 0; attempt < 50; ++attempt) {
 		glm::vec2 p(randomRange(margin, ofGetWidth() - margin), randomRange(margin, ofGetHeight() - margin));
+		if (Anchors::inKeepOut(p)) continue; // modo ancla: lejos de las anclas
 		float d = FLT_MAX;
 		for (auto & o : points)
 			if (o.alive) d = std::min(d, glm::distance(p, o.pos));

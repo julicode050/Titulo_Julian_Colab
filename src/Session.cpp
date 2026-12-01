@@ -122,5 +122,21 @@ void Session::onToken(TokenEventArgs & e) {
 	case TokenEventArgs::REMOVED:
 		writeRow(tokensFile, currentGame.empty() ? "Menú" : currentGame, t, "Desaparece", e.labelA);
 		break;
+	// Modo ancla: durante un juego al registro principal; fuera de los juegos, al de tokens.
+	case TokenEventArgs::ANCHOR_TOUCHED:
+	case TokenEventArgs::ANCHOR_RELEASED:
+	case TokenEventArgs::ANCHOR_MODE_ON:
+	case TokenEventArgs::ANCHOR_MODE_OFF: {
+		std::string ev = e.type == TokenEventArgs::ANCHOR_TOUCHED ? "Ancla tocada"
+			: e.type == TokenEventArgs::ANCHOR_RELEASED          ? "Ancla soltada"
+			: e.type == TokenEventArgs::ANCHOR_MODE_ON           ? "Modo ancla encendido"
+																 : "Modo ancla apagado";
+		std::string tok = e.labelA.empty() ? "No aplica" : e.labelA;
+		if (!currentGame.empty())
+			writeRow(mainFile, currentGame, t, ev, tok);
+		else
+			writeRow(tokensFile, "Menú", t, ev, tok);
+		break;
+	}
 	}
 }

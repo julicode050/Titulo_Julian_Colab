@@ -1,4 +1,5 @@
 #pragma once
+#include "Anchors.h"
 #include "Diagnostic.h"
 #include "Minigame.h"
 #include "Session.h"
@@ -53,6 +54,7 @@ private:
 	Token token; // recepción TUIO y clasificación de formas
 	std::map<int, ofVec2f> nativeTouches; // Maps touch ID to screen coords
 	TokenTracker tracker;
+	Anchors anchors; // modo ancla: un token solo cuenta mientras su ancla está tocada
 	Simulator simulator;
 	Diagnostic diagnostic;
 	Session session;

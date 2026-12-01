@@ -3,6 +3,8 @@
 #include "Token.hpp"
 #include "ofMain.h"
 #include <map>
+#include <memory>
+#include <set>
 #include <vector>
 
 // Convierte los puntos de contacto crudos en tokens persistentes y grupos de tokens unidos.
@@ -44,6 +46,16 @@ public:
 	const TrackedToken * findToken(int uid) const;
 	int groupIndexOf(int uid) const;
 
+	// Modo ancla. Con la compuerta encendida, un token solo está activo si su etiqueta está en
+	// `active` (su ancla está tocada); `releasedAt` da la hora en que empezó cada suelte.
+	// Un par solo cuenta como unido si sus dos tokens están activos.
+	void setGate(bool enabled, const std::set<std::string> & active, const std::map<std::string, float> & releasedAt);
+	bool gateEnabled() const { return gate; }
+	bool isActive(const TrackedToken & t) const { return !gate || activeLabels.count(t.label) > 0; }
+	// Lo que ven los juegos: con la compuerta encendida, sin los tokens inactivos (para el juego
+	// un token inactivo equivale a un token retirado). Con la compuerta apagada, el tracker completo.
+	const TokenTracker & forGames() const { return gate && view ? *view : *this; }
+
 private:
 	struct Observation {
 		std::string label;
@@ -73,4 +85,9 @@ private:
 	std::vector<glm::vec2> fingers;
 	std::map<std::pair<int, int>, PairState> pairs;
 	int nextUid = 1;
+
+	bool gate = false;
+	std::set<std::string> activeLabels;
+	std::map<std::string, float> releasedAt;
+	std::shared_ptr<TokenTracker> view;
 };

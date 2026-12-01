@@ -34,6 +34,17 @@ public:
 			}
 			for (int uid : g.uids) {
 				auto * t = tracker.findToken(uid);
+				if (!tracker.isActive(*t)) {
+					// Modo ancla: token sin su ancla tocada. Atenuado, con anillo punteado.
+					ofSetColor(Ui::neutral, 90);
+					ofDrawCircle(t->pos, cm(0.4f));
+					ofSetLineWidth(2);
+					for (int k = 0; k < 12; k += 2) {
+						float a0 = k * TWO_PI / 12, a1 = (k + 1) * TWO_PI / 12;
+						ofDrawLine(t->pos + glm::vec2(cos(a0), sin(a0)) * cm(1.2f), t->pos + glm::vec2(cos(a1), sin(a1)) * cm(1.2f));
+					}
+					continue;
+				}
 				ofSetColor(g.isJoined() ? Ui::accentJoined : Ui::accent, t->visible ? 200 : 80);
 				ofDrawCircle(t->pos, cm(0.5f));
 			}

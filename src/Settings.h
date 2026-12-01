@@ -118,6 +118,23 @@ struct Settings {
 		int seed = 4321;
 	} marea;
 
+	// --- Modo ancla ---
+	// Cada token solo está activo mientras alguien toca su ancla (una zona fija de la pantalla).
+	// Así una persona sola no puede usar los dos tokens. Posición en cm desde la esquina superior
+	// izquierda; un valor negativo se mide desde el borde derecho (x) o inferior (y).
+	struct AnchorZone {
+		float xCm = 4.0f;
+		float yCm = -4.0f;
+		float radiusCm = 3.0f;
+	};
+	struct {
+		bool modoAncla = true; // encendido por defecto: es la condición de las sesiones
+		float releaseToleranceSec = 0.5f; // soltar el ancla menos que esto (reacomodar la mano) no inactiva el token
+		float clearanceCm = 6.0f; // los juegos no ponen elementos a menos de esto del borde de un ancla
+		// Ancla de cada token (la clave es la etiqueta del token).
+		std::map<std::string, AnchorZone> zones = { { "A", { 4.0f, -4.0f, 3.0f } }, { "B", { -4.0f, -4.0f, 3.0f } } };
+	} ancla;
+
 	// --- Simulador ---
 	float simTokenSideCm = 2.5f;
 

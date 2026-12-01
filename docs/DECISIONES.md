@@ -261,3 +261,32 @@ Con 3 almohadillas no hace falta cambiar el reconocimiento del par, y perder una
 ### 2026-12-01 · Ensamblaje: pausa entre rondas de 5,2 s a 2,3 s
 **Decisión:** animación de ensamblado 1,2 → 0,8 s (`assembleAnimSec`) y tiempo de la ronda en pantalla 4 → 1,5 s (`resultShowSec`).
 **Motivo:** pedido de Julián tras su prueba con los tokens reales: la espera entre figuras era demasiado larga.
+
+### 2026-12-01 · Modo ancla: cada token exige una persona distinta
+**Decisión:** cada token queda asociado a una zona fija de la pantalla, su ancla: A en la esquina inferior izquierda y B en la inferior derecha, de 3 cm de radio, a unos 46 cm entre sí. Un token solo está activo mientras alguien toca su ancla.
+- **Encendido por defecto** (`ancla.modo_ancla` = true), porque es la condición de las sesiones. Se apaga desde `settings.json` o con la tecla **K** durante una partida, y eso queda en el registro.
+- Los toques dentro de un ancla se excluyen **antes** de agrupar contactos, así nunca entran al reconocimiento de A, de B ni del par.
+- Soltar el ancla tiene una tolerancia de 0,5 s (`releaseToleranceSec`), así que reacomodar la mano no inactiva el token.
+- El par solo cuenta como unido si ambas anclas están tocadas. Si se suelta un ancla estando unidos, se registra «Separación voluntaria» con la hora en que empezó el suelte, junto a «Ancla soltada».
+- Al iniciar cada juego, los tokens parten inactivos hasta que se toque su ancla. El menú no exige anclas.
+- Los juegos no ponen piezas, nodos ni puntos a menos de 6 cm del borde de un ancla (`clearanceCm`). El software advierte en el panel D, en el diagnóstico y en el log si un ancla sale de la pantalla o queda cerca de la zona de Ensamblaje, del reloj o del puntaje.
+
+**Motivo:** el sistema no sabe cuántas personas usan los tokens. Julián prueba solo con ambos, y en una sesión una persona podría operar los dos. Así, la codependencia sería entre tokens y no entre personas. Costos aceptados, que se declararán en la tesis: fija a cada persona en un lugar (afecta la proxémica y los territorios), ocupa una mano (dificulta señalar y gesticular), y el uso individual lo impide el software, no la forma del token. Por eso la posición de las anclas es configurable.
+
+### 2026-12-01 · Modo ancla: un token inactivo equivale a un token retirado
+**Decisión:** para los juegos, un token cuya ancla no está tocada equivale a un token retirado, la misma regla que la pérdida de contacto ya confirmada:
+- **Ensamblaje:** la pieza que llevaba queda donde está y se recoge de nuevo al volver a tocar el ancla.
+- **Resonancia:** el nodo deja de llenarse y se vacía.
+- **Marea:** el punto deja de estar sostenido.
+
+El token se sigue detectando y se dibuja atenuado, con un anillo punteado. Técnicamente, los juegos reciben una vista del tracker sin los tokens inactivos, así que su código no cambió.
+**Motivo:** reutilizar una regla existente en vez de inventar una nueva. Aprobado por Julián.
+
+### 2026-12-01 · Modo ancla: eventos nuevos en el registro
+**Decisión:** cuatro eventos nuevos:
+- «Ancla tocada» (Token A o B);
+- «Ancla soltada» (Token A o B), con la hora en que empezó el suelte;
+- «Modo ancla encendido» y «Modo ancla apagado» (No aplica).
+
+Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al empezar un juego se registran como «Ancla tocada» las anclas que ya estaban tocadas. Los tokens no reconocidos (falla de lectura) solo se muestran en el modo diagnóstico, como «NO RECONOCIDO», distinto de «SIN ANCLA».
+**Motivo:** soltar un ancla es un dato para el análisis, no solo un estado técnico. Aprobado por Julián. La planilla `Planilla_analisis_sesiones.xlsx` deberá actualizarse.
