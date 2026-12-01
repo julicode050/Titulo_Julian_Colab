@@ -122,6 +122,11 @@ void Ensamblaje::startCycle() {
 		while (bottom > top + cm(2.0f) && Anchors::inKeepOut(glm::vec2(x, bottom))) bottom -= cm(0.5f);
 		while (top < bottom - cm(2.0f) && Anchors::inKeepOut(glm::vec2(x, top))) top += cm(0.5f);
 		float y = top + (k + 0.5f) * (bottom - top) / count;
+		// Ninguna punta de la pieza sube a la franja del reloj (borde superior, ~2,7 cm).
+		float shapeTop = 0;
+		for (auto & v : fragments[order[i]].shape)
+			shapeTop = std::min(shapeTop, v.y);
+		y = std::max(y, cm(3.0f) - shapeTop);
 		fragments[order[i]].pos = glm::vec2(x, y);
 	}
 

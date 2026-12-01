@@ -25,7 +25,8 @@ void Marea::spawnPoint() {
 	float bestDist = -1;
 	// Busca una posición lejos de los puntos activos (o la más lejana encontrada).
 	for (int attempt = 0; attempt < 50; ++attempt) {
-		glm::vec2 p(randomRange(margin, ofGetWidth() - margin), randomRange(margin, ofGetHeight() - margin));
+		// Arriba se deja además libre la franja del reloj y del puntaje (como en Resonancia).
+		glm::vec2 p(randomRange(margin, ofGetWidth() - margin), randomRange(margin + cm(2.0f), ofGetHeight() - margin));
 		if (Anchors::inKeepOut(p)) continue; // modo ancla: lejos de las anclas
 		float d = FLT_MAX;
 		for (auto & o : points)

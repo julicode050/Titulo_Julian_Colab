@@ -7,12 +7,12 @@ Open commitments and the rules still to review while testing. Tick items off as 
 **State on 2026-12-01:** tokens fabricated and finalized; recognition, stable contacts, loss tolerances and anchors confirmed at the table; Ensamblaje, Resonancia and Marea played with two people; `tokens-v1` merged into `main`.
 
 ## 1. Before sessions with participants (most urgent)
-- [ ] **Try the new tutorial** (branch `testeo`, key 0 or Modo testeo): do the five guided steps read well at the table? Are the circles and the «Listo» buttons in good places? Does the free exploration add something? Values in `tutorial` in `settings.json`.
+- [ ] **Try the new tutorial** (branch `testeo`: its own menu button «Conoce tu token», key 0, or Modo testeo): do the five guided steps read well at the table? Are the circles and the «Listo» buttons in good places? Does the free exploration add something? Values in `tutorial` in `settings.json`.
 - [ ] **Play Modo testeo once in full** with a test pair code (Tutorial → Ensamblaje → Resonancia → Marea). It's the flow of the real sessions and has never been played end to end. Also check the pause between games (`menu.testResultsSec` = 8 s).
 - [ ] **Open a real session CSV in Excel / the analysis sheet:** columns, accents, decimal comma. Check that «Pieza fijada» appears in an Ensamblaje game. So far only the file's bytes were checked.
 - [ ] **Add the new events to `Planilla_analisis_sesiones.xlsx`:** «Ancla tocada», «Ancla soltada», «Modo ancla encendido», «Modo ancla apagado», «Punto disuelto». From the tutorial: game «Tutorial», «Paso completado: <paso>», «Paso saltado: <paso>».
 - [x] **Fixed seed for Ensamblaje** (2026-12-01, `ensamblaje.seed` = 5678; −1 = random). Every pair gets the same figures, cuts and piece positions.
-- [ ] Check that the **clock** (top-right, 7.5 × 2.3 cm; pair code now small above the time, 2026-12-01) and the **score** (top-centre, Resonancia and Marea) don't cover nodes or points near the top edge.
+- [ ] Check that the **clock** (top-right, 7.5 × 2.3 cm; pair code now small above the time, 2026-12-01) and the **score** (top-centre, Resonancia and Marea) don't cover nodes or points near the top edge. *Claude, 2026-12-01: checked in the code. Resonancia was already safe; Marea points and Ensamblaje piece tips could reach under the clock/score and now stay below that strip. Only a quick look at the table is left.*
 - [ ] **Thesis, spec 3.3:** rewrite it. With modo ancla on, the software (not the token's shape) prevents one-person use; the physical interlock sustains codependence.
 
 ## 2. Tell Claude after testing
