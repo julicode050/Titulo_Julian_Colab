@@ -381,3 +381,4 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 × 5 cm); los cuatro de arriba ocupan 47,6 cm de los 52,7 cm de ancho.
 **Motivo:** pedido de Julián, para separar los juegos sueltos del recorrido completo de una sesión.
 **Reemplaza a:** «el tutorial no tiene botón en el menú» (entrada anterior del mismo día).
+**Commit:** `9edce83`
