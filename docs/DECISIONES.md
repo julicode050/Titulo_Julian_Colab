@@ -338,3 +338,8 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 
 **Motivo:** el círculo era solo la forma de controlar la distancia de la ronda (decisión del 10-11). Julián lo encontró innecesario y poco útil: era predecible y limitaba cuántos nodos cabían. Se eligió la opción B (al azar), sin conservar la distancia mínima por ronda. Ahora caben todos los nodos pedidos (4 a 5). El doble se muda para que unirse implique moverse.
 **Reemplaza a:** la distancia variable entre nodos (10-11) y la cadena propuesta antes en el mismo día.
+
+### 2026-12-01 · Resonancia: el nodo doble vuelve a ser uno por ronda; rondas de 20 s (revierte en parte)
+**Decisión:** el nodo doble ya no reaparece (`doubleRespawnSec` = −1). Hay uno por ronda, al centro, y al completarlo queda lleno hasta la siguiente ronda. Las rondas vuelven a **20 s** (6 rondas, 2 min). Se mantienen los 4–5 nodos simples repartidos al azar.
+**Motivo:** pedido de Julián tras revisar el cambio. La reaparición (en el centro y luego en otro lugar al azar) se probó solo en el simulador y se revirtió el mismo día. Queda como opción en `settings.json`.
+**Revierte:** la reaparición del nodo doble y las rondas de 18 s (ambas del 01-12).
