@@ -30,7 +30,7 @@ Commitments made while starting the minigame sprint (Oct 2026). Tick them off as
 - [x] **Interlocked-pair recognition by size matching** (2026-10-15, branch `tokens-v1`): `TokenTracker` tries the 10 ways of splitting 6 points into two trios and picks the best match with A's and B's side lengths (`tokenSidesMm`). It counts them as interlocked only if their centres are at the interlock distance (13.2 ± 3 mm). Otherwise they're just close. Falls back to the old spatial split for the current tokens. Verified in the simulator.
 - [x] Token B mapped to 'E' (`tokenLetters` B = "BCE", keeps the current B working) and simulator updated with the new shapes (T key switches new / current tokens).
 - [ ] **Verify the recognition with the real new tokens** (fabricated 2026-11-30, now to test), including printing error and screen noise, and calibrate `pairFitTolMm` (2.5) and `interlockedTolMm` (3). Pad positions must be accurate to about **1–1.5 mm**: recognition drops to ~85 % at 2 mm error per pad. (Report 2026-10-15.)
-- [ ] **Branch `tokens-v1` stays separate from `main`** (decided 2026-10-15). Julián merges it into `main` himself after testing with the fabricated tokens. Until then `main` keeps the current detection (proximity joining at 5 cm, spatial split). To work on the new tokens: `git checkout tokens-v1`; to go back: `git checkout main`.
+- [x] **Branch `tokens-v1` merged into `main`** (Julián, 2026-12-01). ~~Branch `tokens-v1` stays separate from `main`~~ (decided 2026-10-15). Julián merges it into `main` himself after testing with the fabricated tokens. Until then `main` keeps the current detection (proximity joining at 5 cm, spatial split). To work on the new tokens: `git checkout tokens-v1`; to go back: `git checkout main`.
 
 Until then, "joined" is inferred by proximity: two tokens whose centres are closer than `joinDistanceCm` (5 cm), or whose contacts merge into one group of ≥ `joinedMinPoints` (6) points. This means tokens that merely pass close to each other also count as joined for a moment. With the new tokens, `joinDistanceCm` can probably be set to `0`.
 
@@ -140,7 +140,7 @@ All tasks are done on branch `tokens-v1` (Julián, 2026-11-10), merged into `mai
 - [ ] **Open a real session CSV in the Excel sheet** and check columns, accents and decimals. So far only the file's bytes were checked. (Report 2026-11-10.)
 - [ ] Check that **«Pieza fijada»** reaches the log in a real Ensamblaje game; it wasn't exercised in the simulated session. (Report 2026-11-10.)
 - [ ] Calibrate the pause between games in Modo testeo (`menu.testResultsSec` = 8 s). (Report 2026-11-10.)
-- [ ] **7. Real tokens** (fabricated 2026-11-30, A equilateral / B isosceles; testing now): verify pair recognition, calibrate `pairFitTolMm` / `interlockedTolMm`, then merge `tokens-v1` into `main`.
+- [x] **7. Real tokens** (merged into `main` 2026-12-01; anchors/touch limit still to test at the table) (fabricated 2026-11-30, A equilateral / B isosceles; testing now): verify pair recognition, calibrate `pairFitTolMm` / `interlockedTolMm`, then merge `tokens-v1` into `main`.
 - [ ] **8. Report** at the end of each working day.
 
 ## 8. Plan for Tuesday 2026-12-01 (from report 2026-11-30)
@@ -165,7 +165,7 @@ Most urgent first. Everything on branch `tokens-v1` (`git pull` first, then `mak
 - [x] **3. Send the photos to Claude** to adjust tolerances if needed (`interlockedTolMm`, `interlockedPadTolMm`, `singleFitTolMm`).
 - [ ] **4. If recognition works: play each game once with the real tokens** (Modo testeo, with a pair code) and check the CSV: «Unión» / «Separación voluntaria» when expected, «Pieza fijada» in Ensamblaje, no spurious separations. Open the CSV in Excel.
 - [ ] 5. Check whether the clock/score cover game elements near the top edge.
-- [ ] 6. If all of the above works: decide with Claude whether to merge `tokens-v1` into `main` (task 7).
+- [x] 6. (Merged 2026-12-01 at Julián's request.) If all of the above works: decide with Claude whether to merge `tokens-v1` into `main` (task 7).
 - [ ] Claude: update docs/TOKENS.md with the fabricated geometry; report at the end of the day.
 
 ## 9. Open after report 2026-12-01

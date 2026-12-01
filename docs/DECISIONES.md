@@ -343,3 +343,8 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 **Decisión:** el nodo doble ya no reaparece (`doubleRespawnSec` = −1). Hay uno por ronda, al centro, y al completarlo queda lleno hasta la siguiente ronda. Las rondas vuelven a **20 s** (6 rondas, 2 min). Se mantienen los 4–5 nodos simples repartidos al azar.
 **Motivo:** pedido de Julián tras revisar el cambio. La reaparición (en el centro y luego en otro lugar al azar) se probó solo en el simulador y se revirtió el mismo día. Queda como opción en `settings.json`.
 **Revierte:** la reaparición del nodo doble y las rondas de 18 s (ambas del 01-12).
+
+### 2026-12-01 · Se fusiona `tokens-v1` con `main`
+**Decisión:** `main` pasa de `2b588eb` a la punta de `tokens-v1` (fusión por avance rápido, sin conflictos). Desde ahora `main` tiene los tokens fabricados (A casi equilátero, B isósceles de 3 almohadillas), la detección por lados y encaje, el modo ancla y las reglas actuales de los tres juegos.
+**Motivo:** pedido de Julián. Las pruebas en la mesa con los tokens reales confirmaron el reconocimiento del par cuando se leen las 6 almohadillas. Quedan sin probar en la mesa el modo ancla con dos personas y el límite de toques; se seguirán probando sobre `main`.
+**Reemplaza a:** la regla de mantener `tokens-v1` separada hasta terminar las pruebas (15-10).
