@@ -34,9 +34,11 @@ private:
 		ofRectangle rect;
 		std::string label;
 		float dwell = 0; // segundos con un token encima
+		int game = -1; // índice en `games`; -1 = modo testeo (o el botón de resultados)
 	};
 
 	void startGame(int index);
+	int gameIndex(const std::string & id) const; // -1 si no existe
 	void goToMenu();
 	void layoutButtons();
 	// Avanza la permanencia de tokens sobre los botones; devuelve el índice elegido o -1.

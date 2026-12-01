@@ -56,6 +56,15 @@ void Settings::load(const std::string & path) {
 		read(j["menu"], "testOrder", testOrder);
 		read(j["menu"], "testResultsSec", testResultsSec);
 	}
+	if (j.contains("tutorial")) {
+		auto & t = j["tutorial"];
+		read(t, "holdSec", tutorial.holdSec);
+		read(t, "targetRadiusCm", tutorial.targetRadiusCm);
+		read(t, "targetSpreadCm", tutorial.targetSpreadCm);
+		read(t, "readySec", tutorial.readySec);
+		read(t, "readyGapCm", tutorial.readyGapCm);
+		read(t, "trailSec", tutorial.trailSec);
+	}
 	if (j.contains("ensamblaje")) {
 		auto & e = j["ensamblaje"];
 		read(e, "fragmentsPerCycle", ensamblaje.fragmentsPerCycle);
@@ -169,6 +178,14 @@ void Settings::save(const std::string & path) const {
 		{ "interlockedPadTolMm", interlockedPadTolMm },
 	};
 	j["menu"] = { { "dwellSec", menuDwellSec }, { "testOrder", testOrder }, { "testResultsSec", testResultsSec } };
+	j["tutorial"] = {
+		{ "holdSec", tutorial.holdSec },
+		{ "targetRadiusCm", tutorial.targetRadiusCm },
+		{ "targetSpreadCm", tutorial.targetSpreadCm },
+		{ "readySec", tutorial.readySec },
+		{ "readyGapCm", tutorial.readyGapCm },
+		{ "trailSec", tutorial.trailSec },
+	};
 	j["registro"] = {
 		{ "separator", registro.separator },
 		{ "decimal", registro.decimal },

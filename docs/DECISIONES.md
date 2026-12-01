@@ -360,3 +360,15 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 ### 2026-12-01 · Ensamblaje con semilla fija
 **Decisión:** Ensamblaje usa una semilla fija (`ensamblaje.seed` = 5678). Cada ronda genera sus cortes, el giro de la figura y la posición de las piezas con la semilla más el número de ronda, así que la ronda N es igual en todas las sesiones. Con `seed` = −1 vuelve a ser al azar (útil para bodystorming).
 **Motivo:** sin semilla, cada pareja recibía piezas distintas y la dificultad dependía de la suerte. La hipótesis compara a cada pareja consigo misma, así que no era imprescindible, pero con la semilla también se pueden comparar los tiempos entre parejas. Resonancia y Marea ya tenían semilla fija. Pedido de Julián.
+
+### 2026-12-01 · Rama `testeo` para trabajar el modo testeo y las visuales
+**Decisión:** se crea la rama `testeo` desde `main` (`4f02ad5`). El trabajo sobre el modo testeo (tutorial) y, más adelante, las visuales se hace ahí; `main` queda como la versión probada en la mesa.
+**Motivo:** pedido de Julián: un fork del estado actual antes de los cambios.
+
+### 2026-12-01 · Tutorial "Conoce tu token" al inicio del modo testeo
+**Decisión:** el modo testeo empieza con un tutorial antes de Ensamblaje (`testOrder` = tutorial, ensamblaje, resonancia, marea).
+- **Pasos guiados** que avanzan solos al cumplirse 1 s seguido (`tutorial.holdSec`): 1) poner los dos tokens (con su ancla tocada si el modo ancla está encendido); 2) llevar cada token a un círculo; 3) encajar los tokens; 4) llevar los tokens unidos a un círculo, al lado contrario de donde se unieron; 5) separarse.
+- Después, **exploración libre** sin reglas: cada token deja una estela (amarilla solo, verde unidos). Termina cuando cada persona deja su token sobre uno de los dos botones «Listo» al mismo tiempo durante 1,5 s (`tutorial.readySec`).
+- Se registra en el CSV como el juego «Tutorial»: «Inicio de juego», «Paso completado: <paso>», uniones, separaciones y «Fin de juego». El investigador puede saltar un paso con la flecha derecha («Paso saltado: <paso>»).
+- El tutorial no tiene botón en el menú (el menú no cabe con cinco botones). Se corre con el modo testeo o solo con la tecla 0.
+**Motivo:** pedido de Julián. El modo testeo empezaba directamente con Ensamblaje, sin un momento para conocer el token, el ancla y el encaje. Se eligió una introducción guiada más una exploración libre, una sola vez al inicio, que la pareja termina cuando decide, y que queda registrada para ver cuánto tarda cada pareja en entender el token.

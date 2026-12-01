@@ -45,8 +45,18 @@ struct Settings {
 	// --- Menú ---
 	float menuDwellSec = 1.5f;
 	// Modo testeo: juegos seguidos en este orden, con sus resultados visibles unos segundos entre uno y otro.
-	std::vector<std::string> testOrder = { "ensamblaje", "resonancia", "marea" };
+	std::vector<std::string> testOrder = { "tutorial", "ensamblaje", "resonancia", "marea" };
 	float testResultsSec = 8.0f;
+
+	// --- Tutorial "Conoce tu token" (primer paso del modo testeo) ---
+	struct {
+		float holdSec = 1.0f; // segundos seguidos cumpliendo un paso para darlo por hecho
+		float targetRadiusCm = 3.0f; // círculos de los pasos "mover"
+		float targetSpreadCm = 10.0f; // distancia de cada círculo al centro de la pantalla
+		float readySec = 1.5f; // los dos tokens sobre "Listo" a la vez para terminar
+		float readyGapCm = 6.0f; // separación entre los dos botones "Listo"
+		float trailSec = 2.0f; // duración de la estela en la exploración libre
+	} tutorial;
 
 	// --- Registro de eventos (CSV por sesión, para Excel en español) ---
 	struct {

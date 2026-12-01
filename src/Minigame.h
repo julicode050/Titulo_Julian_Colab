@@ -12,6 +12,7 @@ public:
 	virtual ~Minigame() { }
 	virtual std::string id() const = 0; // para eventos: "ensamblaje", ...
 	virtual std::string title() const = 0; // texto visible
+	virtual bool inMenu() const { return true; } // false: sin botón propio en el menú (p. ej. el tutorial)
 	virtual void start() = 0;
 	virtual void update(float dt, const TokenTracker & tracker) = 0;
 	virtual void draw(const TokenTracker & tracker) = 0;

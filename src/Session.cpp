@@ -6,6 +6,7 @@ static std::string gameName(const std::string & id) {
 	if (id == "ensamblaje") return "Ensamblaje";
 	if (id == "resonancia") return "Resonancia";
 	if (id == "marea") return "Marea";
+	if (id == "tutorial") return "Tutorial";
 	return "";
 }
 
@@ -94,6 +95,10 @@ void Session::onGame(GameEventArgs & e) {
 		event = "Punto perdido"; // reventó (Marea)
 	} else if (e.name == "point_dissolved") {
 		event = "Punto disuelto";
+	} else if (e.name == "step_completed") {
+		event = "Paso completado: " + e.detail; // Tutorial
+	} else if (e.name == "step_skipped") {
+		event = "Paso saltado: " + e.detail; // Tutorial (el investigador lo saltó)
 	} else if (e.name == "phase_start") {
 		if (skipNextPhase) { // la primera fase empieza junto con el juego
 			skipNextPhase = false;

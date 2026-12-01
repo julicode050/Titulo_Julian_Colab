@@ -103,6 +103,7 @@
     "menu": {
         "dwellSec": 1.5,
         "testOrder": [
+            "tutorial",
             "ensamblaje",
             "resonancia",
             "marea"
@@ -140,5 +141,13 @@
     },
     "simulador": {
         "tokenSideCm": 2.5
+    },
+    "tutorial": {
+        "holdSec": 1.0,
+        "readyGapCm": 6.0,
+        "readySec": 1.5,
+        "targetRadiusCm": 3.0,
+        "targetSpreadCm": 10.0,
+        "trailSec": 2.0
     }
 }

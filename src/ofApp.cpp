@@ -2,6 +2,7 @@
 #include "Ensamblaje.h"
 #include "Marea.h"
 #include "Resonancia.h"
+#include "Tutorial.h"
 #include "Settings.h"
 #include "Ui.h"
 
@@ -25,6 +26,7 @@ void ofApp::setup() {
 	games.push_back(std::make_unique<Ensamblaje>());
 	games.push_back(std::make_unique<Resonancia>());
 	games.push_back(std::make_unique<Marea>());
+	games.push_back(std::make_unique<Tutorial>()); // sin botón: va al inicio del modo testeo
 
 	layoutButtons();
 
@@ -35,8 +37,11 @@ void ofApp::setup() {
 }
 
 void ofApp::layoutButtons() {
-	// Un botón por juego y un cuarto, "Modo testeo", que los corre seguidos.
-	int count = (int)games.size() + 1;
+	// Un botón por juego del menú y uno más, "Modo testeo", que corre el tutorial y los juegos seguidos.
+	std::vector<int> shown;
+	for (int i = 0; i < (int)games.size(); ++i)
+		if (games[i]->inMenu()) shown.push_back(i);
+	int count = (int)shown.size() + 1;
 	float w = settings().cm(11.0f);
 	float h = settings().cm(5.0f);
 	float gap = settings().cm(1.2f);
@@ -45,9 +50,9 @@ void ofApp::layoutButtons() {
 	float y = ofGetHeight() * 0.5f - h * 0.5f;
 
 	menuButtons.clear();
-	for (size_t i = 0; i < games.size(); ++i)
-		menuButtons.push_back({ ofRectangle(x + i * (w + gap), y, w, h), games[i]->title() });
-	menuButtons.push_back({ ofRectangle(x + games.size() * (w + gap), y, w, h), "Modo testeo" });
+	for (size_t i = 0; i < shown.size(); ++i)
+		menuButtons.push_back({ ofRectangle(x + i * (w + gap), y, w, h), games[shown[i]]->title(), 0, shown[i] });
+	menuButtons.push_back({ ofRectangle(x + shown.size() * (w + gap), y, w, h), "Modo testeo", 0, -1 });
 
 	resultButtons = { { ofRectangle(ofGetWidth() * 0.5f - w * 0.5f, ofGetHeight() * 0.75f, w, h * 0.7f), "Volver al menú" } };
 }
@@ -83,10 +88,10 @@ void ofApp::update() {
 
 	if (state == APP_MENU) {
 		int chosen = updateDwell(menuButtons, dt);
-		if (chosen == (int)games.size())
+		if (chosen >= 0 && menuButtons[chosen].game < 0)
 			startTestMode();
 		else if (chosen >= 0)
-			startGame(chosen);
+			startGame(menuButtons[chosen].game);
 	} else if (state == APP_PLAYING) {
 		games[currentGame]->update(dt, tracker.forGames()); // sin los tokens inactivos (modo ancla)
 		if (games[currentGame]->isFinished()) {
@@ -138,14 +143,19 @@ void ofApp::startTestMode() {
 	if (!startTestStep()) testMode = false;
 }
 
+int ofApp::gameIndex(const std::string & id) const {
+	for (int i = 0; i < (int)games.size(); ++i)
+		if (games[i]->id() == id) return i;
+	return -1;
+}
+
 bool ofApp::startTestStep() {
 	auto & order = settings().testOrder;
 	while (testStep < (int)order.size()) {
-		for (int i = 0; i < (int)games.size(); ++i) {
-			if (games[i]->id() == order[testStep]) {
-				startGame(i);
-				return true;
-			}
+		int i = gameIndex(order[testStep]);
+		if (i >= 0) {
+			startGame(i);
+			return true;
 		}
 		ofLogWarning("ofApp") << "Juego desconocido en testOrder: " << order[testStep];
 		testStep++;
@@ -281,7 +291,8 @@ void ofApp::drawInstructionsPanel() {
 		lines = { "INSTRUCCIONES (I para ocultar)", "",
 			"Elige un minijuego para ver sus instrucciones:",
 			"teclas 1/2/3, clic, o un token 1,5 s sobre el boton.",
-			"Modo testeo (tecla 4): los tres juegos seguidos, en orden fijo." };
+			"Modo testeo (tecla 4): tutorial y los tres juegos seguidos, en orden fijo.",
+			"Tutorial solo (tecla 0). Flecha derecha: saltar un paso del tutorial." };
 	} else {
 		lines = games[currentGame]->instructions();
 		lines.insert(lines.begin(), { "INSTRUCCIONES: " + ofToUpper(games[currentGame]->title()) + " (I para ocultar)", "" });
@@ -353,7 +364,7 @@ void ofApp::drawDebugPanel() {
 		if (g.isJoined()) joined++;
 	lines.push_back("Grupos unidos: " + ofToString(joined));
 	lines.push_back("");
-	lines.push_back("1/2/3 juego | 4 modo testeo | M menu | R reiniciar | S simulador | I instrucciones | P diagnostico | K anclas | N nueva sesion | F pantalla completa");
+	lines.push_back("1/2/3 juego | 4 modo testeo | 0 tutorial | -> saltar paso | M menu | R reiniciar | S simulador | I instrucciones | P diagnostico | K anclas | N nueva sesion | F pantalla completa");
 
 	ofPushStyle();
 	int y = 24;
@@ -407,6 +418,14 @@ void ofApp::keyPressed(int key) {
 		break;
 	case '4':
 		startTestMode();
+		break;
+	case '0':
+		testMode = false;
+		if (gameIndex("tutorial") >= 0) startGame(gameIndex("tutorial"));
+		break;
+	case OF_KEY_RIGHT: // saltar un paso del tutorial (queda en el registro)
+		if (state == APP_PLAYING)
+			if (auto * t = dynamic_cast<Tutorial *>(games[currentGame].get())) t->skipStep();
 		break;
 	case 'm':
 	case 'M':
@@ -466,10 +485,10 @@ void ofApp::mousePressed(int x, int y, int button) {
 	if (state == APP_PLAYING) return;
 	for (int i = 0; i < (int)buttons.size(); ++i) {
 		if (!buttons[i].rect.inside(x, y)) continue;
-		if (state == APP_MENU && i == (int)games.size())
+		if (state == APP_MENU && buttons[i].game < 0)
 			startTestMode();
 		else if (state == APP_MENU)
-			startGame(i);
+			startGame(buttons[i].game);
 		else {
 			testMode = false;
 			goToMenu();
