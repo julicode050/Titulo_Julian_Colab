@@ -62,6 +62,7 @@ void Settings::load(const std::string & path) {
 		read(e, "zoneRadiusCm", ensamblaje.zoneRadiusCm);
 		read(e, "pickupRadiusCm", ensamblaje.pickupRadiusCm);
 		read(e, "minJoinedTokens", ensamblaje.minJoinedTokens);
+		read(e, "onePiecePerUnion", ensamblaje.onePiecePerUnion);
 		read(e, "figureRadiusCm", ensamblaje.figureRadiusCm);
 		read(e, "matchMaxDistCm", ensamblaje.matchMaxDistCm);
 		read(e, "slotOutlineAlpha", ensamblaje.slotOutlineAlpha);
@@ -161,6 +162,7 @@ void Settings::save(const std::string & path) const {
 		{ "zoneRadiusCm", ensamblaje.zoneRadiusCm },
 		{ "pickupRadiusCm", ensamblaje.pickupRadiusCm },
 		{ "minJoinedTokens", ensamblaje.minJoinedTokens },
+		{ "onePiecePerUnion", ensamblaje.onePiecePerUnion },
 		{ "figureRadiusCm", ensamblaje.figureRadiusCm },
 		{ "matchMaxDistCm", ensamblaje.matchMaxDistCm },
 		{ "slotOutlineAlpha", ensamblaje.slotOutlineAlpha },

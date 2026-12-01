@@ -252,3 +252,12 @@ Con 3 almohadillas no hace falta cambiar el reconocimiento del par, y perder una
 ### 2026-12-01 · La almohadilla del medio de B se quita físicamente, no por software
 **Decisión:** Julián quita el contacto físico de la almohadilla del medio de B. Se descartó ignorarla por software, que habría consistido en probar a quitar cada contacto del grupo y quedarse con el reparto que coincide con A y B.
 **Motivo:** quitarla físicamente no requiere cambiar el código y elimina el riesgo de que B, si pierde la punta del isósceles, forme con la almohadilla del medio un triángulo parecido a A. El software no puede resolver ese riesgo.
+
+### 2026-12-01 · Ensamblaje: unidos pueden fijar varias piezas sin separarse
+**Decisión:** mientras estén unidos, los tokens pueden fijar todas las piezas que quieran: llevan una a su lugar, se fija, toman la siguiente, y así. Fijar sigue requiriendo estar unidos. La regla anterior queda como opción (`ensamblaje.onePiecePerUnion`, ahora `false`).
+**Motivo:** con la regla «un fragmento fijado por unión» (03-10) había que separarse después de cada pieza. Eso contradice la regla del 09-11 de que la pareja elige cuándo y cuánto tiempo estar encajada. Además, en la prueba PR01 cada unión iba seguida de una «Separación voluntaria» medio segundo después que en realidad forzaba el juego, y eso ensuciaba el dato. Unirse sigue teniendo costo: unidos llevan una pieza a la vez y separados pueden llevar dos.
+**Reemplaza a:** "un fragmento fijado por unión" (2026-10-03).
+
+### 2026-12-01 · Ensamblaje: pausa entre rondas de 5,2 s a 2,3 s
+**Decisión:** animación de ensamblado 1,2 → 0,8 s (`assembleAnimSec`) y tiempo de la ronda en pantalla 4 → 1,5 s (`resultShowSec`).
+**Motivo:** pedido de Julián tras su prueba con los tokens reales: la espera entre figuras era demasiado larga.

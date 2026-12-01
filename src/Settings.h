@@ -62,13 +62,16 @@ struct Settings {
 		float zoneRadiusCm = 10.5f;
 		float pickupRadiusCm = 2.5f;
 		int minJoinedTokens = 2; // tokens unidos que deben estar en la zona para fijar un fragmento
+		// true: una pieza por unión (hay que separarse y volver a unir para fijar la siguiente).
+		// false: unidos pueden fijar todas las piezas que quieran sin separarse (desde 2026-12-01).
+		bool onePiecePerUnion = false;
 		float figureRadiusCm = 8.5f;
 		float matchMaxDistCm = 3.5f; // distancia máxima del token a su lugar para fijar el fragmento
 		// Opacidad de los contornos de cada lugar, por ciclo (1 = visible, 0 = solo la silueta).
 		std::vector<float> slotOutlineAlpha = { 1.0f, 1.0f, 0.6f, 0.3f, 0.0f, 0.0f };
 		float edgeMarginCm = 3.5f;
-		float assembleAnimSec = 1.2f;
-		float resultShowSec = 4.0f;
+		float assembleAnimSec = 0.8f;
+		float resultShowSec = 1.5f;
 	} ensamblaje;
 
 	// --- Resonancia Dividida ---

@@ -246,8 +246,9 @@ void Ensamblaje::update(float dt, const TokenTracker & tracker) {
 			toFix->fixed = true;
 			toFix->carrier = -1;
 			toFix->fixedAt = ofGetElapsedTimef();
-			for (int uid : g.uids)
-				spentUnion.insert(uid);
+			if (s.onePiecePerUnion)
+				for (int uid : g.uids)
+					spentUnion.insert(uid);
 			wrongNow.erase(toFix->index);
 			int remaining = (int)std::count_if(fragments.begin(), fragments.end(), [](auto & f) { return !f.fixed; });
 			event("fragment_fixed", "token=" + ofToString(carrier) + " restantes=" + ofToString(remaining), "Par");
@@ -407,8 +408,8 @@ std::vector<std::string> Ensamblaje::instructions() const {
 		"- Con la pieza sobre su lugar, unan los dos tokens: la pieza se fija.",
 		"- Lugar incorrecto: la pieza tiembla en rojo. Sin separarse,",
 		"  pueden deslizarla hasta el lugar correcto.",
-		"- Una pieza por unión: separen y vuelvan a unir los tokens",
-		"  para fijar la siguiente.",
+		s.onePiecePerUnion ? "- Una pieza por unión: separen y vuelvan a unir los tokens" : "- Unidos pueden fijar varias piezas seguidas, sin separarse.",
+		s.onePiecePerUnion ? "  para fijar la siguiente." : "  También pueden separarse para recoger dos piezas a la vez.",
 		"",
 		"GANAR: completar la figura. Se mide el tiempo de cada una.",
 		ofToString(frag.size()) + " figuras, de " + ofToString(lo) + " a " + ofToString(hi)

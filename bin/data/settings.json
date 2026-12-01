@@ -37,7 +37,7 @@
         "trackMaxJumpCm": 8.0
     },
     "ensamblaje": {
-        "assembleAnimSec": 1.2,
+        "assembleAnimSec": 0.8,
         "edgeMarginCm": 3.5,
         "figureRadiusCm": 8.5,
         "fragmentsPerCycle": [
@@ -50,8 +50,9 @@
         ],
         "matchMaxDistCm": 3.5,
         "minJoinedTokens": 2,
+        "onePiecePerUnion": false,
         "pickupRadiusCm": 2.5,
-        "resultShowSec": 4.0,
+        "resultShowSec": 1.5,
         "slotOutlineAlpha": [
             1.0,
             1.0,
