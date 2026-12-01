@@ -7,6 +7,7 @@ Commitments made while starting the minigame sprint (Oct 2026). Tick them off as
   - Plan: fabrication starts the week of 2026-10-05. On Monday 2026-10-05 Julián asks last year's student for his 3D models, to use as a starting point.
   - Status 2026-10-15: pad layout defined (docs/TOKENS.md, v1); Julián is designing the token bodies in Fusion.
   - **Status 2026-11-30: tokens fabricated.** Next step is testing them (task 7, section 7).
+- [x] **Tokens finalized (Julián, 2026-12-01):** B with 3 pads, failing contacts enlarged.
 - [ ] **Shape change in the fabricated tokens (2026-11-30):** (measured; values set — see below) A is **equilateral** and B is **isosceles** (not scalene as in TOKENS.md v1). Before testing:
   - measure B's real pad-centre distances (and A's) and send them to Claude, to update `tokenSidesMm` (B is still 15 / 23.25 / 35 mm) and the interlock distance `interlockedCentroidDistMm` (13.23 mm);
   - check in diagnostic mode (**P**) which letter B is read as (the old core may not read an isosceles triangle as 'E'); if it's another letter, add it to `tokenLetters` B;
@@ -152,14 +153,20 @@ All tasks are done on branch `tokens-v1` (Julián, 2026-11-10), merged into `mai
 - 2026-12-01: Julián enlarged the failing contact(s) ("it was too small") and reports it reads better; no photos after the change. The 3 interlocked photos with contacts 9–10 mm apart (not matching either token) remain unexplained — watch for it while playing.
 - [ ] Possible software help, not decided: recognize a token with one pad missing (2 contacts at a known distance) or a pair with 5 contacts.
 Most urgent first. Everything on branch `tokens-v1` (`git pull` first, then `make -j8 && make run`).
-- [ ] **1. Remove B's middle pad physically** (Julián, 2026-12-01). It is the lone pad on the centre line, on the tab side, the one closest to A when interlocked (≈ 26 / 27 / 31 mm from the other three). Ignoring it by software was offered and declined.
-- [ ] **2. Retest in diagnostic mode (P)**, pressing **C** first and holding each token **still for 10 s** before each photo (label each photo):
+- [x] **1. Remove B's middle pad physically** (Julián, 2026-12-01). It is the lone pad on the centre line, on the tab side, the one closest to A when interlocked (≈ 26 / 27 / 31 mm from the other three). Ignoring it by software was offered and declined.
+- [x] **2. Retest in diagnostic mode (P)** (done 2026-12-01, see results above), pressing **C** first and holding each token **still for 10 s** before each photo (label each photo):
   - A alone and B alone, 3 positions each: label must be A / B, "se parece a" error under ~3.5 mm;
   - correctly interlocked, 3–5 photos: "Par encajado: SI", the calibration block OK on all three lines;
   - wrong placements (side by side, diagonal, further apart, nearly touching): must say "no";
   - note whether contacts flicker while still (appear/disappear counters).
-- [ ] **3. Send the photos to Claude** to adjust tolerances if needed (`interlockedTolMm`, `interlockedPadTolMm`, `singleFitTolMm`).
+- [x] **3. Send the photos to Claude** to adjust tolerances if needed (`interlockedTolMm`, `interlockedPadTolMm`, `singleFitTolMm`).
 - [ ] **4. If recognition works: play each game once with the real tokens** (Modo testeo, with a pair code) and check the CSV: «Unión» / «Separación voluntaria» when expected, «Pieza fijada» in Ensamblaje, no spurious separations. Open the CSV in Excel.
 - [ ] 5. Check whether the clock/score cover game elements near the top edge.
 - [ ] 6. If all of the above works: decide with Claude whether to merge `tokens-v1` into `main` (task 7).
 - [ ] Claude: update docs/TOKENS.md with the fabricated geometry; report at the end of the day.
+
+## 9. Open after report 2026-12-01
+- [ ] Measure the enlarged contacts in diagnostic mode: "Contactos ahora" must stay fixed with the tokens still (no photos after the fix yet).
+- [ ] Play Ensamblaje with the real tokens under the new rule (joined can fix several pieces), then Resonancia and Marea full games, then Modo testeo with a test code.
+- [ ] All table games so far were played by **one person holding both tokens**; test with two people.
+- [ ] 💡 Idea on hold (Julián, 2026-12-01): **"modo ancla"** — each token only active while someone touches a fixed screen zone linked to it, so each token needs a different person. Not implemented.
