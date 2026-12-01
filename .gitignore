@@ -3,3 +3,6 @@ bin/*
 !bin/data/
 obj/
 bin/data/registros/
+
+# Fotos de las pruebas en la mesa (pesadas; solo locales)
+docs/tokens/fotos/
