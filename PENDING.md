@@ -7,7 +7,9 @@ Open commitments and the rules still to review while testing. Tick items off as 
 **State on 2026-12-01:** tokens fabricated and finalized; recognition, stable contacts, loss tolerances and anchors confirmed at the table; Ensamblaje, Resonancia and Marea played with two people; `tokens-v1` merged into `main`.
 
 ## 1. Before sessions with participants (most urgent)
-- [ ] **Try the new tutorial** (branch `testeo`: its own menu button «Conoce tu token», key 0, or Modo testeo): do the five guided steps read well at the table? Are the circles and the «Listo» buttons in good places? Does the free exploration add something? Values in `tutorial` in `settings.json`.
+- [ ] **Try the new tutorial** (branch `testeo`: its own menu button «Conoce tu token», key 0, or Modo testeo): do the five guided steps read well at the table? Are the circles and the «Listo» buttons in good places? Does the free exploration add something? Values in `tutorial` in `settings.json`. *Julián tried it at the table (2026-12-01); tell Claude how it went (steps, positions, timing) so values can be tuned.*
+- [ ] **Visuals** of the games and the tutorial (next focus of branch `testeo`, 2026-12-01).
+- [ ] **Merge `testeo` into `main`** once the tutorial and the new menu are validated (`main` is at `d6843a1`).
 - [ ] **Play Modo testeo once in full** with a test pair code (Tutorial → Ensamblaje → Resonancia → Marea). It's the flow of the real sessions and has never been played end to end. Also check the pause between games (`menu.testResultsSec` = 8 s).
 - [ ] **Open a real session CSV in Excel / the analysis sheet:** columns, accents, decimal comma. Check that «Pieza fijada» appears in an Ensamblaje game. So far only the file's bytes were checked.
 - [ ] **Add the new events to `Planilla_analisis_sesiones.xlsx`:** «Ancla tocada», «Ancla soltada», «Modo ancla encendido», «Modo ancla apagado», «Punto disuelto». From the tutorial: game «Tutorial», «Paso completado: <paso>», «Paso saltado: <paso>».
@@ -58,6 +60,7 @@ All values are in `bin/data/settings.json` and can be changed without recompilin
 - [ ] Claude: progress report when Julián asks.
 
 ## 6. Later / ideas
+- [ ] 💡 **Participant's idea (two-person test, 2026-12-01):** an alternative version with a single minigame that goes through stages and mixes the mechanics of the three games. Julián likes it but is thinking it over: it would change the analysis sheet, the CSV format and the thesis text. No decision yet.
 - [ ] 💡 Rotation matching in Ensamblaje (the piece must also be oriented). On hold: joined tokens turn together, which makes fine rotation hard.
 - [ ] Confirm the final number of tokens (2, one per person).
 - [ ] Scaling to 4 people (out of scope). Pair recognition assumes exactly two 3-pad tokens.
