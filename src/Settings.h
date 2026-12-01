@@ -72,6 +72,8 @@ struct Settings {
 		float edgeMarginCm = 3.5f;
 		float assembleAnimSec = 0.8f;
 		float resultShowSec = 1.5f;
+		// Semilla fija: todas las parejas ven las mismas figuras, cortes y posiciones (-1 = al azar).
+		int seed = 5678;
 	} ensamblaje;
 
 	// --- Resonancia Dividida ---

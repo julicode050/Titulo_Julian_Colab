@@ -70,6 +70,7 @@
         "onePiecePerUnion": false,
         "pickupRadiusCm": 2.5,
         "resultShowSec": 1.5,
+        "seed": 5678,
         "slotOutlineAlpha": [
             1.0,
             1.0,

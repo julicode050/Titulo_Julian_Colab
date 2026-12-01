@@ -356,3 +356,7 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 ### 2026-12-01 · Reloj de la sesión: código de la pareja arriba, pequeño
 **Decisión:** en la caja del reloj (esquina superior derecha), el código de la pareja va en letra pequeña arriba y el tiempo, del mismo tamaño que antes, abajo. La caja mantiene el ancho (7,5 cm) y crece de 1,9 a 2,3 cm de alto. Si el código no cabe, se recorta con «…».
 **Motivo:** Julián vio que un código largo empujaba el reloj fuera de la pantalla, y la cámara cenital necesita leer el tiempo.
+
+### 2026-12-01 · Ensamblaje con semilla fija
+**Decisión:** Ensamblaje usa una semilla fija (`ensamblaje.seed` = 5678). Cada ronda genera sus cortes, el giro de la figura y la posición de las piezas con la semilla más el número de ronda, así que la ronda N es igual en todas las sesiones. Con `seed` = −1 vuelve a ser al azar (útil para bodystorming).
+**Motivo:** sin semilla, cada pareja recibía piezas distintas y la dificultad dependía de la suerte. La hipótesis compara a cada pareja consigo misma, así que no era imprescindible, pero con la semilla también se pueden comparar los tiempos entre parejas. Resonancia y Marea ya tenían semilla fija. Pedido de Julián.

@@ -52,6 +52,9 @@ void Ensamblaje::startCycle() {
 	auto & s = settings().ensamblaje;
 	int n = s.fragmentsPerCycle[cycle];
 	float R = cm(s.figureRadiusCm);
+	// Generador propio de cada ciclo: con semilla fija, el ciclo N es igual en todas las sesiones.
+	std::mt19937 rng(s.seed >= 0 ? (unsigned)(s.seed + cycle) : std::random_device{}());
+	auto rnd = [&](float a, float b) { return std::uniform_real_distribution<float>(a, b)(rng); };
 
 	figure = figureShape(cycle);
 	for (auto & p : figure)
@@ -62,8 +65,8 @@ void Ensamblaje::startCycle() {
 	std::vector<float> spans(n);
 	float total = 0;
 	for (auto & w : spans)
-		total += (w = ofRandom(0.6f, 1.4f));
-	float rot = ofRandom(TWO_PI);
+		total += (w = rnd(0.6f, 1.4f));
+	float rot = rnd(0, TWO_PI);
 	fragments.clear();
 	float a0 = rot;
 	for (int i = 0; i < n; ++i) {
@@ -107,13 +110,13 @@ void Ensamblaje::startCycle() {
 	float sideX = (zone + ofGetWidth() * 0.5f - margin) * 0.5f; // centro de la franja lateral
 	std::vector<int> order(n);
 	std::iota(order.begin(), order.end(), 0);
-	std::shuffle(order.begin(), order.end(), std::default_random_engine((unsigned)ofRandom(1e6)));
-	int leftCount = (n + (ofRandom(1) < 0.5f ? 1 : 0)) / 2;
+	std::shuffle(order.begin(), order.end(), rng);
+	int leftCount = (n + (rnd(0, 1) < 0.5f ? 1 : 0)) / 2;
 	for (int i = 0; i < n; ++i) {
 		bool left = i < leftCount;
 		int k = left ? i : i - leftCount;
 		int count = left ? leftCount : n - leftCount;
-		float x = center.x + (left ? -sideX : sideX) + ofRandom(-cm(1.0f), cm(1.0f));
+		float x = center.x + (left ? -sideX : sideX) + rnd(-cm(1.0f), cm(1.0f));
 		// Modo ancla: la columna se acorta para no dejar piezas cerca de un ancla.
 		float top = margin, bottom = ofGetHeight() - margin;
 		while (bottom > top + cm(2.0f) && Anchors::inKeepOut(glm::vec2(x, bottom))) bottom -= cm(0.5f);

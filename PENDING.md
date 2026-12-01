@@ -10,7 +10,7 @@ Open commitments and the rules still to review while testing. Tick items off as 
 - [ ] **Play Modo testeo once in full** with a test pair code (Ensamblaje → Resonancia → Marea). It's the flow of the real sessions and has never been played end to end. Also check the pause between games (`menu.testResultsSec` = 8 s).
 - [ ] **Open a real session CSV in Excel / the analysis sheet:** columns, accents, decimal comma. Check that «Pieza fijada» appears in an Ensamblaje game. So far only the file's bytes were checked.
 - [ ] **Add the new events to `Planilla_analisis_sesiones.xlsx`:** «Ancla tocada», «Ancla soltada», «Modo ancla encendido», «Modo ancla apagado», «Punto disuelto».
-- [ ] **Fixed seed for Ensamblaje.** Piece positions and cut angles change every session (Resonancia and Marea are seeded), so difficulty differs between pairs. Decide before sessions with participants.
+- [x] **Fixed seed for Ensamblaje** (2026-12-01, `ensamblaje.seed` = 5678; −1 = random). Every pair gets the same figures, cuts and piece positions.
 - [ ] Check that the **clock** (top-right, 7.5 × 2.3 cm; pair code now small above the time, 2026-12-01) and the **score** (top-centre, Resonancia and Marea) don't cover nodes or points near the top edge.
 - [ ] **Thesis, spec 3.3:** rewrite it. With modo ancla on, the software (not the token's shape) prevents one-person use; the physical interlock sustains codependence.
 

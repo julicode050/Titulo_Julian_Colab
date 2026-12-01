@@ -69,6 +69,7 @@ void Settings::load(const std::string & path) {
 		read(e, "edgeMarginCm", ensamblaje.edgeMarginCm);
 		read(e, "assembleAnimSec", ensamblaje.assembleAnimSec);
 		read(e, "resultShowSec", ensamblaje.resultShowSec);
+		read(e, "seed", ensamblaje.seed);
 	}
 	if (j.contains("resonancia")) {
 		auto & r = j["resonancia"];
@@ -186,6 +187,7 @@ void Settings::save(const std::string & path) const {
 		{ "edgeMarginCm", ensamblaje.edgeMarginCm },
 		{ "assembleAnimSec", ensamblaje.assembleAnimSec },
 		{ "resultShowSec", ensamblaje.resultShowSec },
+		{ "seed", ensamblaje.seed },
 	};
 	j["resonancia"] = {
 		{ "cycles", resonancia.cycles },
