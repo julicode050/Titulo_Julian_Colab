@@ -373,3 +373,11 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 - El tutorial no tiene botón en el menú (el menú no cabe con cinco botones). Se corre con el modo testeo o solo con la tecla 0.
 **Motivo:** pedido de Julián. El modo testeo empezaba directamente con Ensamblaje, sin un momento para conocer el token, el ancla y el encaje. Se eligió una introducción guiada más una exploración libre, una sola vez al inicio, que la pareja termina cuando decide, y que queda registrada para ver cuánto tarda cada pareja en entender el token.
 **Commit:** `6fd8807`
+
+### 2026-12-01 · Menú en dos grupos: individuales y sesión completa
+**Decisión:** la pantalla de inicio agrupa los botones en dos marcos.
+- **Individuales** (arriba): Conoce tu token (tutorial), Ensamblaje Progresivo, Resonancia Dividida y Marea de Presión, cada uno por separado.
+- **Sesión completa** (abajo): Modo testeo, que corre el tutorial y los tres juegos seguidos.
+El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 × 5 cm); los cuatro de arriba ocupan 47,6 cm de los 52,7 cm de ancho.
+**Motivo:** pedido de Julián, para separar los juegos sueltos del recorrido completo de una sesión.
+**Reemplaza a:** «el tutorial no tiene botón en el menú» (entrada anterior del mismo día).

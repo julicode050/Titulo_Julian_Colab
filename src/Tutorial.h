@@ -12,7 +12,6 @@ class Tutorial : public Minigame {
 public:
 	std::string id() const override { return "tutorial"; }
 	std::string title() const override { return "Conoce tu token"; }
-	bool inMenu() const override { return false; } // solo en el modo testeo (o tecla 0)
 	void start() override;
 	void update(float dt, const TokenTracker & tracker) override;
 	void draw(const TokenTracker & tracker) override;

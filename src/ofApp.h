@@ -67,6 +67,7 @@ private:
 	int currentGame = -1;
 	AppState state = APP_SESSION_START;
 	std::vector<Button> menuButtons;
+	std::vector<std::pair<std::string, ofRectangle>> menuGroups; // título y marco de cada grupo del menú
 	std::vector<Button> resultButtons;
 	bool showDebug = true;
 	bool showInstructions = false;

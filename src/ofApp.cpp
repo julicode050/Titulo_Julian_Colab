@@ -26,7 +26,7 @@ void ofApp::setup() {
 	games.push_back(std::make_unique<Ensamblaje>());
 	games.push_back(std::make_unique<Resonancia>());
 	games.push_back(std::make_unique<Marea>());
-	games.push_back(std::make_unique<Tutorial>()); // sin botón: va al inicio del modo testeo
+	games.push_back(std::make_unique<Tutorial>()); // también va al inicio del modo testeo
 
 	layoutButtons();
 
@@ -37,22 +37,34 @@ void ofApp::setup() {
 }
 
 void ofApp::layoutButtons() {
-	// Un botón por juego del menú y uno más, "Modo testeo", que corre el tutorial y los juegos seguidos.
-	std::vector<int> shown;
-	for (int i = 0; i < (int)games.size(); ++i)
-		if (games[i]->inMenu()) shown.push_back(i);
-	int count = (int)shown.size() + 1;
+	// Dos grupos: arriba, cada juego por separado (tutorial primero); abajo, el modo testeo,
+	// que corre el tutorial y los tres juegos seguidos.
 	float w = settings().cm(11.0f);
 	float h = settings().cm(5.0f);
 	float gap = settings().cm(1.2f);
-	float total = count * w + (count - 1) * gap;
-	float x = (ofGetWidth() - total) * 0.5f;
-	float y = ofGetHeight() * 0.5f - h * 0.5f;
+	float pad = settings().cm(0.8f); // margen del marco de cada grupo
+	float header = settings().cm(1.5f); // alto del título del grupo
+	float cy = ofGetHeight() * 0.5f;
+
+	std::vector<int> order;
+	int tut = gameIndex("tutorial");
+	if (tut >= 0) order.push_back(tut);
+	for (int i = 0; i < (int)games.size(); ++i)
+		if (i != tut) order.push_back(i);
 
 	menuButtons.clear();
-	for (size_t i = 0; i < shown.size(); ++i)
-		menuButtons.push_back({ ofRectangle(x + i * (w + gap), y, w, h), games[shown[i]]->title(), 0, shown[i] });
-	menuButtons.push_back({ ofRectangle(x + shown.size() * (w + gap), y, w, h), "Modo testeo", 0, -1 });
+	menuGroups.clear();
+	float total = order.size() * w + (order.size() - 1) * gap;
+	float x = (ofGetWidth() - total) * 0.5f;
+	float y = cy - settings().cm(6.5f);
+	for (size_t i = 0; i < order.size(); ++i)
+		menuButtons.push_back({ ofRectangle(x + i * (w + gap), y, w, h), games[order[i]]->title(), 0, order[i] });
+	menuGroups.push_back({ "Individuales", ofRectangle(x - pad, y - header - pad, total + 2 * pad, h + header + 2 * pad) });
+
+	x = (ofGetWidth() - w) * 0.5f;
+	y = cy + settings().cm(3.0f);
+	menuButtons.push_back({ ofRectangle(x, y, w, h), "Modo testeo", 0, -1 });
+	menuGroups.push_back({ "Sesión completa", ofRectangle(x - pad, y - header - pad, w + 2 * pad, h + header + 2 * pad) });
 
 	resultButtons = { { ofRectangle(ofGetWidth() * 0.5f - w * 0.5f, ofGetHeight() * 0.75f, w, h * 0.7f), "Volver al menú" } };
 }
@@ -202,6 +214,16 @@ void ofApp::draw() {
 	}
 
 	if (state == APP_MENU) {
+		ofPushStyle();
+		for (auto & [title, r] : menuGroups) {
+			ofNoFill();
+			ofSetLineWidth(1);
+			ofSetColor(Ui::neutral, 110);
+			ofDrawRectRounded(r, 16);
+			ofSetColor(Ui::neutral);
+			Ui::text(title, r.getCenter().x, r.y + settings().cm(0.8f) + settings().cm(0.6f), 0);
+		}
+		ofPopStyle();
 		drawButtons(menuButtons);
 	} else if (state == APP_PLAYING) {
 		games[currentGame]->draw(tracker);
@@ -289,6 +311,7 @@ void ofApp::drawInstructionsPanel() {
 	std::vector<std::string> lines;
 	if (state == APP_MENU || currentGame < 0) {
 		lines = { "INSTRUCCIONES (I para ocultar)", "",
+			"Arriba, cada juego por separado (y el tutorial); abajo, el modo testeo.",
 			"Elige un minijuego para ver sus instrucciones:",
 			"teclas 1/2/3, clic, o un token 1,5 s sobre el boton.",
 			"Modo testeo (tecla 4): tutorial y los tres juegos seguidos, en orden fijo.",
