@@ -100,7 +100,7 @@ struct Settings {
 	struct {
 		// Cada punto es una presión que sube sola; si llega al máximo revienta (resta).
 		// Un token encima la baja; al llegar a cero el punto se disuelve (suma). Unidos la bajan más rápido.
-		float sessionSec = 150.0f;
+		float sessionSec = 60.0f;
 		int maxActivePoints = 3;
 		float spawnMinSec = 3.0f;
 		float spawnMaxSec = 6.0f;

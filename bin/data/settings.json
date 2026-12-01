@@ -94,7 +94,7 @@
         "pointRadiusCm": 2.6,
         "risePerSec": 0.03,
         "seed": 4321,
-        "sessionSec": 150.0,
+        "sessionSec": 60.0,
         "spawnMaxSec": 6.0,
         "spawnMinSec": 3.0,
         "startPressure": 0.4

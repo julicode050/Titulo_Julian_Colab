@@ -314,3 +314,7 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 - Los resultados de Marea muestran el puntaje, los puntos disueltos (con un token o unidos) y los reventados.
 
 **Motivo:** Julián dijo que el puntaje no se entendía.
+
+### 2026-12-01 · Marea de Presión dura 1 minuto
+**Decisión:** la partida pasa de 150 s a **60 s** (`marea.sessionSec`). El resto no cambia: un punto cada 3–6 s y un máximo de 3 a la vez.
+**Motivo:** pedido de Julián. Con estos valores aparecen unos 10 a 15 puntos por partida.

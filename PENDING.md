@@ -65,7 +65,7 @@ All values below live in `bin/data/settings.json` and can be changed without rec
 - [ ] **Spacing and node count aren't independent:** at 24 cm there are always 3 single nodes (4 don't fit), while at 6 and 14 cm there can be 4. Keep this in mind when analysing far-spacing cycles. (Report 2026-11-10.)
 
 **Marea de Presión** (mechanic inverted 2026-12-01; items below the first are the old rules, kept for history)
-- [ ] **New mechanic (2026-12-01):** pressure starts 40 % and rises 0.03/s (bursts in ~20 s, −5, «Punto perdido»); one token lowers it (~5 s to dissolve), joined ~2 s; dissolved = +5, «Punto disuelto». 150 s, a point every 3–6 s, max 3. Bigger score with +N/−N marks. Calibrate at the table: is it understandable, is 150 s right, do pairs really choose between joining and splitting? Add «Punto disuelto» to the Excel sheet.
+- [ ] **New mechanic (2026-12-01):** pressure starts 40 % and rises 0.03/s (bursts in ~20 s, −5, «Punto perdido»); one token lowers it (~5 s to dissolve), joined ~2 s; dissolved = +5, «Punto disuelto». **60 s** (150 s until later on 2026-12-01), a point every 3–6 s, max 3. Bigger score with +N/−N marks. Calibrate at the table: is it understandable, is 60 s right, do pairs really choose between joining and splitting? Add «Punto disuelto» to the Excel sheet.
 - [ ] ~~Session 330 s.~~ At most 3 points at once, a new one every 6–12 s. Each point lasts 40 s.
 - [ ] Fill starts at 60 %, decays 0.04/s. Fill gain is +0.05/s with 1 token, **+0.125/s joined**. Score is 1/s low mode, **2.5/s high mode**. **A point that empties costs −10** (`lostPointPenalty`); one that expires costs nothing. (Changed 2026-11-10, task 3.)
 - [ ] A point disappears when empty or at the end of its lifetime.
