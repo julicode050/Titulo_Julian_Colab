@@ -248,3 +248,7 @@ Con 3 almohadillas no hace falta cambiar el reconocimiento del par, y perder una
 ### 2026-11-30 · Cada token se identifica por sus lados (antes «en espera»)
 **Decisión:** un trío de contactos se etiqueta como el token de `tokenSidesMm` al que más se parecen sus lados, si el error medio es ≤ 3,5 mm (`singleFitTolMm`). Si no se parece a ninguno, se usa la letra del clasificador, como antes. `classifyShape` no se modificó.
 **Motivo:** en la prueba en la mesa A se leyó 3 veces como 'C' (isósceles) y una vez quedó etiquetado como B. Por lados, A siempre estuvo a 1,3–3 mm de su medida y a 7–9 mm de la de B. Julián aprobó el cambio con los datos de la prueba.
+
+### 2026-12-01 · La almohadilla del medio de B se quita físicamente, no por software
+**Decisión:** Julián quita el contacto físico de la almohadilla del medio de B. Se descartó ignorarla por software, que habría consistido en probar a quitar cada contacto del grupo y quedarse con el reparto que coincide con A y B.
+**Motivo:** quitarla físicamente no requiere cambiar el código y elimina el riesgo de que B, si pierde la punta del isósceles, forme con la almohadilla del medio un triángulo parecido a A. El software no puede resolver ese riesgo.

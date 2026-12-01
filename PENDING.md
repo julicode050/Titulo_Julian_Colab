@@ -141,7 +141,7 @@ All tasks are done on branch `tokens-v1` (Julián, 2026-11-10), merged into `mai
 
 ## 8. Plan for Tuesday 2026-12-01 (from report 2026-11-30)
 Most urgent first. Everything on branch `tokens-v1` (`git pull` first, then `make -j8 && make run`).
-- [ ] **1. Disable B's middle pad** (insulating tape or cut its link to the cylinder).
+- [ ] **1. Remove B's middle pad physically** (Julián, 2026-12-01). It is the lone pad on the centre line, on the tab side, the one closest to A when interlocked (≈ 26 / 27 / 31 mm from the other three). Ignoring it by software was offered and declined.
 - [ ] **2. Retest in diagnostic mode (P)**, pressing **C** first and holding each token **still for 10 s** before each photo (label each photo):
   - A alone and B alone, 3 positions each: label must be A / B, "se parece a" error under ~3.5 mm;
   - correctly interlocked, 3–5 photos: "Par encajado: SI", the calibration block OK on all three lines;
