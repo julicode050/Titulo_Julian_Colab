@@ -392,3 +392,4 @@ El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 
 ### 2026-12-01 · Marea y Ensamblaje dejan libre la franja del reloj y del puntaje
 **Decisión:** los puntos de Marea aparecen como mínimo 2 cm más abajo del margen superior (igual que los nodos de Resonancia), y ninguna punta de una pieza de Ensamblaje queda en espera a menos de 3 cm del borde superior. Así el reloj (arriba a la derecha) y el puntaje (arriba al centro) no tapan elementos del juego.
 **Motivo:** revisión del pendiente del reloj y el puntaje. En el código, un punto de Marea (radio 2,6 cm, centro a ≥ 4 cm del borde) podía quedar hasta ~1,2 cm bajo el reloj o el puntaje, y una pieza de Ensamblaje en la columna derecha podía asomar bajo el reloj. Resonancia ya dejaba esa franja libre. Con la semilla fija, las piezas siguen en la misma posición en todas las sesiones.
+**Commit:** `260cf07`
