@@ -123,6 +123,7 @@
         "cycleSec": 18.0,
         "cycles": 6,
         "doubleFillSec": 2.5,
+        "doubleMoveMinCm": 12.0,
         "doubleRespawnSec": 1.0,
         "doubleValue": 3.0,
         "drainPerSec": 0.25,
@@ -132,13 +133,9 @@
         "joinedFillSec": 1.5,
         "maxIndividualNodes": 5,
         "minIndividualNodes": 4,
+        "minNodeDistanceCm": 8.0,
         "nodeRadiusCm": 2.2,
-        "seed": 1234,
-        "spacingsCm": [
-            6.0,
-            14.0,
-            24.0
-        ]
+        "seed": 1234
     },
     "simulador": {
         "tokenSideCm": 2.5

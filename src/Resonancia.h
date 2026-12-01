@@ -3,11 +3,10 @@
 #include <random>
 
 // Resonancia Dividida
-// Ciclos cortos, cada uno con 3-4 nodos individuales (anillo simple, se activan con 1 token) y
-// 1 nodo doble opcional al centro (anillo doble, requiere los 2 tokens unidos) que vale más.
-// En el tiempo del ciclo no alcanza a hacerse todo unidos: la pareja decide cuándo repartirse
-// y cuándo unirse. La distancia entre los nodos individuales varía de ciclo a ciclo
-// (cerca / medio / lejos), para que separarse no sea siempre la estrategia obvia.
+// Ciclos cortos, cada uno con 4-5 nodos simples (anillo simple, se activan con 1 token; unidos,
+// más rápido) repartidos al azar por la pantalla, y 1 nodo doble opcional (anillo doble, requiere
+// los 2 tokens unidos) que vale más y reaparece en otro lugar al azar cada vez que se completa.
+// La pareja decide cuándo repartirse y cuándo unirse.
 class Resonancia : public Minigame {
 public:
 	std::string id() const override { return "resonancia"; }
@@ -30,14 +29,14 @@ private:
 	};
 
 	void startCycle();
-	bool layoutIndividualNodes(int count, float spacing);
+	bool freeSpot(const glm::vec2 & p, bool forDouble, const Node * ignore = nullptr) const;
+	bool randomSpot(glm::vec2 & out, bool forDouble, const Node * ignore = nullptr);
 	float points() const;
 
 	bool finished = false;
 	int cycle = 0;
 	float cycleTime = 0;
 	std::vector<Node> nodes;
-	std::vector<float> spacingSequence; // una distancia por ciclo, barajada con semilla fija
 	std::vector<int> countSequence;
 	std::mt19937 rng;
 

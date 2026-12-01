@@ -79,7 +79,8 @@ void Settings::load(const std::string & path) {
 		read(r, "centerClearCm", resonancia.centerClearCm);
 		read(r, "minIndividualNodes", resonancia.minIndividualNodes);
 		read(r, "maxIndividualNodes", resonancia.maxIndividualNodes);
-		read(r, "spacingsCm", resonancia.spacingsCm);
+		read(r, "minNodeDistanceCm", resonancia.minNodeDistanceCm);
+		read(r, "doubleMoveMinCm", resonancia.doubleMoveMinCm);
 		read(r, "nodeRadiusCm", resonancia.nodeRadiusCm);
 		read(r, "activationRadiusCm", resonancia.activationRadiusCm);
 		read(r, "fillSec", resonancia.fillSec);
@@ -194,7 +195,8 @@ void Settings::save(const std::string & path) const {
 		{ "centerClearCm", resonancia.centerClearCm },
 		{ "minIndividualNodes", resonancia.minIndividualNodes },
 		{ "maxIndividualNodes", resonancia.maxIndividualNodes },
-		{ "spacingsCm", resonancia.spacingsCm },
+		{ "minNodeDistanceCm", resonancia.minNodeDistanceCm },
+		{ "doubleMoveMinCm", resonancia.doubleMoveMinCm },
 		{ "nodeRadiusCm", resonancia.nodeRadiusCm },
 		{ "activationRadiusCm", resonancia.activationRadiusCm },
 		{ "fillSec", resonancia.fillSec },

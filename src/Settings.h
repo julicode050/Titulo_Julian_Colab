@@ -83,10 +83,11 @@ struct Settings {
 		int minIndividualNodes = 4;
 		int maxIndividualNodes = 5; // si no caben a la distancia del ciclo, se usan menos (la distancia no se achica)
 		float doubleRespawnSec = 1.0f; // el nodo doble reaparece este tiempo después de completarse (< 0 = no reaparece)
-		std::vector<float> spacingsCm = { 6.0f, 14.0f, 24.0f }; // cerca / medio / lejos
+		float minNodeDistanceCm = 8.0f; // separación mínima entre nodos simples (posiciones al azar)
 		float individualValue = 1.0f; // puntos por nodo individual
 		float doubleValue = 3.0f; // puntos por el nodo doble (opcional)
-		float centerClearCm = 7.0f; // los nodos individuales se mantienen a esta distancia del nodo doble
+		float centerClearCm = 7.0f; // los nodos simples se mantienen a esta distancia del nodo doble
+		float doubleMoveMinCm = 12.0f; // el nodo doble reaparece al menos a esta distancia de donde estaba
 		float nodeRadiusCm = 2.2f;
 		float activationRadiusCm = 3.5f;
 		float fillSec = 3.5f; // nodo simple con 1 token

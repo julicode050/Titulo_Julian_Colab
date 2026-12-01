@@ -3,19 +3,15 @@
 
 void Resonancia::start() {
 	auto & s = settings().resonancia;
-	// Semilla fija: todas las sesiones ven la misma secuencia de distancias y nodos,
+	// Semilla fija: todas las sesiones ven la misma secuencia de nodos (cantidad y posiciones),
 	// lo que permite comparar parejas de forma cualitativa.
 	rng.seed(s.seed);
 
-	// Secuencia balanceada: cada distancia aparece las mismas veces (±1), en orden barajado.
-	spacingSequence.clear();
 	countSequence.clear();
 	for (int c = 0; c < s.cycles; ++c) {
-		spacingSequence.push_back(s.spacingsCm[c % s.spacingsCm.size()]);
 		std::uniform_int_distribution<int> count(s.minIndividualNodes, s.maxIndividualNodes);
 		countSequence.push_back(count(rng));
 	}
-	std::shuffle(spacingSequence.begin(), spacingSequence.end(), rng);
 
 	cycle = 0;
 	finished = false;
@@ -25,38 +21,34 @@ void Resonancia::start() {
 	startCycle();
 }
 
-// Ubica `count` nodos como polígono regular de lado `spacing`, dentro de la pantalla y lejos
-// del nodo doble del centro. Devuelve false si no caben a esa distancia exacta.
-bool Resonancia::layoutIndividualNodes(int count, float spacing) {
+// Un lugar sirve si queda dentro de los márgenes, lejos de las anclas y separado de los demás
+// nodos: los simples entre sí por minNodeDistanceCm, y del nodo doble por centerClearCm.
+bool Resonancia::freeSpot(const glm::vec2 & p, bool forDouble, const Node * ignore) const {
 	auto & s = settings().resonancia;
 	float margin = cm(s.edgeMarginCm);
-	float clear = cm(s.centerClearCm);
-	glm::vec2 screenCenter(ofGetWidth() * 0.5f, ofGetHeight() * 0.5f);
-	std::uniform_real_distribution<float> angle(0, TWO_PI);
+	// Arriba se deja además libre la franja del reloj y del puntaje.
+	if (p.x < margin || p.x > ofGetWidth() - margin || p.y < margin + cm(2.0f) || p.y > ofGetHeight() - margin) return false;
+	if (Anchors::inKeepOut(p)) return false; // modo ancla: lejos de las anclas
+	for (auto & n : nodes) {
+		if (&n == ignore || n.completed) continue;
+		float minDist = forDouble || n.isDouble ? cm(s.centerClearCm) : cm(s.minNodeDistanceCm);
+		if (glm::distance(p, n.pos) < minDist) return false;
+	}
+	return true;
+}
+
+bool Resonancia::randomSpot(glm::vec2 & out, bool forDouble, const Node * ignore) {
+	auto & s = settings().resonancia;
+	float margin = cm(s.edgeMarginCm);
 	std::uniform_real_distribution<float> ux(margin, ofGetWidth() - margin);
 	std::uniform_real_distribution<float> uy(margin, ofGetHeight() - margin);
-	float circumradius = count == 2 ? spacing * 0.5f : spacing / (2.0f * sin(PI / count));
-
 	for (int attempt = 0; attempt < 2000; ++attempt) {
-		glm::vec2 c(ux(rng), uy(rng));
-		float rot = angle(rng);
-		std::vector<glm::vec2> pts;
-		bool fits = true;
-		for (int i = 0; i < count && fits; ++i) {
-			float a = rot + i * TWO_PI / count;
-			glm::vec2 p = c + glm::vec2(cos(a), sin(a)) * circumradius;
-			if (p.x < margin || p.x > ofGetWidth() - margin || p.y < margin || p.y > ofGetHeight() - margin) fits = false;
-			if (glm::distance(p, screenCenter) < clear) fits = false;
-			if (Anchors::inKeepOut(p)) fits = false; // modo ancla: lejos de las anclas
-			pts.push_back(p);
+		glm::vec2 p(ux(rng), uy(rng));
+		if (ignore && glm::distance(p, ignore->pos) < cm(s.doubleMoveMinCm)) continue; // el doble se muda
+		if (freeSpot(p, forDouble, ignore)) {
+			out = p;
+			return true;
 		}
-		if (!fits) continue;
-		for (auto & p : pts) {
-			Node n;
-			n.pos = p;
-			nodes.push_back(n);
-		}
-		return true;
 	}
 	return false;
 }
@@ -65,29 +57,28 @@ void Resonancia::startCycle() {
 	cycleTime = 0;
 	nodes.clear();
 
-	// Nodos individuales: si no caben a la distancia del ciclo, se usan menos nodos;
-	// la distancia nunca se achica (es la variable de interés).
-	float spacing = spacingSequence[cycle];
-	int count = countSequence[cycle];
-	while (count > 2 && !layoutIndividualNodes(count, cm(spacing)))
-		count--;
-	if (nodes.empty()) {
-		layoutIndividualNodes(2, cm(spacing));
-		ofLogWarning("Resonancia") << "No caben nodos a " << spacing << " cm";
-	}
-	individualTotal += (int)nodes.size();
-
-	// Nodo doble opcional, al centro
+	// Nodo doble opcional: el primero de cada ciclo al centro
 	Node d;
 	d.pos = glm::vec2(ofGetWidth() * 0.5f, ofGetHeight() * 0.5f);
 	d.isDouble = true;
 	nodes.push_back(d);
 	doubleTotal += 1;
 
+	// Nodos simples repartidos al azar por la pantalla
+	int count = countSequence[cycle];
+	for (int i = 0; i < count; ++i) {
+		Node n;
+		if (!randomSpot(n.pos, false)) {
+			ofLogWarning("Resonancia") << "Solo caben " << i << " nodos simples";
+			break;
+		}
+		nodes.push_back(n);
+		individualTotal += 1;
+	}
+
 	// "phase_start": el registro lo anota como "Cambio de fase" (salvo el primero, que coincide
 	// con el inicio del juego).
-	event("phase_start", "ciclo=" + ofToString(cycle + 1) + " nodos=" + ofToString((int)nodes.size() - 1)
-			+ " distanciaCm=" + ofToString(spacing));
+	event("phase_start", "ciclo=" + ofToString(cycle + 1) + " nodos=" + ofToString((int)nodes.size() - 1));
 }
 
 float Resonancia::points() const {
@@ -102,12 +93,16 @@ void Resonancia::update(float dt, const TokenTracker & tracker) {
 	float radius = cm(s.activationRadiusCm);
 
 	for (auto & n : nodes) {
-		// El nodo doble reaparece en el centro poco después de completarse.
+		// El nodo doble reaparece en otro lugar al azar poco después de completarse.
 		if (n.completed && n.isDouble && s.doubleRespawnSec >= 0 && ofGetElapsedTimef() - n.completedAt > s.doubleRespawnSec) {
-			n.completed = false;
-			n.fill = 0;
-			n.actor = "No aplica";
-			doubleTotal += 1;
+			glm::vec2 p;
+			if (randomSpot(p, true, &n)) {
+				n.pos = p;
+				n.completed = false;
+				n.fill = 0;
+				n.actor = "No aplica";
+				doubleTotal += 1;
+			}
 		}
 		if (n.completed) continue;
 
@@ -218,9 +213,9 @@ std::vector<std::string> Resonancia::instructions() const {
 		"  los 2 tokens UNIDOS, en " + num(s.joinedFillSec) + " s. Valen " + num(s.individualValue) + " pt.",
 		"- Nodo de anillo doble (centro, opcional): se activa con los 2 tokens UNIDOS",
 		"  encima durante " + num(s.doubleFillSec) + " s. Vale " + num(s.doubleValue) + " pts.",
-		s.doubleRespawnSec >= 0 ? "  Al completarlo, aparece otro en el centro." : "",
+		s.doubleRespawnSec >= 0 ? "  Al completarlo, aparece otro en un lugar al azar." : "",
 		"- No alcanza el tiempo para hacerlo todo juntos: decidan cuándo repartirse.",
-		"- La distancia entre los nodos simples cambia en cada ciclo.",
+		"- Los nodos aparecen en lugares al azar en cada ciclo.",
 		"",
 		"GANAR: puntaje al terminar (" + ofToString(s.cycles) + " ciclos, " + num(std::round(minutes * 10) / 10) + " min).",
 	};

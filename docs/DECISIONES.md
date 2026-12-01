@@ -327,3 +327,14 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 
 **Motivo:** Julián vio mucho tiempo muerto: los nodos se terminaban antes del final de la ronda.
 **Límite comprobado:** los nodos simples se ubican en un polígono regular cuyo lado es la distancia de la ronda. A 6 cm caben 5; a 14 cm, 4; a 24 cm, 3. Si no caben, se usan menos nodos y la distancia no se achica (regla del 10-11). Pedir un nodo más solo cambia las rondas cercanas.
+
+### 2026-12-01 · Resonancia: nodos al azar, sin distancia controlada; el doble reaparece en otro lugar
+**Decisión:**
+- Los nodos simples se reparten **al azar** por la pantalla, con semilla fija.
+  - Ya no se ubican en un polígono regular, que se veía como un círculo, y se elimina la variable de distancia por ronda (6, 14 o 24 cm, `spacingsCm`).
+  - Solo se exige una separación mínima de 8 cm entre nodos simples (`minNodeDistanceCm`) y de 7 cm al nodo doble.
+  - Los nodos quedan dentro de los márgenes, lejos de las anclas y fuera de la franja del reloj y el puntaje.
+- El nodo doble empieza cada ronda al centro. Al completarse **reaparece en otro lugar al azar**, al menos a 12 cm de donde estaba (`doubleMoveMinCm`).
+
+**Motivo:** el círculo era solo la forma de controlar la distancia de la ronda (decisión del 10-11). Julián lo encontró innecesario y poco útil: era predecible y limitaba cuántos nodos cabían. Se eligió la opción B (al azar), sin conservar la distancia mínima por ronda. Ahora caben todos los nodos pedidos (4 a 5). El doble se muda para que unirse implique moverse.
+**Reemplaza a:** la distancia variable entre nodos (10-11) y la cadena propuesta antes en el mismo día.
