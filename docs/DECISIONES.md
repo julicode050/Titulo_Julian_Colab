@@ -352,3 +352,7 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 ### 2026-12-01 · No se verifica el límite de toques de la pantalla
 **Decisión:** se da por cerrada la prueba en la mesa con dos personas (hecha por Julián) y no se medirá cuántos toques simultáneos admite la pantalla.
 **Motivo:** decisión de Julián tras la prueba con dos personas; el límite no le parece relevante para el prototipo. Si aparecieran tokens que se pierden con las anclas tocadas, esta sería la primera causa a revisar.
+
+### 2026-12-01 · Reloj de la sesión: código de la pareja arriba, pequeño
+**Decisión:** en la caja del reloj (esquina superior derecha), el código de la pareja va en letra pequeña arriba y el tiempo, del mismo tamaño que antes, abajo. La caja mantiene el ancho (7,5 cm) y crece de 1,9 a 2,3 cm de alto. Si el código no cabe, se recorta con «…».
+**Motivo:** Julián vio que un código largo empujaba el reloj fuera de la pantalla, y la cámara cenital necesita leer el tiempo.

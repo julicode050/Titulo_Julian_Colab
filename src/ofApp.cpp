@@ -228,14 +228,28 @@ void ofApp::draw() {
 // Reloj de la sesión en la esquina superior derecha, grande para que lo lea la cámara cenital.
 void ofApp::drawClock() {
 	if (!session.started()) return;
-	float w = settings().cm(7.5f), h = settings().cm(1.9f);
+	// Código de la pareja pequeño arriba y tiempo grande abajo. El ancho de la caja es fijo:
+	// un código largo se recorta con "…" para no empujar el reloj fuera de la pantalla.
+	float w = settings().cm(7.5f), h = settings().cm(2.3f);
 	ofRectangle box(ofGetWidth() - w - 12, 12, w, h);
+	std::string code = session.pairCode();
+	float maxW = w - settings().cm(0.6f);
+	if (Ui::textWidth(code, 0) > maxW) {
+		while (!code.empty() && Ui::textWidth(code + "…", 0) > maxW) {
+			// Quita un carácter completo (UTF-8), para no cortar una tilde a medias.
+			while (!code.empty() && ((unsigned char)code.back() & 0xC0) == 0x80) code.pop_back();
+			if (!code.empty()) code.pop_back();
+		}
+		code += "…";
+	}
 	ofPushStyle();
 	ofFill();
 	ofSetColor(0, 0, 0, 220);
 	ofDrawRectRounded(box, 8);
+	ofSetColor(200);
+	Ui::text(code, box.getCenter().x, box.y + h * 0.22f, 0);
 	ofSetColor(255);
-	Ui::text(session.pairCode() + "  " + session.clockText(), box.getCenter().x, box.getCenter().y, 2);
+	Ui::text(session.clockText(), box.getCenter().x, box.y + h * 0.64f, 2);
 	ofPopStyle();
 }
 

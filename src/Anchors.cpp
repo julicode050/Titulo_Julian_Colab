@@ -123,7 +123,7 @@ std::vector<std::string> Anchors::warnings() const {
 		glm::vec2 c(ofGetWidth() * 0.5f, ofGetHeight() * 0.5f);
 		if (glm::distance(z.center, c) - z.radius - s.cm(s.ensamblaje.zoneRadiusCm) < clear)
 			out.push_back("Ancla " + z.label + " a menos de " + ofToString(s.ancla.clearanceCm, 0) + " cm de la zona de Ensamblaje");
-		if (z.center.y - z.radius < s.cm(2.0f) + clear
+		if (z.center.y - z.radius < s.cm(2.6f) + clear
 			&& (z.center.x + z.radius > ofGetWidth() - s.cm(7.5f) - clear || std::fabs(z.center.x - c.x) < s.cm(4.0f) + clear))
 			out.push_back("Ancla " + z.label + " cerca del reloj o del puntaje");
 		for (auto & o : zones)
