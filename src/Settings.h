@@ -79,9 +79,10 @@ struct Settings {
 	// que vale más. El tiempo no alcanza para hacerlo todo unidos: conviene repartirse.
 	struct {
 		int cycles = 6;
-		float cycleSec = 20.0f; // 6 x 20 s = 2 min
-		int minIndividualNodes = 3;
-		int maxIndividualNodes = 4; // si no caben a la distancia del ciclo, se usan menos (la distancia no se achica)
+		float cycleSec = 18.0f; // 6 x 18 s = 1,8 min
+		int minIndividualNodes = 4;
+		int maxIndividualNodes = 5; // si no caben a la distancia del ciclo, se usan menos (la distancia no se achica)
+		float doubleRespawnSec = 1.0f; // el nodo doble reaparece este tiempo después de completarse (< 0 = no reaparece)
 		std::vector<float> spacingsCm = { 6.0f, 14.0f, 24.0f }; // cerca / medio / lejos
 		float individualValue = 1.0f; // puntos por nodo individual
 		float doubleValue = 3.0f; // puntos por el nodo doble (opcional)

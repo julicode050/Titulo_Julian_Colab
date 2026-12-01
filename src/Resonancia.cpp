@@ -102,6 +102,13 @@ void Resonancia::update(float dt, const TokenTracker & tracker) {
 	float radius = cm(s.activationRadiusCm);
 
 	for (auto & n : nodes) {
+		// El nodo doble reaparece en el centro poco después de completarse.
+		if (n.completed && n.isDouble && s.doubleRespawnSec >= 0 && ofGetElapsedTimef() - n.completedAt > s.doubleRespawnSec) {
+			n.completed = false;
+			n.fill = 0;
+			n.actor = "No aplica";
+			doubleTotal += 1;
+		}
 		if (n.completed) continue;
 
 		bool active = false, byPair = false;
@@ -211,6 +218,7 @@ std::vector<std::string> Resonancia::instructions() const {
 		"  los 2 tokens UNIDOS, en " + num(s.joinedFillSec) + " s. Valen " + num(s.individualValue) + " pt.",
 		"- Nodo de anillo doble (centro, opcional): se activa con los 2 tokens UNIDOS",
 		"  encima durante " + num(s.doubleFillSec) + " s. Vale " + num(s.doubleValue) + " pts.",
+		s.doubleRespawnSec >= 0 ? "  Al completarlo, aparece otro en el centro." : "",
 		"- No alcanza el tiempo para hacerlo todo juntos: decidan cuándo repartirse.",
 		"- La distancia entre los nodos simples cambia en cada ciclo.",
 		"",

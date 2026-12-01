@@ -85,6 +85,7 @@ void Settings::load(const std::string & path) {
 		read(r, "fillSec", resonancia.fillSec);
 		read(r, "joinedFillSec", resonancia.joinedFillSec);
 		read(r, "doubleFillSec", resonancia.doubleFillSec);
+		read(r, "doubleRespawnSec", resonancia.doubleRespawnSec);
 		read(r, "drainPerSec", resonancia.drainPerSec);
 		read(r, "edgeMarginCm", resonancia.edgeMarginCm);
 		read(r, "seed", resonancia.seed);
@@ -199,6 +200,7 @@ void Settings::save(const std::string & path) const {
 		{ "fillSec", resonancia.fillSec },
 		{ "joinedFillSec", resonancia.joinedFillSec },
 		{ "doubleFillSec", resonancia.doubleFillSec },
+		{ "doubleRespawnSec", resonancia.doubleRespawnSec },
 		{ "drainPerSec", resonancia.drainPerSec },
 		{ "edgeMarginCm", resonancia.edgeMarginCm },
 		{ "seed", resonancia.seed },

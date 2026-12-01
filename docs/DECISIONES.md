@@ -318,3 +318,12 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 ### 2026-12-01 · Marea de Presión dura 1 minuto
 **Decisión:** la partida pasa de 150 s a **60 s** (`marea.sessionSec`). El resto no cambia: un punto cada 3–6 s y un máximo de 3 a la vez.
 **Motivo:** pedido de Julián. Con estos valores aparecen unos 10 a 15 puntos por partida.
+
+### 2026-12-01 · Resonancia: un nodo más, rondas de 18 s y nodo doble que reaparece
+**Decisión:**
+- Cada ronda pide **4 a 5 nodos simples** (antes 3 a 4).
+- Las rondas duran **18 s** (antes 20); 6 rondas son 1,8 min.
+- El nodo doble **reaparece** en el centro 1 s después de completarse (`doubleRespawnSec`; −1 lo desactiva). Puede completarse varias veces por ronda.
+
+**Motivo:** Julián vio mucho tiempo muerto: los nodos se terminaban antes del final de la ronda.
+**Límite comprobado:** los nodos simples se ubican en un polígono regular cuyo lado es la distancia de la ronda. A 6 cm caben 5; a 14 cm, 4; a 24 cm, 3. Si no caben, se usan menos nodos y la distancia no se achica (regla del 10-11). Pedir un nodo más solo cambia las rondas cercanas.
