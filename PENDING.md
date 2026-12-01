@@ -20,11 +20,12 @@ Commitments made while starting the minigame sprint (Oct 2026). Tick them off as
     - "Par encajado: SI" also showed side by side and diagonally: with 7 contacts the pair decoding fails and the old fallback (any group of ≥ `joinedMinPoints` 6 contacts = joined) takes over.
     - Wrong placements (side by side, diagonal, further apart) give centre distances of 47.3 / 68.2 / 74.6 mm, so the 59.6 ± 2 mm check would reject them. In the correct interlock the distances from A's centre to B's pads are ≈ 58.3 / 59.0 / 66.6 mm (rigid signature, proposed as an extra check).
     - **Decided 2026-11-30: B's middle pad is disabled** (B = 3-pad isosceles). Retest planned by Julián on 2026-12-01 with clearer positions.
+    - Open questions from the test (report 2026-11-30): one "correct" interlock photo gave 49.5 mm between centres (maybe not fully interlocked); some readings dropped a pad or showed a ghost contact 5.8 mm from another; high appear/disappear counts — unknown whether contacts flicker with the token held still.
     - **Done 2026-11-30 (simulator only):** new `settings.json` values (sides, 59.6 ± 2 mm, `clusterThresholdPx` 220, old fallback off via `proximityJoinFallback` = false), single tokens identified by side lengths (`singleFitTolMm` 3.5), and the rigid check (`interlockedPadDistMm` 58.3 / 59.0 / 66.6 ± 2.5). Simulator uses the measured pad positions. **To verify at the table.**
     - Side effect to watch: with grouping at ~60 mm, a finger touching the screen within 6 cm of a token joins its group (that token then isn't recognized while the finger is there).
   - **Diagnostic mode now shows calibration data (2026-11-30):** under each token its 3 sides in mm and which token it resembles (error in mm against each); with exactly 6 contacts, the best split into A and B, its error vs. `pairFitTolMm`, and the distance between both centres vs. `interlockedCentroidDistMm` ± `interlockedTolMm`.
 - [x] Share their geometry (2026-10-15): full spec in [docs/TOKENS.md](docs/TOKENS.md). A = equilateral, 30 mm sides; B = scalene, 35 / 15 / 23.25 mm; Ø5 mm pads. When interlocked, the 6 pads interleave in a roughly circular layout, 42.5 × 38.2 mm.
-- [ ] **Probe tests before fabricating** (see TOKENS.md): two Ø5 mm pads at **11 mm** between centres must read as 2 contacts; a Ø5 mm pad must register reliably; A and B alone must read as 'A' and 'E' in the debug panel.
+- [x] ~~**Probe tests before fabricating**~~ → superseded (2026-11-30): the tokens were fabricated and measured directly in diagnostic mode. Original item: two Ø5 mm pads at **11 mm** between centres must read as 2 contacts; a Ø5 mm pad must register reliably; A and B alone must read as 'A' and 'E' in the debug panel.
 - [x] **Interlocked-pair recognition by size matching** (2026-10-15, branch `tokens-v1`): `TokenTracker` tries the 10 ways of splitting 6 points into two trios and picks the best match with A's and B's side lengths (`tokenSidesMm`). It counts them as interlocked only if their centres are at the interlock distance (13.2 ± 3 mm). Otherwise they're just close. Falls back to the old spatial split for the current tokens. Verified in the simulator.
 - [x] Token B mapped to 'E' (`tokenLetters` B = "BCE", keeps the current B working) and simulator updated with the new shapes (T key switches new / current tokens).
 - [ ] **Verify the recognition with the real new tokens** (fabricated 2026-11-30, now to test), including printing error and screen noise, and calibrate `pairFitTolMm` (2.5) and `interlockedTolMm` (3). Pad positions must be accurate to about **1–1.5 mm**: recognition drops to ~85 % at 2 mm error per pad. (Report 2026-10-15.)
@@ -137,3 +138,17 @@ All tasks are done on branch `tokens-v1` (Julián, 2026-11-10), merged into `mai
 - [ ] Calibrate the pause between games in Modo testeo (`menu.testResultsSec` = 8 s). (Report 2026-11-10.)
 - [ ] **7. Real tokens** (fabricated 2026-11-30, A equilateral / B isosceles; testing now): verify pair recognition, calibrate `pairFitTolMm` / `interlockedTolMm`, then merge `tokens-v1` into `main`.
 - [ ] **8. Report** at the end of each working day.
+
+## 8. Plan for Tuesday 2026-12-01 (from report 2026-11-30)
+Most urgent first. Everything on branch `tokens-v1` (`git pull` first, then `make -j8 && make run`).
+- [ ] **1. Disable B's middle pad** (insulating tape or cut its link to the cylinder).
+- [ ] **2. Retest in diagnostic mode (P)**, pressing **C** first and holding each token **still for 10 s** before each photo (label each photo):
+  - A alone and B alone, 3 positions each: label must be A / B, "se parece a" error under ~3.5 mm;
+  - correctly interlocked, 3–5 photos: "Par encajado: SI", the calibration block OK on all three lines;
+  - wrong placements (side by side, diagonal, further apart, nearly touching): must say "no";
+  - note whether contacts flicker while still (appear/disappear counters).
+- [ ] **3. Send the photos to Claude** to adjust tolerances if needed (`interlockedTolMm`, `interlockedPadTolMm`, `singleFitTolMm`).
+- [ ] **4. If recognition works: play each game once with the real tokens** (Modo testeo, with a pair code) and check the CSV: «Unión» / «Separación voluntaria» when expected, «Pieza fijada» in Ensamblaje, no spurious separations. Open the CSV in Excel.
+- [ ] 5. Check whether the clock/score cover game elements near the top edge.
+- [ ] 6. If all of the above works: decide with Claude whether to merge `tokens-v1` into `main` (task 7).
+- [ ] Claude: update docs/TOKENS.md with the fabricated geometry; report at the end of the day.
