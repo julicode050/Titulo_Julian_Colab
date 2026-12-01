@@ -348,3 +348,7 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 **Decisión:** `main` pasa de `2b588eb` a la punta de `tokens-v1` (fusión por avance rápido, sin conflictos). Desde ahora `main` tiene los tokens fabricados (A casi equilátero, B isósceles de 3 almohadillas), la detección por lados y encaje, el modo ancla y las reglas actuales de los tres juegos.
 **Motivo:** pedido de Julián. Las pruebas en la mesa con los tokens reales confirmaron el reconocimiento del par cuando se leen las 6 almohadillas. Quedan sin probar en la mesa el modo ancla con dos personas y el límite de toques; se seguirán probando sobre `main`.
 **Reemplaza a:** la regla de mantener `tokens-v1` separada hasta terminar las pruebas (15-10).
+
+### 2026-12-01 · No se verifica el límite de toques de la pantalla
+**Decisión:** se da por cerrada la prueba en la mesa con dos personas (hecha por Julián) y no se medirá cuántos toques simultáneos admite la pantalla.
+**Motivo:** decisión de Julián tras la prueba con dos personas; el límite no le parece relevante para el prototipo. Si aparecieran tokens que se pierden con las anclas tocadas, esta sería la primera causa a revisar.

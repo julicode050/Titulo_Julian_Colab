@@ -140,7 +140,7 @@ All tasks are done on branch `tokens-v1` (Julián, 2026-11-10), merged into `mai
 - [ ] **Open a real session CSV in the Excel sheet** and check columns, accents and decimals. So far only the file's bytes were checked. (Report 2026-11-10.)
 - [ ] Check that **«Pieza fijada»** reaches the log in a real Ensamblaje game; it wasn't exercised in the simulated session. (Report 2026-11-10.)
 - [ ] Calibrate the pause between games in Modo testeo (`menu.testResultsSec` = 8 s). (Report 2026-11-10.)
-- [x] **7. Real tokens** (merged into `main` 2026-12-01; anchors/touch limit still to test at the table) (fabricated 2026-11-30, A equilateral / B isosceles; testing now): verify pair recognition, calibrate `pairFitTolMm` / `interlockedTolMm`, then merge `tokens-v1` into `main`.
+- [x] **7. Real tokens** (merged into `main` 2026-12-01; two-person test done; touch limit not checked, Julián's call) (fabricated 2026-11-30, A equilateral / B isosceles; testing now): verify pair recognition, calibrate `pairFitTolMm` / `interlockedTolMm`, then merge `tokens-v1` into `main`.
 - [ ] **8. Report** at the end of each working day.
 
 ## 8. Plan for Tuesday 2026-12-01 (from report 2026-11-30)
@@ -171,10 +171,10 @@ Most urgent first. Everything on branch `tokens-v1` (`git pull` first, then `mak
 ## 9. Open after report 2026-12-01
 - [ ] Measure the enlarged contacts in diagnostic mode: "Contactos ahora" must stay fixed with the tokens still (no photos after the fix yet).
 - [ ] Play Ensamblaje with the real tokens under the new rule (joined can fix several pieces), then Resonancia and Marea full games, then Modo testeo with a test code.
-- [ ] All table games so far were played by **one person holding both tokens**; test with two people.
+- [x] ~~All table games so far were played by one person holding both tokens.~~ Two-person test done (Julián, 2026-12-01).
 - [x] **Modo ancla implemented (2026-12-01, simulator only).** Anchors A (bottom-left) and B (bottom-right), 3 cm radius; on by default; **K** toggles it.
 - [ ] Test the anchors at the table:
-  - check that the screen accepts 8+ simultaneous contacts (pair + 2 anchors + stray fingers); the diagnostic shows "Contactos totales en pantalla";
+  - ~~check that the screen accepts 8+ simultaneous contacts~~ dropped by Julián 2026-12-01 — (pair + 2 anchors + stray fingers); the diagnostic shows "Contactos totales en pantalla";
   - check that the anchor positions are reachable and comfortable for two people;
   - check that resting a palm on an anchor doesn't leak contacts outside it, closer than 6 cm to a token.
 - [ ] Julián (outside the code): rewrite spec 3.3 of the thesis (with anchors on, the software, not the token's shape, prevents one-person use; the physical interlock sustains codependence) and add the 4 new events to `Planilla_analisis_sesiones.xlsx`.
