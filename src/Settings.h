@@ -10,8 +10,13 @@ struct Settings {
 	float pxPerCm = 36.43f; // ViewSonic TD2455: pixel pitch 0,2745 mm, área visible 527 x 296,5 mm
 
 	// --- Detección ---
-	float clusterThresholdPx = 150.0f; // puntos más cercanos que esto pertenecen al mismo grupo
-	int joinedMinPoints = 6; // un grupo con >= estos puntos es un par de tokens unidos
+	// Puntos más cercanos que esto pertenecen al mismo grupo. 220 px ≈ 60 mm: con los tokens fabricados
+	// (2026-11-30) las almohadillas más cercanas de A y B encajados quedan a ~46-50 mm.
+	float clusterThresholdPx = 220.0f;
+	int joinedMinPoints = 6; // un grupo con >= estos puntos se divide en tokens (k-means) si no se reconoce como par
+	// Regla antigua: un grupo de >= joinedMinPoints puntos cuenta como tokens unidos aunque no se reconozca
+	// el encaje. Con los tokens fabricados queda apagada: solo decide el reconocimiento del par.
+	bool proximityJoinFallback = false;
 	float joinDistanceCm = 0.0f; // dos tokens separados cuyos centros están más cerca que esto cuentan como unidos (0 = desactivado)
 	// Pérdidas breves de contacto (p. ej. reacomodar la mano): durante la tolerancia el token sigue
 	// contando en su última posición, y la separación o desaparición se registra con la hora en que empezó.
@@ -22,14 +27,20 @@ struct Settings {
 	float trackMaxJumpCm = 8.0f; // salto máximo por frame para seguir siendo el mismo token
 	// Etiqueta de cada token físico -> letras que el clasificador puede devolver para él.
 	// (En el juego anterior, un mismo token se leía como 'B' o 'C'.)
-	// (B nuevo, escaleno, se lee como 'E'; se mantienen B/C para los tokens actuales.)
+	// (B del diseño v1, escaleno, se leía como 'E'; el B fabricado, isósceles, se lee como 'B' o 'C'.)
 	std::map<std::string, std::string> tokenLetters = { { "A", "A" }, { "B", "BCE" } };
-	// Medidas de los tokens nuevos (docs/TOKENS.md): largo de los 3 lados de cada uno, en mm.
-	// Sirven para reconocer el par encajado (6 puntos intercalados). Vacío = desactivado.
-	std::map<std::string, std::vector<float>> tokenSidesMm = { { "A", { 30, 30, 30 } }, { "B", { 15, 23.25f, 35 } } };
+	// Lados de cada token fabricado, en mm, medidos en la pantalla con el modo diagnóstico (2026-11-30):
+	// A casi equilátero, B isósceles (3 almohadillas). Sirven para identificar cada token por sus lados
+	// y para reconocer el par encajado. Vacío = desactivado (se usa solo la letra del clasificador).
+	std::map<std::string, std::vector<float>> tokenSidesMm = { { "A", { 26.8f, 28.9f, 30.6f } }, { "B", { 19.4f, 20.5f, 33.5f } } };
+	float singleFitTolMm = 3.5f; // error medio máximo por lado para identificar un token solo por sus lados
 	float pairFitTolMm = 2.5f; // error medio máximo por lado para aceptar un reparto de los 6 puntos
-	float interlockedCentroidDistMm = 13.23f; // distancia entre los centros de A y B al encajar
-	float interlockedTolMm = 3.0f; // tolerancia de esa distancia para considerarlos encajados
+	float interlockedCentroidDistMm = 59.6f; // distancia entre los centros de A y B al encajar
+	float interlockedTolMm = 2.0f; // tolerancia de esa distancia para considerarlos encajados
+	// Además, al encajar, las distancias del centro de A a las 3 almohadillas de B (ordenadas).
+	// La punta de B queda más lejos que las otras dos. Vacío = no se comprueba.
+	std::vector<float> interlockedPadDistMm = { 58.3f, 59.0f, 66.6f };
+	float interlockedPadTolMm = 2.5f;
 
 	// --- Menú ---
 	float menuDwellSec = 1.5f;

@@ -1,14 +1,22 @@
 {
     "deteccion": {
-        "clusterThresholdPx": 150.0,
-        "interlockedCentroidDistMm": 13.23,
-        "interlockedTolMm": 3.0,
+        "clusterThresholdPx": 220.0,
+        "interlockedCentroidDistMm": 59.6,
+        "interlockedPadDistMm": [
+            58.3,
+            59.0,
+            66.6
+        ],
+        "interlockedPadTolMm": 2.5,
+        "interlockedTolMm": 2.0,
         "joinConfirmFrames": 5,
         "joinDistanceCm": 0.0,
         "joinedMinPoints": 6,
         "labelConfirmFrames": 10,
         "pairFitTolMm": 2.5,
         "pairLossToleranceSec": 0.75,
+        "proximityJoinFallback": false,
+        "singleFitTolMm": 3.5,
         "tokenLetters": {
             "A": "A",
             "B": "BCE"
@@ -16,14 +24,14 @@
         "tokenLossToleranceSec": 0.5,
         "tokenSidesMm": {
             "A": [
-                30.0,
-                30.0,
-                30.0
+                26.8,
+                28.9,
+                30.6
             ],
             "B": [
-                15.0,
-                23.25,
-                35.0
+                19.4,
+                20.5,
+                33.5
             ]
         },
         "trackMaxJumpCm": 8.0

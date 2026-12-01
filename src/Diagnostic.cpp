@@ -251,6 +251,21 @@ void Diagnostic::draw(const TokenTracker & tracker) const {
 		left.push_back("  Distancia entre centros: " + dec(dist) + " mm  (esperada interlockedCentroidDistMm "
 			+ dec(s.interlockedCentroidDistMm) + " +/- " + dec(s.interlockedTolMm) + ") -> "
 			+ (std::fabs(dist - s.interlockedCentroidDistMm) < s.interlockedTolMm ? "encajados" : "NO encajados"));
+		if (s.interlockedPadDistMm.size() == 3) {
+			// Distancias del centro del primer token a las almohadillas del segundo (geometría del encaje)
+			glm::vec2 c0 = center(bestT0);
+			std::vector<float> d, expected = s.interlockedPadDistMm;
+			for (int k : bestT1)
+				d.push_back(toMm(glm::distance(c0, contacts[k].pos)));
+			std::sort(d.begin(), d.end());
+			std::sort(expected.begin(), expected.end());
+			bool ok = true;
+			for (int k = 0; k < 3; ++k)
+				if (std::fabs(d[k] - expected[k]) > s.interlockedPadTolMm) ok = false;
+			left.push_back("  Centro de " + first->first + " a almohadillas de " + second->first + ": " + dec(d[0]) + " / " + dec(d[1])
+				+ " / " + dec(d[2]) + " mm  (esperadas " + dec(expected[0]) + " / " + dec(expected[1]) + " / " + dec(expected[2])
+				+ " +/- " + dec(s.interlockedPadTolMm) + ") -> " + (ok ? "OK" : "NO coincide"));
+		}
 	}
 	left.push_back("");
 	left.push_back("Contactos (posicion desde la esquina superior izquierda):");

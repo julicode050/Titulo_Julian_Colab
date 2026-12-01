@@ -97,8 +97,21 @@ bool TokenTracker::decodePair(const std::vector<ofVec2f> & pts, int clusterId, s
 		two.push_back(o);
 	}
 	// Encajados solo si sus centros quedan a la distancia del encaje; si no, están solo cerca.
+	auto & s = settings();
 	float centroidMm = glm::distance(two[0].pos, two[1].pos) / pxPerMm;
-	bool interlocked = std::fabs(centroidMm - settings().interlockedCentroidDistMm) < settings().interlockedTolMm;
+	bool interlocked = std::fabs(centroidMm - s.interlockedCentroidDistMm) < s.interlockedTolMm;
+	// Y la geometría rígida del encaje: distancias del centro del primer token (A) a cada almohadilla
+	// del segundo (B), ordenadas. Descarta posiciones a la distancia justa pero giradas (p. ej. en diagonal).
+	if (interlocked && s.interlockedPadDistMm.size() == 3) {
+		std::array<float, 3> d;
+		for (int k = 0; k < 3; ++k)
+			d[k] = glm::distance(two[0].pos, glm::vec2(two[1].points[k].x, two[1].points[k].y)) / pxPerMm;
+		std::sort(d.begin(), d.end());
+		auto expected = s.interlockedPadDistMm;
+		std::sort(expected.begin(), expected.end());
+		for (int k = 0; k < 3; ++k)
+			if (std::fabs(d[k] - expected[k]) > s.interlockedPadTolMm) interlocked = false;
+	}
 	for (auto & o : two) {
 		o.mergeId = interlocked ? clusterId : -1;
 		out.push_back(o);
@@ -111,6 +124,29 @@ void TokenTracker::setup(const Token * c) {
 	tokens.clear();
 	groups.clear();
 	pairs.clear();
+}
+
+// Identifica un trío por sus lados (tokenSidesMm): devuelve la etiqueta del token más parecido,
+// o "" si ninguno se parece lo suficiente (singleFitTolMm). A fabricado es casi equilátero y el
+// clasificador por forma a veces lo leía como isósceles (= B); por lados la diferencia es clara.
+std::string TokenTracker::labelBySides(const std::vector<ofVec2f> & pts) const {
+	auto & templates = settings().tokenSidesMm;
+	if (pts.size() != 3 || templates.empty()) return "";
+	float pxPerMm = settings().pxPerCm / 10.0f;
+	auto s = sortedSides(pts[0], pts[1], pts[2]);
+	std::string best;
+	float bestErr = FLT_MAX;
+	for (auto & [label, sides] : templates) {
+		if (sides.size() != 3) continue;
+		std::array<float, 3> t { sides[0], sides[1], sides[2] };
+		std::sort(t.begin(), t.end());
+		float e = 0;
+		for (int k = 0; k < 3; ++k)
+			e += (s[k] / pxPerMm - t[k]) * (s[k] / pxPerMm - t[k]);
+		e = std::sqrt(e / 3.0f);
+		if (e < bestErr) bestErr = e, best = label;
+	}
+	return bestErr <= settings().singleFitTolMm ? best : "";
 }
 
 std::string TokenTracker::labelFor(char letter) const {
@@ -154,8 +190,9 @@ std::vector<TokenTracker::Observation> TokenTracker::observe(const std::vector<o
 			o.points = part;
 			o.pos = classifier->centroid(part);
 			o.letter = part.size() >= 3 ? classifier->classifyShape(classifier->orderByAngle(part)) : '?';
-			o.label = labelFor(o.letter);
-			o.mergeId = parts.size() > 1 ? mergeId : -1;
+			std::string bySides = labelBySides(part);
+			o.label = bySides.empty() ? labelFor(o.letter) : bySides;
+			o.mergeId = parts.size() > 1 && settings().proximityJoinFallback ? mergeId : -1;
 			obs.push_back(o);
 		}
 	}

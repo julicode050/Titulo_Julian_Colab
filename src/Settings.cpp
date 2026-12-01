@@ -28,6 +28,7 @@ void Settings::load(const std::string & path) {
 		auto & d = j["deteccion"];
 		read(d, "clusterThresholdPx", clusterThresholdPx);
 		read(d, "joinedMinPoints", joinedMinPoints);
+		read(d, "proximityJoinFallback", proximityJoinFallback);
 		read(d, "joinDistanceCm", joinDistanceCm);
 		read(d, "tokenLossToleranceSec", tokenLossToleranceSec);
 		read(d, "pairLossToleranceSec", pairLossToleranceSec);
@@ -36,9 +37,12 @@ void Settings::load(const std::string & path) {
 		read(d, "trackMaxJumpCm", trackMaxJumpCm);
 		read(d, "tokenLetters", tokenLetters);
 		read(d, "tokenSidesMm", tokenSidesMm);
+		read(d, "singleFitTolMm", singleFitTolMm);
 		read(d, "pairFitTolMm", pairFitTolMm);
 		read(d, "interlockedCentroidDistMm", interlockedCentroidDistMm);
 		read(d, "interlockedTolMm", interlockedTolMm);
+		read(d, "interlockedPadDistMm", interlockedPadDistMm);
+		read(d, "interlockedPadTolMm", interlockedPadTolMm);
 	}
 	if (j.contains("registro")) {
 		auto & r = j["registro"];
@@ -129,6 +133,7 @@ void Settings::save(const std::string & path) const {
 	j["deteccion"] = {
 		{ "clusterThresholdPx", clusterThresholdPx },
 		{ "joinedMinPoints", joinedMinPoints },
+		{ "proximityJoinFallback", proximityJoinFallback },
 		{ "joinDistanceCm", joinDistanceCm },
 		{ "tokenLossToleranceSec", tokenLossToleranceSec },
 		{ "pairLossToleranceSec", pairLossToleranceSec },
@@ -137,9 +142,12 @@ void Settings::save(const std::string & path) const {
 		{ "trackMaxJumpCm", trackMaxJumpCm },
 		{ "tokenLetters", tokenLetters },
 		{ "tokenSidesMm", tokenSidesMm },
+		{ "singleFitTolMm", singleFitTolMm },
 		{ "pairFitTolMm", pairFitTolMm },
 		{ "interlockedCentroidDistMm", interlockedCentroidDistMm },
 		{ "interlockedTolMm", interlockedTolMm },
+		{ "interlockedPadDistMm", interlockedPadDistMm },
+		{ "interlockedPadTolMm", interlockedPadTolMm },
 	};
 	j["menu"] = { { "dwellSec", menuDwellSec }, { "testOrder", testOrder }, { "testResultsSec", testResultsSec } };
 	j["registro"] = {

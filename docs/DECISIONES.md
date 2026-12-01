@@ -223,7 +223,7 @@ Valores aprobados por Julián; quedan por calibrar en bodystorming.
 **Decisión:** no se implementa por ahora. Se propuso reconocer A y B (cuando están solos) comparando sus lados con `tokenSidesMm`, en vez de la letra del núcleo antiguo, porque A fabricado es casi equilátero (lados 23,6 / 23,6 / 26 mm) y el núcleo lo llama equilátero solo si sus lados difieren menos de ~3,7 mm.
 **Motivo:** Julián no está seguro de que sea el cambio correcto. Se decide con los datos del modo diagnóstico: si A se lee como B, se retoma.
 
-### 2026-12-01 · Token B con 3 almohadillas: se anula la del medio
+### 2026-11-30 · Token B con 3 almohadillas: se anula la del medio
 **Decisión:** el token B fabricado tiene 4 almohadillas; se anula la del medio (la más cercana a A al encajar) y B queda como el isósceles de 3 almohadillas que se planeó al principio (lados medidos ≈ 19,4 / 20,5 / 33,5 mm). La 4ª almohadilla queda como respaldo si el isósceles falla.
 **Motivo:** en la primera prueba en la mesa (30-11), con 4 almohadillas:
 - B se leía como cuadrilátero ('I'/'J'), que no corresponde a ningún token;
@@ -231,3 +231,20 @@ Valores aprobados por Julián; quedan por calibrar en bodystorming.
 - si B perdía la almohadilla de la punta, las otras 3 formaban un triángulo parecido a A (~27 / 27 / 32 mm).
 
 Con 3 almohadillas no hace falta cambiar el reconocimiento del par, y perder una almohadilla deja 2 puntos, que el sistema ignora. En las fotos, la distancia entre el centro de A y el del isósceles de B encajados fue 59,2–60,1 mm, y las posiciones incorrectas dieron 47, 68 y 75 mm.
+
+### 2026-11-30 · Calibración de la detección con las medidas de los tokens fabricados
+**Decisión:** valores nuevos en `settings.json`, medidos en la mesa con el modo diagnóstico:
+- lados de A **26,8 / 28,9 / 30,6 mm** (10 lecturas) y de B **19,4 / 20,5 / 33,5 mm** (11 lecturas, sin la almohadilla del medio). Son ~4 mm más que en el plano: la pantalla ubica el contacto en otro punto de la almohadilla alargada;
+- encajados, distancia entre el centro de A y el de B **59,6 ± 2 mm** (antes 13,2 ± 3, del diseño v1);
+- distancia de agrupación de contactos **150 → 220 px** (~60 mm): encajados, las almohadillas más cercanas de A y B quedan a 46–50 mm;
+- **se apaga la regla antigua** «6 o más contactos juntos = unidos» (`proximityJoinFallback` = false). Solo decide el reconocimiento del par. Los grupos que no se reconocen igual se dividen en tokens, pero no cuentan como unidos. Se prefirió esto a subir `joinedMinPoints` a 99, porque así un grupo mal leído no se convierte en un token de 6 puntos.
+
+**Motivo:** con los valores del diseño v1 el par nunca se reconocía, y la regla antigua marcaba "encajado" también lado a lado, en diagonal y separados.
+
+### 2026-11-30 · Encaje: también se comprueba la geometría rígida
+**Decisión:** además de la distancia entre centros, el par cuenta como encajado solo si las distancias del centro de A a las 3 almohadillas de B (ordenadas) son **58,3 / 59,0 / 66,6 mm ± 2,5** (`interlockedPadDistMm`, `interlockedPadTolMm`; vacío = no se comprueba). El modo diagnóstico muestra estas distancias.
+**Motivo:** la distancia sola acepta cualquier giro relativo a ~60 mm. En el encaje correcto la punta de B queda siempre ~8 mm más lejos que las otras dos almohadillas (5 fotos, variación < 1,5 mm); en diagonal dio 51 / 70 / 84 mm.
+
+### 2026-11-30 · Cada token se identifica por sus lados (antes «en espera»)
+**Decisión:** un trío de contactos se etiqueta como el token de `tokenSidesMm` al que más se parecen sus lados, si el error medio es ≤ 3,5 mm (`singleFitTolMm`). Si no se parece a ninguno, se usa la letra del clasificador, como antes. `classifyShape` no se modificó.
+**Motivo:** en la prueba en la mesa A se leyó 3 veces como 'C' (isósceles) y una vez quedó etiquetado como B. Por lados, A siempre estuvo a 1,3–3 mm de su medida y a 7–9 mm de la de B. Julián aprobó el cambio con los datos de la prueba.

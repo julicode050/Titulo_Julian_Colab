@@ -61,6 +61,7 @@ private:
 	std::vector<Observation> observe(const std::vector<ofVec2f> & pts);
 	bool decodePair(const std::vector<ofVec2f> & pts, int clusterId, std::vector<Observation> & out) const;
 	std::string labelFor(char letter) const;
+	std::string labelBySides(const std::vector<ofVec2f> & pts) const;
 	void matchObservations(std::vector<Observation> & obs);
 	void updatePairs();
 	void rebuildGroups();

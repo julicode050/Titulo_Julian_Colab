@@ -1,10 +1,11 @@
 #include "Simulator.h"
 #include "Settings.h"
 
-// Tokens nuevos (docs/TOKENS.md, v1): centros de las almohadillas en mm, con el par encajado,
-// origen en el punto de abajo de A y eje Y hacia arriba.
-static const glm::vec2 kPadsA[3] = { { 0.00f, 0.00f }, { 0.00f, 30.00f }, { 25.98f, 15.00f } };
-static const glm::vec2 kPadsB[3] = { { -11.51f, 25.68f }, { 10.50f, 33.18f }, { 23.49f, 25.68f } };
+// Tokens fabricados (A casi equilátero, B isósceles de 3 almohadillas): centros de los contactos en mm
+// con el par encajado, tal como los midió la pantalla en la mesa (modo diagnóstico, 2026-11-30).
+// Origen en una almohadilla de A, eje Y hacia arriba.
+static const glm::vec2 kPadsA[3] = { { 0.0f, 0.0f }, { 25.1f, -17.2f }, { -0.4f, -28.8f } };
+static const glm::vec2 kPadsB[3] = { { 45.3f, 40.7f }, { 24.9f, 40.6f }, { 53.6f, 23.3f } };
 
 static glm::vec2 centroid(const glm::vec2 (&p)[3]) {
 	return (p[0] + p[1] + p[2]) / 3.0f;
@@ -176,7 +177,7 @@ void Simulator::draw() const {
 		ofDrawBitmapString("sim " + t.label, t.pos.x - 20, t.pos.y + r + settings().cm(0.7f));
 	}
 	ofSetColor(255, 255, 255, 200);
-	ofDrawBitmapString(std::string("SIMULADOR (") + (newTokens ? "tokens nuevos v1" : "tokens actuales")
+	ofDrawBitmapString(std::string("SIMULADOR (") + (newTokens ? "tokens fabricados" : "tokens actuales")
 			+ ")  arrastrar: mover | J: unir/separar | T: tokens nuevos/actuales | Z/X: poner/quitar A/B | Q/E: rotar | S: apagar",
 		20, ofGetHeight() - 20);
 	ofPopStyle();

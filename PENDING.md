@@ -7,20 +7,21 @@ Commitments made while starting the minigame sprint (Oct 2026). Tick them off as
   - Plan: fabrication starts the week of 2026-10-05. On Monday 2026-10-05 Julián asks last year's student for his 3D models, to use as a starting point.
   - Status 2026-10-15: pad layout defined (docs/TOKENS.md, v1); Julián is designing the token bodies in Fusion.
   - **Status 2026-11-30: tokens fabricated.** Next step is testing them (task 7, section 7).
-- [ ] **Shape change in the fabricated tokens (2026-11-30):** A is **equilateral** and B is **isosceles** (not scalene as in TOKENS.md v1). Before testing:
+- [ ] **Shape change in the fabricated tokens (2026-11-30):** (measured; values set — see below) A is **equilateral** and B is **isosceles** (not scalene as in TOKENS.md v1). Before testing:
   - measure B's real pad-centre distances (and A's) and send them to Claude, to update `tokenSidesMm` (B is still 15 / 23.25 / 35 mm) and the interlock distance `interlockedCentroidDistMm` (13.23 mm);
   - check in diagnostic mode (**P**) which letter B is read as (the old core may not read an isosceles triangle as 'E'); if it's another letter, add it to `tokenLetters` B;
   - update docs/TOKENS.md and the simulator shapes with the real geometry.
   - From the Fusion drawings (2026-11-30, estimated from screenshots, ±1 mm): A ≈ 23.6 / 23.6 / 26.0 mm (almost equilateral), B (its 3 right-hand pads) ≈ 17.0 / 17.0 / 28.7 mm. They interlock **side by side**. Backup plan: B with 4 pads (needs code changes: the pair would have 7 points).
-  - **Risk to check:** A alone is read as 'A' only if its sides differ by less than ~3.7 mm (old core tolerance); by design they differ 2.4 mm. If A shows as B in diagnostic mode, consider identifying single tokens by side lengths (proposed 2026-11-30; Julián unsure, not implemented).
+  - ~~Risk to check: A read as B~~ → confirmed at the table (A read as 'C' 3 times); fixed by identifying tokens by side lengths (2026-11-30).
   - **First table test (2026-11-30, photos of the diagnostic panel):**
     - A alone ≈ **26.8 / 28.9 / 30.6 mm** (10 readings, ±1 mm). Usually read as 'A', but in 3 photos as 'C', and once labelled **B**: the near-equilateral risk is real.
     - B was used with **4 pads** (read as 'I'/'J', which match no token). Its isosceles trio ≈ **19.4 / 20.5 / 33.5 mm**; the 4th (middle) pad sits ≈ 26 / 27 / 31 mm from the others. Some readings dropped a pad or showed a ghost contact.
     - Interlocked: distance between A's centre and B's trio centre ≈ **59.6 mm** (5 photos, 59.2–60.1); one photo gave 49.5 (to check). The closest pads of the two trios are ≈ 46–50 mm apart, more than the 41 mm grouping distance (`clusterThresholdPx` 150).
     - "Par encajado: SI" also showed side by side and diagonally: with 7 contacts the pair decoding fails and the old fallback (any group of ≥ `joinedMinPoints` 6 contacts = joined) takes over.
     - Wrong placements (side by side, diagonal, further apart) give centre distances of 47.3 / 68.2 / 74.6 mm, so the 59.6 ± 2 mm check would reject them. In the correct interlock the distances from A's centre to B's pads are ≈ 58.3 / 59.0 / 66.6 mm (rigid signature, proposed as an extra check).
-    - **Decided 2026-12-01: B's middle pad is disabled** (B = 3-pad isosceles). Retest planned by Julián with clearer positions.
-    - Waiting for Julián's OK: new `settings.json` values (sides, 59.6 ± 2 mm, `clusterThresholdPx` 220, `joinedMinPoints` 99), identifying single tokens by side lengths, and the 3-distance check.
+    - **Decided 2026-11-30: B's middle pad is disabled** (B = 3-pad isosceles). Retest planned by Julián on 2026-12-01 with clearer positions.
+    - **Done 2026-11-30 (simulator only):** new `settings.json` values (sides, 59.6 ± 2 mm, `clusterThresholdPx` 220, old fallback off via `proximityJoinFallback` = false), single tokens identified by side lengths (`singleFitTolMm` 3.5), and the rigid check (`interlockedPadDistMm` 58.3 / 59.0 / 66.6 ± 2.5). Simulator uses the measured pad positions. **To verify at the table.**
+    - Side effect to watch: with grouping at ~60 mm, a finger touching the screen within 6 cm of a token joins its group (that token then isn't recognized while the finger is there).
   - **Diagnostic mode now shows calibration data (2026-11-30):** under each token its 3 sides in mm and which token it resembles (error in mm against each); with exactly 6 contacts, the best split into A and B, its error vs. `pairFitTolMm`, and the distance between both centres vs. `interlockedCentroidDistMm` ± `interlockedTolMm`.
 - [x] Share their geometry (2026-10-15): full spec in [docs/TOKENS.md](docs/TOKENS.md). A = equilateral, 30 mm sides; B = scalene, 35 / 15 / 23.25 mm; Ø5 mm pads. When interlocked, the 6 pads interleave in a roughly circular layout, 42.5 × 38.2 mm.
 - [ ] **Probe tests before fabricating** (see TOKENS.md): two Ø5 mm pads at **11 mm** between centres must read as 2 contacts; a Ø5 mm pad must register reliably; A and B alone must read as 'A' and 'E' in the debug panel.

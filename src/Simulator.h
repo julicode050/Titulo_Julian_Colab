@@ -39,7 +39,7 @@ private:
 
 	SimToken tokens[2];
 	bool joined = false;
-	bool newTokens = true; // true: tokens v1 de docs/TOKENS.md; false: tokens actuales
+	bool newTokens = true; // true: tokens fabricados (A + B isósceles); false: tokens anteriores
 	int dragging = -1;
 	int lastTouched = 0;
 	glm::vec2 dragOffset;
