@@ -53,6 +53,44 @@ public:
 	}
 
 protected:
+	// Puntaje grande arriba al centro; destella en verde al sumar y en rojo al restar.
+	void drawScore(float score) {
+		float now = ofGetElapsedTimef();
+		if (score != shownScore) {
+			flashColor = score > shownScore ? ofColor(120, 230, 140) : ofColor(235, 80, 80);
+			flashAt = now;
+			shownScore = score;
+		}
+		float k = ofClamp((now - flashAt) / 0.8f, 0, 1);
+		ofPushStyle();
+		ofColor c = flashColor;
+		c.lerp(ofColor(255), k);
+		ofSetColor(c, 235);
+		Ui::text(num(score), ofGetWidth() * 0.5f, cm(1.6f), 2);
+		ofPopStyle();
+	}
+	// "+N" / "-N" que sube y se desvanece donde ocurrió.
+	void popup(const glm::vec2 & pos, float value) {
+		popups.push_back({ pos, value, ofGetElapsedTimef() });
+	}
+	void drawPopups() {
+		float now = ofGetElapsedTimef();
+		ofPushStyle();
+		for (auto & p : popups) {
+			float k = (now - p.at) / 1.6f;
+			if (k > 1) continue;
+			ofSetColor(p.value >= 0 ? ofColor(120, 230, 140) : ofColor(235, 80, 80), 255 * (1 - k * k));
+			Ui::text((p.value >= 0 ? "+" : "") + num(p.value), p.pos.x, p.pos.y - cm(2.0f) * k, 2);
+		}
+		ofPopStyle();
+		popups.erase(std::remove_if(popups.begin(), popups.end(), [now](auto & p) { return now - p.at > 1.6f; }), popups.end());
+	}
+	void resetScoreDisplay() {
+		popups.clear();
+		shownScore = 0;
+		flashAt = -10;
+	}
+
 	void event(const std::string & name, const std::string & detail = "", const std::string & token = "No aplica") {
 		Events::notifyGame(id(), name, detail, token);
 	}
@@ -63,4 +101,14 @@ protected:
 		std::replace(s.begin(), s.end(), '.', ',');
 		return s;
 	}
+
+private:
+	struct Popup {
+		glm::vec2 pos;
+		float value;
+		float at;
+	};
+	std::vector<Popup> popups;
+	float shownScore = 0, flashAt = -10;
+	ofColor flashColor = ofColor(255);
 };

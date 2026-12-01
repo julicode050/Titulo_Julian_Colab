@@ -3,8 +3,9 @@
 #include <random>
 
 // Marea de Presión
-// Puntos de presión aparecen escalonados y se vacían con el tiempo.
-// 1 token los sostiene a tasa baja; tokens unidos, a tasa alta (más puntaje).
+// Puntos de presión aparecen escalonados y su presión sube sola. Si llega al máximo, el punto
+// revienta (resta). Un token encima baja la presión; tokens unidos, 2,5 veces más rápido.
+// Cuando la presión llega a cero, el punto se disuelve (suma).
 // Dos puntos cercanos se fusionan si un grupo de >= fusionMinTokens tokens unidos
 // cubre ambos (con 2 personas no ocurre: esperado, queda listo para 4).
 class Marea : public Minigame {
@@ -23,9 +24,10 @@ private:
 	struct Point {
 		int id;
 		glm::vec2 pos;
-		float fill;
-		float age = 0;
+		float pressure; // 0 = se disuelve, 1 = revienta
 		float value = 1; // multiplicador de puntaje (los puntos fusionados valen más)
+		std::string actor = "No aplica"; // quién lo estaba bajando: "A", "B" o "Par"
+		bool burst = false; // terminó reventado (si no, disuelto)
 		Mode mode = NONE;
 		bool alive = true;
 		float fade = 1; // 1 -> 0 al desaparecer
@@ -40,13 +42,7 @@ private:
 	float nextSpawn = 0;
 	int nextId = 1;
 	bool finished = false;
-	float scoreLow = 0, scoreHigh = 0;
-	int pointsLost = 0;
-	struct LossMark { // "-10" flotante donde se perdió un punto
-		glm::vec2 pos;
-		float at;
-	};
-	std::vector<LossMark> lossMarks;
-	long totalScore() const;
+	int dissolvedSolo = 0, dissolvedPair = 0, burstCount = 0;
+	float score = 0;
 	std::mt19937 rng;
 };

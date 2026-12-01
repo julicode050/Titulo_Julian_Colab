@@ -12,9 +12,9 @@ void Marea::start() {
 	nextSpawn = 0.5f;
 	nextId = 1;
 	finished = false;
-	scoreLow = scoreHigh = 0;
-	pointsLost = 0;
-	lossMarks.clear();
+	dissolvedSolo = dissolvedPair = burstCount = 0;
+	score = 0;
+	resetScoreDisplay();
 	event("game_start");
 }
 
@@ -39,7 +39,7 @@ void Marea::spawnPoint() {
 	Point pt;
 	pt.id = nextId++;
 	pt.pos = best;
-	pt.fill = s.startFill;
+	pt.pressure = s.startPressure;
 	points.push_back(pt);
 	event("point_spawned", "punto=" + ofToString(pt.id));
 }
@@ -64,9 +64,8 @@ void Marea::tryFusion(const TokenTracker & tracker) {
 				if (onA && onB) {
 					event("points_fused", "puntos=" + ofToString(a.id) + "+" + ofToString(b.id));
 					a.pos = (a.pos + b.pos) * 0.5f;
-					a.fill = std::max(a.fill, b.fill);
+					a.pressure = std::max(a.pressure, b.pressure);
 					a.value += b.value;
-					a.age = 0;
 					b.alive = false;
 					b.fade = 0;
 					break;
@@ -100,43 +99,51 @@ void Marea::update(float dt, const TokenTracker & tracker) {
 
 		// Modo: alto si un grupo unido está sobre el punto, bajo si hay al menos un token.
 		Mode mode = NONE;
+		std::string actor;
 		for (auto & g : tracker.getGroups()) {
-			if (g.isJoined() && glm::distance(g.center, p.pos) < hold) mode = HIGH;
+			if (g.isJoined() && glm::distance(g.center, p.pos) < hold) mode = HIGH, actor = "Par";
 		}
 		if (mode == NONE) {
 			for (auto & t : tracker.getTokens())
 				// Un token que desapareció hace poco (tolerancia) sigue contando en su última posición.
-				if (glm::distance(t.pos, p.pos) < hold) mode = LOW;
+				if (glm::distance(t.pos, p.pos) < hold) mode = LOW, actor = t.label;
 		}
 		if (mode != p.mode) {
 			const char * names[] = { "ninguno", "bajo", "alto" };
 			event("point_mode", "punto=" + ofToString(p.id) + " modo=" + names[mode]);
 			p.mode = mode;
 		}
+		if (mode != NONE) p.actor = actor;
 
-		float gain = mode == HIGH ? s.highFillPerSec : mode == LOW ? s.lowFillPerSec : 0.0f;
-		p.fill = ofClamp(p.fill + (gain - s.decayPerSec) * dt, 0, 1);
-		if (mode == LOW) scoreLow += s.lowScorePerSec * p.value * dt;
-		if (mode == HIGH) scoreHigh += s.highScorePerSec * p.value * dt;
+		// La presión sube sola; un token la baja (unidos, más rápido).
+		float relief = mode == HIGH ? s.highReliefPerSec : mode == LOW ? s.lowReliefPerSec : 0.0f;
+		p.pressure = ofClamp(p.pressure + (s.risePerSec - relief) * dt, 0, 1);
 
-		p.age += dt;
-		if (p.fill <= 0) {
+		if (p.pressure <= 0) {
+			// Disuelto: suma
 			p.alive = false;
-			// Perder un punto cuesta: así dejar puntos sin atender (por ir unidos a otro) tiene un precio.
-			pointsLost++;
-			lossMarks.push_back({ p.pos, ofGetElapsedTimef() });
-			event("point_emptied", "punto=" + ofToString(p.id) + " penalizacion=" + ofToString(s.lostPointPenalty));
-		} else if (p.age >= s.pointLifetimeSec) {
+			float pts = s.dissolveScore * p.value;
+			score += pts;
+			(p.actor == "Par" ? dissolvedPair : dissolvedSolo)++;
+			popup(p.pos, pts);
+			event("point_dissolved", "punto=" + ofToString(p.id) + " puntaje=" + ofToString(pts), p.actor);
+		} else if (p.pressure >= 1) {
+			// Reventado: resta. Así dejar puntos sin atender (por ir unidos a otro) tiene un precio.
 			p.alive = false;
-			event("point_expired", "punto=" + ofToString(p.id));
+			p.burst = true;
+			float pts = s.burstPenalty * p.value;
+			score -= pts;
+			burstCount++;
+			popup(p.pos, -pts);
+			event("point_burst", "punto=" + ofToString(p.id) + " penalizacion=" + ofToString(pts));
 		}
 	}
 	points.erase(std::remove_if(points.begin(), points.end(), [](auto & p) { return !p.alive && p.fade <= 0; }), points.end());
 
 	if (elapsed >= s.sessionSec) {
 		finished = true;
-		event("game_end", "puntajeBajo=" + ofToString(std::lround(scoreLow)) + " puntajeAlto=" + ofToString(std::lround(scoreHigh))
-				+ " puntosPerdidos=" + ofToString(pointsLost) + " total=" + ofToString(totalScore()));
+		event("game_end", "disueltosSolo=" + ofToString(dissolvedSolo) + " disueltosUnidos=" + ofToString(dissolvedPair)
+				+ " reventados=" + ofToString(burstCount) + " total=" + ofToString(score));
 	}
 }
 
@@ -147,83 +154,81 @@ void Marea::draw(const TokenTracker & tracker) {
 	float t = ofGetElapsedTimef();
 
 	Ui::timerBar(1.0f - elapsed / s.sessionSec, Ui::neutral);
+	drawScore(score);
 
 	ofPushStyle();
 	for (auto & p : points) {
 		float alpha = p.alive ? 1.0f : p.fade;
-		// Desvanecer al final de su vida
-		alpha *= ofClamp((s.pointLifetimeSec - p.age) / 2.0f, 0, 1);
 		float size = r * (1.0f + 0.25f * (p.value - 1));
-		ofColor c = p.mode == HIGH ? Ui::accentJoined : Ui::accent;
+		// Color según la presión: del color base al rojo cerca de reventar
+		ofColor c = Ui::accent;
+		c.lerp(ofColor(235, 80, 80), ofClamp((p.pressure - 0.5f) * 2.0f, 0, 1));
+		if (p.mode == HIGH) c = Ui::accentJoined;
 
-		// Pulso suave: lento en modo bajo, rápido y más amplio en modo alto
-		if (p.mode != NONE) {
-			float speed = p.mode == HIGH ? 6.0f : 2.0f;
-			float amp = p.mode == HIGH ? 0.35f : 0.15f;
-			float k = 0.5f + 0.5f * sin(t * speed);
+		// Cerca de reventar: tiembla
+		glm::vec2 pos = p.pos;
+		if (p.alive && p.pressure > 0.8f) pos += glm::vec2(sin(t * 40), cos(t * 33)) * cm(0.15f) * (p.pressure - 0.8f) * 5;
+
+		// Al disolverse se expande y se desvanece; al reventar, estalla en rojo
+		if (!p.alive) {
 			ofNoFill();
-			ofSetLineWidth(2);
-			ofSetColor(c, 120 * alpha * (1 - k));
-			ofDrawCircle(p.pos, size * (1.15f + amp * k));
+			ofSetLineWidth(4);
+			ofSetColor(p.burst ? ofColor(235, 80, 80) : ofColor(120, 230, 140), 255 * p.fade);
+			ofDrawCircle(pos, size * (1.0f + (1.0f - p.fade) * (p.burst ? 1.5f : 0.8f)));
+			continue;
 		}
 
-		// Nivel de llenado: disco interior + arco
+		// Un token encima: anillo que gira hacia adentro (la presión baja)
+		if (p.mode != NONE) {
+			float speed = p.mode == HIGH ? 6.0f : 2.5f;
+			float k = fmod(t * speed * 0.3f, 1.0f);
+			ofNoFill();
+			ofSetLineWidth(p.mode == HIGH ? 4 : 2);
+			ofSetColor(c, 200 * (1 - k));
+			ofDrawCircle(pos, size * (1.6f - 0.6f * k));
+		}
+
+		// Presión: disco interior y arco
 		ofFill();
-		ofSetColor(c, 70 * alpha);
-		ofDrawCircle(p.pos, size * p.fill);
+		ofSetColor(c, 90 * alpha);
+		ofDrawCircle(pos, size * p.pressure);
 		ofSetColor(Ui::neutral, 80 * alpha);
-		Ui::ring(p.pos, size, 1.0f, 4);
-		ofSetColor(p.mode == NONE ? Ui::neutral : c, 255 * alpha);
-		Ui::ring(p.pos, size, p.fill, p.mode == HIGH ? 10 : 5);
+		Ui::ring(pos, size, 1.0f, 4);
+		ofSetColor(c, 255 * alpha);
+		Ui::ring(pos, size, p.pressure, p.mode == HIGH ? 10 : 6);
 	}
 	ofPopStyle();
 
-	ofSetColor(255, 200);
-	// Marcas "-10" que suben y se desvanecen donde se perdió un punto
-	float now = ofGetElapsedTimef();
-	for (auto & m : lossMarks) {
-		float k = (now - m.at) / 1.5f;
-		if (k > 1) continue;
-		ofSetColor(235, 80, 80, 255 * (1 - k));
-		Ui::text("-" + num(s.lostPointPenalty), m.pos.x, m.pos.y - cm(1.5f) * k, 1);
-	}
-	lossMarks.erase(std::remove_if(lossMarks.begin(), lossMarks.end(), [now](auto & m) { return now - m.at > 1.5f; }), lossMarks.end());
-
-	ofSetColor(255, 200);
-	Ui::text(ofToString(totalScore()), ofGetWidth() * 0.5f, cm(1.2f), 1);
 	drawTokens(tracker);
-}
-
-long Marea::totalScore() const {
-	return std::lround(scoreLow) + std::lround(scoreHigh) - std::lround(pointsLost * settings().marea.lostPointPenalty);
+	drawPopups();
 }
 
 void Marea::drawResults() {
+	auto & s = settings().marea;
 	float cx = ofGetWidth() * 0.5f;
 	float y = ofGetHeight() * 0.35f;
 	ofSetColor(255);
-	// Redondeo único para que el total coincida con la suma visible
-	long low = std::lround(scoreLow), high = std::lround(scoreHigh);
-	long penalty = std::lround(pointsLost * settings().marea.lostPointPenalty);
-	Ui::text("Puntaje total   " + ofToString(totalScore()), cx, y, 2);
-	Ui::text("Modo individual   " + ofToString(low), cx, y + cm(3), 1);
-	Ui::text("Modo unido   " + ofToString(high), cx, y + cm(4.5f), 1);
-	Ui::text("Puntos perdidos   " + ofToString(pointsLost) + "  (-" + ofToString(penalty) + ")", cx, y + cm(6.0f), 1);
+	int dissolved = dissolvedSolo + dissolvedPair;
+	Ui::text("Puntaje   " + num(score), cx, y, 2);
+	Ui::text("Disueltos   " + ofToString(dissolved) + "  (+" + num(dissolved * s.dissolveScore) + ")", cx, y + cm(3), 1);
+	Ui::text("con 1 token   " + ofToString(dissolvedSolo) + "     unidos   " + ofToString(dissolvedPair), cx, y + cm(4.5f), 1);
+	Ui::text("Reventados   " + ofToString(burstCount) + "  (-" + num(burstCount * s.burstPenalty) + ")", cx, y + cm(6.0f), 1);
 }
 
 std::vector<std::string> Marea::instructions() const {
 	auto & s = settings().marea;
+	float soloSec = s.startPressure / std::max(0.01f, s.lowReliefPerSec - s.risePerSec);
+	float pairSec = s.startPressure / std::max(0.01f, s.highReliefPerSec - s.risePerSec);
+	float burstSec = (1.0f - s.startPressure) / std::max(0.001f, s.risePerSec);
 	return {
-		"OBJETIVO: sumar puntaje sosteniendo puntos de presión.",
+		"OBJETIVO: disolver los puntos de presión antes de que revienten.",
 		"",
-		"- Los puntos aparecen de a poco (máx. " + ofToString(s.maxActivePoints) + " a la vez) y se vacían solos.",
-		"- 1 token sobre un punto: modo bajo (" + num(s.lowScorePerSec) + " pt/s).",
-		"- 2 tokens UNIDOS sobre un punto: modo alto (" + num(s.highScorePerSec) + " pts/s).",
-		"- Un punto que se vacía se pierde y resta " + num(s.lostPointPenalty) + " pts.",
-		"  Los puntos también terminan solos a los " + num(s.pointLifetimeSec) + " s (sin costo).",
-		"- Unirse rinde más en un punto, pero deja los otros sin atender.",
+		"- Los puntos aparecen de a poco (máx. " + ofToString(s.maxActivePoints) + " a la vez) y su presión sube sola.",
+		"- Un token encima baja la presión: lo disuelve en ~" + num(std::round(soloSec)) + " s.",
+		"- Los 2 tokens UNIDOS la bajan más rápido: ~" + num(std::round(pairSec)) + " s.",
+		"- Punto disuelto: +" + num(s.dissolveScore) + ".  Punto que revienta (~" + num(std::round(burstSec)) + " s sin atender): -" + num(s.burstPenalty) + ".",
+		"- Unirse disuelve más rápido, pero deja los otros puntos subiendo.",
 		"",
-		"GANAR: puntaje total al terminar (" + num(s.sessionSec / 60.0f) + " min),",
-		"separado en modo individual, modo unido y puntos perdidos.",
+		"GANAR: puntaje al terminar (" + num(s.sessionSec / 60.0f) + " min).",
 	};
 }

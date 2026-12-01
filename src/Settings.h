@@ -88,7 +88,8 @@ struct Settings {
 		float centerClearCm = 7.0f; // los nodos individuales se mantienen a esta distancia del nodo doble
 		float nodeRadiusCm = 2.2f;
 		float activationRadiusCm = 3.5f;
-		float fillSec = 2.0f;
+		float fillSec = 3.5f; // nodo simple con 1 token
+		float joinedFillSec = 1.5f; // nodo simple con los 2 tokens unidos (más del doble de rápido)
 		float doubleFillSec = 2.5f;
 		float drainPerSec = 0.25f;
 		float edgeMarginCm = 4.0f;
@@ -97,18 +98,18 @@ struct Settings {
 
 	// --- Marea de Presión ---
 	struct {
-		float sessionSec = 330.0f;
+		// Cada punto es una presión que sube sola; si llega al máximo revienta (resta).
+		// Un token encima la baja; al llegar a cero el punto se disuelve (suma). Unidos la bajan más rápido.
+		float sessionSec = 150.0f;
 		int maxActivePoints = 3;
-		float spawnMinSec = 6.0f;
-		float spawnMaxSec = 12.0f;
-		float pointLifetimeSec = 40.0f;
-		float startFill = 0.6f;
-		float decayPerSec = 0.04f; // vacío total en ~25 s sin tokens
-		float lowFillPerSec = 0.05f; // ganancia bruta con 1 token (neto ~ +0.01/s)
-		float highFillPerSec = 0.125f; // ganancia bruta con tokens unidos (2,5 veces un token)
-		float lowScorePerSec = 1.0f;
-		float highScorePerSec = 2.5f; // 2,5 veces un token: algo más que dos tokens separados
-		float lostPointPenalty = 10.0f; // se descuenta cuando un punto se vacía (no cuando expira)
+		float spawnMinSec = 3.0f;
+		float spawnMaxSec = 6.0f;
+		float startPressure = 0.4f;
+		float risePerSec = 0.03f; // sin atender: de 0,4 a 1 en 20 s
+		float lowReliefPerSec = 0.11f; // con 1 token (neto -0,08/s: disuelve en ~5 s)
+		float highReliefPerSec = 0.23f; // con 2 tokens unidos (neto -0,20/s: 2,5 veces un token, ~2 s)
+		float dissolveScore = 5.0f; // por punto disuelto
+		float burstPenalty = 5.0f; // por punto reventado
 		float pointRadiusCm = 2.6f;
 		float holdRadiusCm = 3.5f;
 		float edgeMarginCm = 4.0f;

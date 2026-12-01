@@ -20,6 +20,7 @@ void Resonancia::start() {
 	cycle = 0;
 	finished = false;
 	individualDone = individualTotal = doubleDone = doubleTotal = 0;
+	resetScoreDisplay();
 	event("game_start");
 	startCycle();
 }
@@ -103,7 +104,7 @@ void Resonancia::update(float dt, const TokenTracker & tracker) {
 	for (auto & n : nodes) {
 		if (n.completed) continue;
 
-		bool active = false;
+		bool active = false, byPair = false;
 		if (n.isDouble) {
 			// Requiere un grupo de tokens unidos sobre el nodo
 			for (auto & g : tracker.getGroups())
@@ -115,12 +116,14 @@ void Resonancia::update(float dt, const TokenTracker & tracker) {
 				if (glm::distance(t.pos, n.pos) >= radius) continue;
 				int g = tracker.groupIndexOf(t.uid);
 				bool joined = g >= 0 && tracker.getGroups()[g].isJoined();
-				if (!active) n.actor = joined ? "Par" : t.label;
+				if (!active || joined) n.actor = joined ? "Par" : t.label;
 				active = true;
+				if (joined) byPair = true;
 			}
 		}
 
-		float fillSec = n.isDouble ? s.doubleFillSec : s.fillSec;
+		// Unidos llenan un nodo simple más del doble de rápido que un token solo.
+		float fillSec = n.isDouble ? s.doubleFillSec : byPair ? s.joinedFillSec : s.fillSec;
 		n.fill += active ? dt / fillSec : -dt * s.drainPerSec;
 		n.fill = ofClamp(n.fill, 0, 1);
 
@@ -131,6 +134,7 @@ void Resonancia::update(float dt, const TokenTracker & tracker) {
 				doubleDone++;
 			else
 				individualDone++;
+			popup(n.pos, n.isDouble ? s.doubleValue : s.individualValue);
 			event("node_completed", std::string("tipo=") + (n.isDouble ? "doble" : "individual") + " ciclo=" + ofToString(cycle + 1), n.actor);
 		}
 	}
@@ -154,8 +158,7 @@ void Resonancia::draw(const TokenTracker & tracker) {
 	float now = ofGetElapsedTimef();
 
 	Ui::timerBar(1.0f - cycleTime / s.cycleSec, Ui::accent);
-	ofSetColor(255, 200);
-	Ui::text(num(points()), ofGetWidth() * 0.5f, cm(1.2f), 1);
+	drawScore(points());
 
 	ofPushStyle();
 	for (auto & n : nodes) {
@@ -185,6 +188,7 @@ void Resonancia::draw(const TokenTracker & tracker) {
 	}
 	ofPopStyle();
 	drawTokens(tracker);
+	drawPopups();
 }
 
 void Resonancia::drawResults() {
@@ -203,8 +207,8 @@ std::vector<std::string> Resonancia::instructions() const {
 		"OBJETIVO: sumar puntos activando nodos.",
 		"",
 		"- Cada ciclo dura " + num(s.cycleSec) + " s (barra de arriba) y trae nodos nuevos.",
-		"- Nodos de anillo simple: se activan con 1 token encima durante " + num(s.fillSec) + " s.",
-		"  Valen " + num(s.individualValue) + " pt.",
+		"- Nodos de anillo simple: 1 token encima los activa en " + num(s.fillSec) + " s;",
+		"  los 2 tokens UNIDOS, en " + num(s.joinedFillSec) + " s. Valen " + num(s.individualValue) + " pt.",
 		"- Nodo de anillo doble (centro, opcional): se activa con los 2 tokens UNIDOS",
 		"  encima durante " + num(s.doubleFillSec) + " s. Vale " + num(s.doubleValue) + " pts.",
 		"- No alcanza el tiempo para hacerlo todo juntos: decidan cuándo repartirse.",

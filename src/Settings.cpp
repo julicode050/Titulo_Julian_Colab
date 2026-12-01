@@ -83,6 +83,7 @@ void Settings::load(const std::string & path) {
 		read(r, "nodeRadiusCm", resonancia.nodeRadiusCm);
 		read(r, "activationRadiusCm", resonancia.activationRadiusCm);
 		read(r, "fillSec", resonancia.fillSec);
+		read(r, "joinedFillSec", resonancia.joinedFillSec);
 		read(r, "doubleFillSec", resonancia.doubleFillSec);
 		read(r, "drainPerSec", resonancia.drainPerSec);
 		read(r, "edgeMarginCm", resonancia.edgeMarginCm);
@@ -94,14 +95,12 @@ void Settings::load(const std::string & path) {
 		read(m, "maxActivePoints", marea.maxActivePoints);
 		read(m, "spawnMinSec", marea.spawnMinSec);
 		read(m, "spawnMaxSec", marea.spawnMaxSec);
-		read(m, "pointLifetimeSec", marea.pointLifetimeSec);
-		read(m, "startFill", marea.startFill);
-		read(m, "decayPerSec", marea.decayPerSec);
-		read(m, "lowFillPerSec", marea.lowFillPerSec);
-		read(m, "highFillPerSec", marea.highFillPerSec);
-		read(m, "lowScorePerSec", marea.lowScorePerSec);
-		read(m, "highScorePerSec", marea.highScorePerSec);
-		read(m, "lostPointPenalty", marea.lostPointPenalty);
+		read(m, "startPressure", marea.startPressure);
+		read(m, "risePerSec", marea.risePerSec);
+		read(m, "lowReliefPerSec", marea.lowReliefPerSec);
+		read(m, "highReliefPerSec", marea.highReliefPerSec);
+		read(m, "dissolveScore", marea.dissolveScore);
+		read(m, "burstPenalty", marea.burstPenalty);
 		read(m, "pointRadiusCm", marea.pointRadiusCm);
 		read(m, "holdRadiusCm", marea.holdRadiusCm);
 		read(m, "edgeMarginCm", marea.edgeMarginCm);
@@ -198,6 +197,7 @@ void Settings::save(const std::string & path) const {
 		{ "nodeRadiusCm", resonancia.nodeRadiusCm },
 		{ "activationRadiusCm", resonancia.activationRadiusCm },
 		{ "fillSec", resonancia.fillSec },
+		{ "joinedFillSec", resonancia.joinedFillSec },
 		{ "doubleFillSec", resonancia.doubleFillSec },
 		{ "drainPerSec", resonancia.drainPerSec },
 		{ "edgeMarginCm", resonancia.edgeMarginCm },
@@ -208,14 +208,12 @@ void Settings::save(const std::string & path) const {
 		{ "maxActivePoints", marea.maxActivePoints },
 		{ "spawnMinSec", marea.spawnMinSec },
 		{ "spawnMaxSec", marea.spawnMaxSec },
-		{ "pointLifetimeSec", marea.pointLifetimeSec },
-		{ "startFill", marea.startFill },
-		{ "decayPerSec", marea.decayPerSec },
-		{ "lowFillPerSec", marea.lowFillPerSec },
-		{ "highFillPerSec", marea.highFillPerSec },
-		{ "lowScorePerSec", marea.lowScorePerSec },
-		{ "highScorePerSec", marea.highScorePerSec },
-		{ "lostPointPenalty", marea.lostPointPenalty },
+		{ "startPressure", marea.startPressure },
+		{ "risePerSec", marea.risePerSec },
+		{ "lowReliefPerSec", marea.lowReliefPerSec },
+		{ "highReliefPerSec", marea.highReliefPerSec },
+		{ "dissolveScore", marea.dissolveScore },
+		{ "burstPenalty", marea.burstPenalty },
 		{ "pointRadiusCm", marea.pointRadiusCm },
 		{ "holdRadiusCm", marea.holdRadiusCm },
 		{ "edgeMarginCm", marea.edgeMarginCm },

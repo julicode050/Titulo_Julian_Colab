@@ -90,8 +90,10 @@ void Session::onGame(GameEventArgs & e) {
 		event = "Pieza fijada";
 	} else if (e.name == "node_completed") {
 		event = "Nodo completado";
-	} else if (e.name == "point_emptied") {
-		event = "Punto perdido";
+	} else if (e.name == "point_burst") {
+		event = "Punto perdido"; // reventó (Marea)
+	} else if (e.name == "point_dissolved") {
+		event = "Punto disuelto";
 	} else if (e.name == "phase_start") {
 		if (skipNextPhase) { // la primera fase empieza junto con el juego
 			skipNextPhase = false;

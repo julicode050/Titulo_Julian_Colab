@@ -61,10 +61,12 @@ All values below live in `bin/data/settings.json` and can be changed without rec
 - [ ] Single-node spacing 6 / 14 / 24 cm, balanced (each twice) and shuffled with a **fixed seed**. If 4 nodes don't fit at a cycle's spacing (always the case at 24 cm), fewer nodes are used; the spacing is never shrunk. Single nodes stay ≥ 7 cm from the double node (`centerClearCm`).
 - [ ] Activation radius 3.5 cm; fill drains at 0.25/s when the token leaves. A joined pair can also activate single nodes. Completed nodes don't respawn within a cycle.
 - [ ] Calibrate in bodystorming whether 20 s per cycle really makes splitting up necessary, and the double node's value (3).
+- [ ] **Changed 2026-12-01:** single node 3.5 s with one token, **1.5 s joined** (`joinedFillSec`). Check at the table that the difference is noticeable and splitting still pays off with far nodes.
 - [ ] **Spacing and node count aren't independent:** at 24 cm there are always 3 single nodes (4 don't fit), while at 6 and 14 cm there can be 4. Keep this in mind when analysing far-spacing cycles. (Report 2026-11-10.)
 
-**Marea de Presión**
-- [ ] Session 330 s. At most 3 points at once, a new one every 6–12 s. Each point lasts 40 s.
+**Marea de Presión** (mechanic inverted 2026-12-01; items below the first are the old rules, kept for history)
+- [ ] **New mechanic (2026-12-01):** pressure starts 40 % and rises 0.03/s (bursts in ~20 s, −5, «Punto perdido»); one token lowers it (~5 s to dissolve), joined ~2 s; dissolved = +5, «Punto disuelto». 150 s, a point every 3–6 s, max 3. Bigger score with +N/−N marks. Calibrate at the table: is it understandable, is 150 s right, do pairs really choose between joining and splitting? Add «Punto disuelto» to the Excel sheet.
+- [ ] ~~Session 330 s.~~ At most 3 points at once, a new one every 6–12 s. Each point lasts 40 s.
 - [ ] Fill starts at 60 %, decays 0.04/s. Fill gain is +0.05/s with 1 token, **+0.125/s joined**. Score is 1/s low mode, **2.5/s high mode**. **A point that empties costs −10** (`lostPointPenalty`); one that expires costs nothing. (Changed 2026-11-10, task 3.)
 - [ ] A point disappears when empty or at the end of its lifetime.
 - [ ] Two tokens on the same point but *not* joined = low mode.

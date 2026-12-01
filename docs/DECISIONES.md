@@ -290,3 +290,27 @@ El token se sigue detectando y se dibuja atenuado, con un anillo punteado. Técn
 
 Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al empezar un juego se registran como «Ancla tocada» las anclas que ya estaban tocadas. Los tokens no reconocidos (falla de lectura) solo se muestran en el modo diagnóstico, como «NO RECONOCIDO», distinto de «SIN ANCLA».
 **Motivo:** soltar un ancla es un dato para el análisis, no solo un estado técnico. Aprobado por Julián. La planilla `Planilla_analisis_sesiones.xlsx` deberá actualizarse.
+
+### 2026-12-01 · Resonancia: unidos llenan los nodos simples más del doble de rápido
+**Decisión:** un nodo simple tarda **3,5 s** con un token (antes 2 s) y **1,5 s** con los dos tokens unidos (`joinedFillSec`, nuevo). El nodo doble sigue igual: 2,5 s y 3 puntos.
+**Motivo:** Julián pidió que se notara la diferencia de tiempo entre usar los tokens separados o juntos. Antes, unidos o solos llenaban un nodo simple igual de rápido, y la única ventaja de unirse era el nodo doble. Ahora separados llenan dos nodos a la vez (2 cada 3,5 s) y unidos uno cada 1,5 s, aunque deben moverse juntos. Con nodos cercanos conviene unirse; con nodos lejanos, separarse.
+
+### 2026-12-01 · Marea de Presión: mecánica invertida (la presión sube, el token la disuelve)
+**Decisión:**
+- Cada punto aparece con 40 % de presión, que **sube sola** (0,03/s). Si llega al máximo, **revienta**: resta 5 y se registra «Punto perdido».
+- Un token encima **baja la presión** (neto −0,08/s, ~5 s). Los dos tokens unidos la bajan 2,5 veces más rápido (~2 s).
+- Cuando la presión llega a cero, el punto **se disuelve**: suma 5 y se registra «Punto disuelto», con Token A, B o Par.
+- La partida dura **150 s** (antes 330). Aparece un punto cada 3–6 s, con un máximo de 3 a la vez.
+- Se eliminan el puntaje por segundo, la vida máxima de 40 s y el «vaciado».
+- La fusión con 4 tokens se mantiene, porque es requisito del brief. Con 2 personas no ocurre.
+
+**Motivo:** Julián encontró el juego muy largo y no entendía la mecánica. Sostener un punto nunca lo hacía desaparecer: solo evitaba perderlo, y el efecto de un token era casi invisible (+0,01/s neto). Con la mecánica invertida, la acción es clara (ir a disolver puntos) y la decisión de unirse se mantiene: unidos disuelven más rápido, pero dejan los otros puntos subiendo.
+**Reemplaza a:** el balance de Marea del 2026-11-10.
+
+### 2026-12-01 · Puntaje más visible en Resonancia y Marea
+**Decisión:**
+- El puntaje se muestra grande arriba al centro, y destella en verde al sumar y en rojo al restar.
+- Donde ocurre cada cambio sube un «+N» o «−N» que se desvanece: al completar un nodo, al disolver un punto o al reventar uno.
+- Los resultados de Marea muestran el puntaje, los puntos disueltos (con un token o unidos) y los reventados.
+
+**Motivo:** Julián dijo que el puntaje no se entendía.
