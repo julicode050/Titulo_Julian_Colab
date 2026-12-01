@@ -140,6 +140,15 @@ All tasks are done on branch `tokens-v1` (Julián, 2026-11-10), merged into `mai
 - [ ] **8. Report** at the end of each working day.
 
 ## 8. Plan for Tuesday 2026-12-01 (from report 2026-11-30)
+**Retest results (2026-12-01, 31 photos in `docs/tokens/fotos/2026-12-01/`, not in Git; B with 3 pads):**
+- Recognition works when all 6 contacts are read: 7/7 such interlocked photos → "Par encajado: SI" with all checks OK (centres 58.5–60.3 mm). All 7 wrong placements with both tokens read → "no" (45–72 mm). Yesterday's 49.5 mm "correct" photo was probably a wrong placement (today 49.9 mm in a wrong one).
+- Single labels by side lengths always right (A error 0.3–1.8 mm, B 0.6–1.6), even when the shape letter said 'C' or 'E'.
+- **Main problem: pads dropping out.** A incomplete in 8/31 photos, B in 6/31. Then the cluster shows as 'J'/'K' (4–5 pts) and no pair is recognized.
+- **Which pads fail** (from which contact reappeared most recently with the token held still, and which ones remain when one is missing):
+  - **B: the right base pad** (looking from above, cylinder end/apex away from you, tab towards you). Last to reappear in 10/12 complete readings. When B has 2 contacts they are always apex + a base pad; the apex never dropped. Interlocked (A left, B right, seen from above) it is B's pad nearest to A on the side **towards you**.
+  - **A: its pad nearest to B on the far side** (interlocked, A left, B right, seen from above: the pad close to B, away from you). Last to reappear in 5/7 readings; the pad far from B never dropped.
+- [ ] Julián: check those two pads physically (height/flatness vs the others, conductive connection to the cylinder).
+- [ ] Possible software help, not decided: recognize a token with one pad missing (2 contacts at a known distance) or a pair with 5 contacts.
 Most urgent first. Everything on branch `tokens-v1` (`git pull` first, then `make -j8 && make run`).
 - [ ] **1. Remove B's middle pad physically** (Julián, 2026-12-01). It is the lone pad on the centre line, on the tab side, the one closest to A when interlocked (≈ 26 / 27 / 31 mm from the other three). Ignoring it by software was offered and declined.
 - [ ] **2. Retest in diagnostic mode (P)**, pressing **C** first and holding each token **still for 10 s** before each photo (label each photo):
