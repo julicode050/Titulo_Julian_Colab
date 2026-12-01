@@ -18,7 +18,9 @@ Todas las medidas de esta página son **las que lee la pantalla** (centro a cent
 - Originalmente tenía **4 almohadillas**. La del medio, en el eje central y del lado de la pestaña, se **quitó físicamente** el 01-12-2026: con 4, el par sumaba 7 contactos y no se reconocía. Se descartó ignorarla por software.
 
 ## Almohadillas
-- Las que fallaban (una de la base de B y una de A cercana a B) se **agrandaron** el 01-12-2026 porque eran demasiado pequeñas. Desde entonces los contactos se leen estables, según Julián. El diámetro final no está medido.
+- **Tamaño:** variable, hechas a mano. La mayoría mide **≈ 5 × 5 mm** y algunas **≈ 4 × 7 mm** (Julián, 01-12-2026).
+- Las que fallaban (una de la base de B y una de A cercana a B) se **agrandaron** el 01-12-2026 porque eran demasiado pequeñas. Desde entonces los contactos se leen estables, según Julián.
+- Como la pantalla lee el centro de cada contacto, una almohadilla alargada puede correr ese centro 1–2 mm según cómo apoye. Las tolerancias del programa (± 2 a 3,5 mm) lo absorben.
 
 ## Par encajado
 Medidas con los tokens bien encajados (7 lecturas el 01-12, con las 6 almohadillas leídas):
