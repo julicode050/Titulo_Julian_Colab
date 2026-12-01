@@ -8,7 +8,7 @@ Commitments made while starting the minigame sprint (Oct 2026). Tick them off as
   - Status 2026-10-15: pad layout defined (docs/TOKENS.md, v1); Julián is designing the token bodies in Fusion.
   - **Status 2026-11-30: tokens fabricated.** Next step is testing them (task 7, section 7).
 - [x] **Tokens finalized (Julián, 2026-12-01):** B with 3 pads, failing contacts enlarged.
-- [ ] **Shape change in the fabricated tokens (2026-11-30):** (measured; values set — see below) A is **equilateral** and B is **isosceles** (not scalene as in TOKENS.md v1). Before testing:
+- [x] **Shape change in the fabricated tokens (2026-11-30):** (measured; values set — see below) A is **equilateral** and B is **isosceles** (not scalene as in TOKENS.md v1). Before testing:
   - measure B's real pad-centre distances (and A's) and send them to Claude, to update `tokenSidesMm` (B is still 15 / 23.25 / 35 mm) and the interlock distance `interlockedCentroidDistMm` (13.23 mm);
   - check in diagnostic mode (**P**) which letter B is read as (the old core may not read an isosceles triangle as 'E'); if it's another letter, add it to `tokenLetters` B;
   - update docs/TOKENS.md and the simulator shapes with the real geometry.
@@ -29,7 +29,7 @@ Commitments made while starting the minigame sprint (Oct 2026). Tick them off as
 - [x] ~~**Probe tests before fabricating**~~ → superseded (2026-11-30): the tokens were fabricated and measured directly in diagnostic mode. Original item: two Ø5 mm pads at **11 mm** between centres must read as 2 contacts; a Ø5 mm pad must register reliably; A and B alone must read as 'A' and 'E' in the debug panel.
 - [x] **Interlocked-pair recognition by size matching** (2026-10-15, branch `tokens-v1`): `TokenTracker` tries the 10 ways of splitting 6 points into two trios and picks the best match with A's and B's side lengths (`tokenSidesMm`). It counts them as interlocked only if their centres are at the interlock distance (13.2 ± 3 mm). Otherwise they're just close. Falls back to the old spatial split for the current tokens. Verified in the simulator.
 - [x] Token B mapped to 'E' (`tokenLetters` B = "BCE", keeps the current B working) and simulator updated with the new shapes (T key switches new / current tokens).
-- [ ] **Verify the recognition with the real new tokens** (fabricated 2026-11-30, now to test), including printing error and screen noise, and calibrate `pairFitTolMm` (2.5) and `interlockedTolMm` (3). Pad positions must be accurate to about **1–1.5 mm**: recognition drops to ~85 % at 2 mm error per pad. (Report 2026-10-15.)
+- [x] **Verify the recognition with the real new tokens** (done 2026-12-01: pair recognized, wrong placements rejected; contacts stable after enlarging) (fabricated 2026-11-30, now to test), including printing error and screen noise, and calibrate `pairFitTolMm` (2.5) and `interlockedTolMm` (3). Pad positions must be accurate to about **1–1.5 mm**: recognition drops to ~85 % at 2 mm error per pad. (Report 2026-10-15.)
 - [x] **Branch `tokens-v1` merged into `main`** (Julián, 2026-12-01). ~~Branch `tokens-v1` stays separate from `main`~~ (decided 2026-10-15). Julián merges it into `main` himself after testing with the fabricated tokens. Until then `main` keeps the current detection (proximity joining at 5 cm, spatial split). To work on the new tokens: `git checkout tokens-v1`; to go back: `git checkout main`.
 
 Until then, "joined" is inferred by proximity: two tokens whose centres are closer than `joinDistanceCm` (5 cm), or whose contacts merge into one group of ≥ `joinedMinPoints` (6) points. This means tokens that merely pass close to each other also count as joined for a moment. With the new tokens, `joinDistanceCm` can probably be set to `0`.
@@ -86,10 +86,10 @@ All values below live in `bin/data/settings.json` and can be changed without rec
 - [ ] Systematic testing of all three games on the table with the physical tokens. So far: automated runs in the desktop simulator and Julián's preliminary solo bodystorming.
 - [x] Bodystorming with other people (first sessions before 2026-10-15). **Finding:** with the current tokens the experience isn't good enough, because they don't interlock, so the game doesn't encourage working as a team. This supports building the new interlocking tokens.
 - [ ] **More bodystorming, and take photos for the final report** (Julián, requested 2026-10-15).
-- [ ] Bodystorming with the new interlocking tokens once they're fabricated, to check whether interlocking does encourage teamwork.
+- [x] Bodystorming with the new interlocking tokens once they're fabricated (first two-person games 2026-12-01), to check whether interlocking does encourage teamwork.
 
 **Detection (unresolved limitations)**
-- [ ] The software can't tell "interlocked" from "very close" (see section 1). **Solved in the simulator** on branch `tokens-v1` (2026-10-15); still to verify with the real new tokens. Proximity joining is now off (`joinDistanceCm` = 0).
+- [x] The software can't tell "interlocked" from "very close" (verified with the real tokens 2026-12-01) (see section 1). **Solved in the simulator** on branch `tokens-v1` (2026-10-15); still to verify with the real new tokens. Proximity joining is now off (`joinDistanceCm` = 0).
 - [x] ~~Splitting a merged cluster assumes 3 contact points per token.~~ The new tokens keep 3 points each (2026-10-15), so the assumption holds.
 
 **Research workflow**
@@ -135,7 +135,7 @@ All tasks are done on branch `tokens-v1` (Julián, 2026-11-10), merged into `mai
 - [x] **4. Resonancia** (2026-11-10): one phase per cycle with 3–4 single nodes (1 pt) + 1 optional double node (3 pts); 6 cycles of 20 s = 2 min; spacing 6 / 14 / 24 cm kept (seeded, never shrunk). Score shown during the game and in the results. Verified in the simulator.
 - [x] **5. Ensamblaje and game order** (2026-11-10): one piece per union confirmed in the code (plus puzzle matching), unchanged. New 4th menu button **"Modo testeo"** (also key **4**) runs Ensamblaje → Resonancia → Marea; after each game its results show for **8 s** with a countdown, then the next starts by itself; after the last one it goes back to the menu. Order and seconds in `settings.json` (`menu.testOrder`, `menu.testResultsSec`). Choosing a game by hand, M, or N leaves the test mode. Verified in the simulator.
 - [x] **6. Brief contact losses** (2026-11-10): tolerances now in **seconds** in `settings.json`: `tokenLossToleranceSec` = **0.5** (a token can vanish this long without counting as removed) and `pairLossToleranceSec` = **0.75** (time without interlock before the pair counts as separated). During the tolerance the token keeps counting at its last position in all three games (piece kept, node keeps filling, Marea mode kept). Confirmed «Desaparece» / «Separación» events carry the time the loss **started**, to match the video. Verified in the simulator.
-- [ ] **Calibrate both tolerances with the real tokens** (Julián: "for now"; to test at the table).
+- [x] **Calibrate both tolerances with the real tokens** (2026-12-01: Julián found no false separations with 0.5 / 0.75 s; values kept) (Julián: "for now"; to test at the table).
 - [ ] Note for the Excel sheet: a backdated separation is written when it's confirmed, so a row can come after another with a later time. **Sort by `t (s)`** before analysing.
 - [ ] **Open a real session CSV in the Excel sheet** and check columns, accents and decimals. So far only the file's bytes were checked. (Report 2026-11-10.)
 - [ ] Check that **«Pieza fijada»** reaches the log in a real Ensamblaje game; it wasn't exercised in the simulated session. (Report 2026-11-10.)
@@ -151,10 +151,10 @@ All tasks are done on branch `tokens-v1` (Julián, 2026-11-10), merged into `mai
 - **Which pads fail** (from which contact reappeared most recently with the token held still, and which ones remain when one is missing):
   - **B: the right base pad** (looking from above, cylinder end/apex away from you, tab towards you). Last to reappear in 10/12 complete readings. When B has 2 contacts they are always apex + a base pad; the apex never dropped. Interlocked (A left, B right, seen from above) it is B's pad nearest to A on the side **towards you**.
   - **A: its pad nearest to B on the far side** (interlocked, A left, B right, seen from above: the pad close to B, away from you). Last to reappear in 5/7 readings; the pad far from B never dropped.
-- [ ] Julián: fix those two pads physically (decided 2026-12-01; software workaround on hold): height/flatness vs the others, conductive connection to the cylinder. Then retest in diagnostic mode.
+- [x] Julián: fix those two pads physically (contacts enlarged; stable per Julián 2026-12-01) (decided 2026-12-01; software workaround on hold): height/flatness vs the others, conductive connection to the cylinder. Then retest in diagnostic mode.
 - After Julián's first physical fix (2026-12-01, 8 more photos): B alone read 3 stable contacts once (18.1 / 20.0 / 33.2 mm), but then lost a pad for > 3 s; now it is B's **other base pad** (looking from above, apex away, tab towards you: the **left** one; interlocked: B's pad near A, on the side away from you). A alone (one photo) still had a pad reappear ~3 s before, probably again one of its pads next to B. Three photos show contacts 9–10 mm apart that match neither token (asked Julián what they were).
 - 2026-12-01: Julián enlarged the failing contact(s) ("it was too small") and reports it reads better; no photos after the change. The 3 interlocked photos with contacts 9–10 mm apart (not matching either token) remain unexplained — watch for it while playing.
-- [ ] Possible software help, not decided: recognize a token with one pad missing (2 contacts at a known distance) or a pair with 5 contacts.
+- [x] ~~Possible software help, not decided:~~ not needed after the physical fix (2026-12-01). recognize a token with one pad missing (2 contacts at a known distance) or a pair with 5 contacts.
 Most urgent first. Everything on branch `tokens-v1` (`git pull` first, then `make -j8 && make run`).
 - [x] **1. Remove B's middle pad physically** (Julián, 2026-12-01). It is the lone pad on the centre line, on the tab side, the one closest to A when interlocked (≈ 26 / 27 / 31 mm from the other three). Ignoring it by software was offered and declined.
 - [x] **2. Retest in diagnostic mode (P)** (done 2026-12-01, see results above), pressing **C** first and holding each token **still for 10 s** before each photo (label each photo):
@@ -163,17 +163,18 @@ Most urgent first. Everything on branch `tokens-v1` (`git pull` first, then `mak
   - wrong placements (side by side, diagonal, further apart, nearly touching): must say "no";
   - note whether contacts flicker while still (appear/disappear counters).
 - [x] **3. Send the photos to Claude** to adjust tolerances if needed (`interlockedTolMm`, `interlockedPadTolMm`, `singleFitTolMm`).
-- [ ] **4. If recognition works: play each game once with the real tokens** (Modo testeo, with a pair code) and check the CSV: «Unión» / «Separación voluntaria» when expected, «Pieza fijada» in Ensamblaje, no spurious separations. Open the CSV in Excel.
+- [ ] **4. Play each game once with the real tokens** — Ensamblaje, Resonancia and Marea played with two people (2026-12-01). **Still open:** Modo testeo with a pair code and check the CSV: «Unión» / «Separación voluntaria» when expected, «Pieza fijada» in Ensamblaje, no spurious separations. Open the CSV in Excel.
 - [ ] 5. Check whether the clock/score cover game elements near the top edge.
 - [x] 6. (Merged 2026-12-01 at Julián's request.) If all of the above works: decide with Claude whether to merge `tokens-v1` into `main` (task 7).
 - [ ] Claude: update docs/TOKENS.md with the fabricated geometry; report at the end of the day.
 
 ## 9. Open after report 2026-12-01
-- [ ] Measure the enlarged contacts in diagnostic mode: "Contactos ahora" must stay fixed with the tokens still (no photos after the fix yet).
-- [ ] Play Ensamblaje with the real tokens under the new rule (joined can fix several pieces), then Resonancia and Marea full games, then Modo testeo with a test code.
+- [x] Measure the enlarged contacts in diagnostic mode (Julián 2026-12-01: stable): "Contactos ahora" must stay fixed with the tokens still (no photos after the fix yet).
+- [x] Play Ensamblaje (new rule), Resonancia and Marea full games with the real tokens (two people, 2026-12-01).
+- [ ] Play Modo testeo with a test code.
 - [x] ~~All table games so far were played by one person holding both tokens.~~ Two-person test done (Julián, 2026-12-01).
 - [x] **Modo ancla implemented (2026-12-01, simulator only).** Anchors A (bottom-left) and B (bottom-right), 3 cm radius; on by default; **K** toggles it.
-- [ ] Test the anchors at the table:
+- [x] Test the anchors at the table (Julián 2026-12-01: comfortable for two people, no palm leakage):
   - ~~check that the screen accepts 8+ simultaneous contacts~~ dropped by Julián 2026-12-01 — (pair + 2 anchors + stray fingers); the diagnostic shows "Contactos totales en pantalla";
   - check that the anchor positions are reachable and comfortable for two people;
   - check that resting a palm on an anchor doesn't leak contacts outside it, closer than 6 cm to a token.
