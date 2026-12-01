@@ -372,3 +372,4 @@ Durante un juego van al CSV principal; fuera de los juegos, a `_tokens.csv`. Al 
 - Se registra en el CSV como el juego «Tutorial»: «Inicio de juego», «Paso completado: <paso>», uniones, separaciones y «Fin de juego». El investigador puede saltar un paso con la flecha derecha («Paso saltado: <paso>»).
 - El tutorial no tiene botón en el menú (el menú no cabe con cinco botones). Se corre con el modo testeo o solo con la tecla 0.
 **Motivo:** pedido de Julián. El modo testeo empezaba directamente con Ensamblaje, sin un momento para conocer el token, el ancla y el encaje. Se eligió una introducción guiada más una exploración libre, una sola vez al inicio, que la pareja termina cuando decide, y que queda registrada para ver cuánto tarda cada pareja en entender el token.
+**Commit:** `6fd8807`
