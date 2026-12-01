@@ -222,3 +222,12 @@ Valores aprobados por Julián; quedan por calibrar en bodystorming.
 ### 2026-11-30 · Identificar un token solo por sus lados: en espera
 **Decisión:** no se implementa por ahora. Se propuso reconocer A y B (cuando están solos) comparando sus lados con `tokenSidesMm`, en vez de la letra del núcleo antiguo, porque A fabricado es casi equilátero (lados 23,6 / 23,6 / 26 mm) y el núcleo lo llama equilátero solo si sus lados difieren menos de ~3,7 mm.
 **Motivo:** Julián no está seguro de que sea el cambio correcto. Se decide con los datos del modo diagnóstico: si A se lee como B, se retoma.
+
+### 2026-12-01 · Token B con 3 almohadillas: se anula la del medio
+**Decisión:** el token B fabricado tiene 4 almohadillas; se anula la del medio (la más cercana a A al encajar) y B queda como el isósceles de 3 almohadillas que se planeó al principio (lados medidos ≈ 19,4 / 20,5 / 33,5 mm). La 4ª almohadilla queda como respaldo si el isósceles falla.
+**Motivo:** en la primera prueba en la mesa (30-11), con 4 almohadillas:
+- B se leía como cuadrilátero ('I'/'J'), que no corresponde a ningún token;
+- el par encajado sumaba 7 contactos, y el reconocimiento del par supone 3 + 3. Al fallar, se usaba la regla antigua (6 o más contactos juntos = unidos), y por eso marcaba "encajado" también lado a lado, en diagonal y separados;
+- si B perdía la almohadilla de la punta, las otras 3 formaban un triángulo parecido a A (~27 / 27 / 32 mm).
+
+Con 3 almohadillas no hace falta cambiar el reconocimiento del par, y perder una almohadilla deja 2 puntos, que el sistema ignora. En las fotos, la distancia entre el centro de A y el del isósceles de B encajados fue 59,2–60,1 mm, y las posiciones incorrectas dieron 47, 68 y 75 mm.
