@@ -382,3 +382,8 @@ El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 
 **Motivo:** pedido de Julián, para separar los juegos sueltos del recorrido completo de una sesión.
 **Reemplaza a:** «el tutorial no tiene botón en el menú» (entrada anterior del mismo día).
 **Commit:** `9edce83`
+
+### 2026-12-01 · Menú: individuales a la izquierda en 2 × 2, modo testeo a la derecha
+**Decisión:** los dos grupos del menú quedan lado a lado. A la izquierda, «Individuales» en una grilla de 2 × 2 (Conoce tu token y Ensamblaje arriba; Resonancia y Marea abajo). A la derecha, «Sesión completa» con el Modo testeo, centrado en alto con la grilla. Botones de 11 × 5 cm; el conjunto mide 38,2 cm de ancho.
+**Motivo:** pedido de Julián, con un boceto de esa distribución.
+**Reemplaza a:** los dos grupos uno sobre otro (entrada anterior del mismo día).
