@@ -151,6 +151,12 @@ void Settings::load(const std::string & path) {
 			}
 		}
 	}
+	if (j.contains("sonido")) {
+		auto & so = j["sonido"];
+		read(so, "enabled", sonido.enabled);
+		read(so, "volume", sonido.volume);
+		read(so, "minGapSec", sonido.minGapSec);
+	}
 	if (j.contains("simulador")) {
 		read(j["simulador"], "tokenSideCm", simTokenSideCm);
 	}
@@ -280,6 +286,7 @@ void Settings::save(const std::string & path) const {
 		{ "clearanceCm", ancla.clearanceCm },
 		{ "zonas", zonas },
 	};
+	j["sonido"] = { { "enabled", sonido.enabled }, { "volume", sonido.volume }, { "minGapSec", sonido.minGapSec } };
 	j["simulador"] = { { "tokenSideCm", simTokenSideCm } };
 	tidy(j);
 	ofSavePrettyJson(path, j);

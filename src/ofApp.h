@@ -4,6 +4,7 @@
 #include "Minigame.h"
 #include "Session.h"
 #include "Simulator.h"
+#include "Sounds.h"
 #include "Token.hpp"
 #include "TokenTracker.h"
 #include "ofMain.h"
@@ -61,6 +62,7 @@ private:
 	Simulator simulator;
 	Diagnostic diagnostic;
 	Session session;
+	Sounds sounds; // feedback auditivo (tecla V: silenciar)
 	std::string typedCode; // código de pareja mientras se escribe
 
 	// --- Juegos ---

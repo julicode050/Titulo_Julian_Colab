@@ -22,6 +22,7 @@ void ofApp::setup() {
 	tracker.setup(&token);
 	diagnostic.setup();
 	session.setup();
+	sounds.setup();
 	simulator.setup();
 
 	games.push_back(std::make_unique<Ensamblaje>());
@@ -215,6 +216,7 @@ void ofApp::goToMenu() {
 void ofApp::exit() {
 	abortGameIfRunning();
 	session.exit();
+	sounds.exit();
 	diagnostic.exit();
 }
 
@@ -383,7 +385,8 @@ void ofApp::drawDebugPanel() {
 	lines.push_back("DEBUG (D para ocultar)");
 	lines.push_back("FPS " + ofToString(ofGetFrameRate(), 0) + "  |  " + screen);
 	lines.push_back("Contactos: " + ofToString(contactCount) + "  |  Dedos/sueltos: " + ofToString(tracker.getFingers().size())
-		+ "  |  Simulador: " + (simulator.active ? "ON" : "off"));
+		+ "  |  Simulador: " + (simulator.active ? "ON" : "off")
+		+ "  |  Sonido: " + (!settings().sonido.enabled ? "apagado (settings)" : sounds.isMuted() ? "silenciado (V)" : "ON"));
 	{
 		std::string st = std::string("Modo ancla: ") + (anchors.enabled() ? "ON" : "off");
 		if (anchors.enabled())
@@ -424,7 +427,7 @@ void ofApp::drawDebugPanel() {
 		if (g.isJoined()) joined++;
 	lines.push_back("Grupos unidos: " + ofToString(joined));
 	lines.push_back("");
-	lines.push_back("1/2/3 juego | 4 modo testeo | 5 modo hibrido | 0 tutorial | -> saltar paso | M menu | R reiniciar | S simulador | I instrucciones | P diagnostico | K anclas | N nueva sesion | F pantalla completa");
+	lines.push_back("1/2/3 juego | 4 modo testeo | 5 modo hibrido | 0 tutorial | -> saltar paso | M menu | R reiniciar | S simulador | I instrucciones | P diagnostico | K anclas | V sonido | N nueva sesion | F pantalla completa");
 
 	ofPushStyle();
 	int y = 24;
@@ -528,6 +531,10 @@ void ofApp::keyPressed(int key) {
 	case 'd':
 	case 'D':
 		showDebug = !showDebug;
+		break;
+	case 'v':
+	case 'V': // silenciar / activar el sonido
+		sounds.toggleMute();
 		break;
 	case 'k':
 	case 'K': // modo ancla: encender / apagar (queda en el registro)

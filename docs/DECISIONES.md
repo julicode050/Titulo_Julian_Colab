@@ -430,3 +430,19 @@ El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 
 - Avanzan solos; el investigador puede saltarlos con la flecha derecha. Se registran como «Paso completado: Ejemplo …».
 **Motivo:** pedido de Julián: que antes de jugar se vea cómo es cada juego y qué cambia al hacerlo juntos o separados, de forma clara y visual. Las animaciones no leen los tokens reales, para que todas las parejas vean lo mismo.
 **Commit:** `58e9763`
+
+### 2026-12-01 · Marea: hasta 5 puntos a la vez
+**Decisión:** `marea.maxActivePoints` pasa de 3 a **5**. Junto con el punto nuevo a los 0,5 s de disolver uno, la pantalla puede llenarse más.
+**Motivo:** pedido de Julián.
+
+### 2026-12-01 · Sonido: clips de feedback generados por código
+**Decisión:** el prototipo tiene feedback auditivo. Un módulo (`Sounds`) escucha los mismos eventos que el registro y toca un clip corto en cada uno:
+- tokens: unión (dos notas que suben) y separación (dos notas que bajan, más suave);
+- Ensamblaje: pieza recogida, pieza fijada, pieza rechazada (zumbido grave) y figura completa (arpegio);
+- Resonancia: nodo completado y nodo doble (acorde);
+- Marea: punto nuevo (muy suave), punto disuelto (burbuja que sube) y punto reventado (golpe grave);
+- inicio y fin de juego, paso del tutorial y «Listo».
+
+Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `tools/generar_sonidos.py`, que solo usa Python estándar y los escribe en `bin/data/sonidos/` (WAV, 772 KB). No hay clips externos ni licencias. Volumen y encendido en `settings.json` (`sonido`); la tecla **V** silencia durante la sesión, y el panel D muestra el estado. Las animaciones del tutorial no suenan.
+**Motivo:** pedido de Julián: feedback auditivo con algo ya diseñado, sin tener que buscar clips. Se eligió generarlos por código en vez de descargar una biblioteca para no depender de archivos externos y poder ajustar cada sonido editando su receta.
+**A considerar en la tesis:** el sonido refuerza ciertas acciones (unirse tiene un sonido propio y agradable), así que es parte de las condiciones del estudio. Conviene decidir si todas las sesiones lo usan.

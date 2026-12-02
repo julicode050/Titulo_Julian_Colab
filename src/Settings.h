@@ -134,7 +134,7 @@ struct Settings {
 		// Cada punto es una presión que sube sola; si llega al máximo revienta (resta).
 		// Un token encima la baja; al llegar a cero el punto se disuelve (suma). Unidos la bajan más rápido.
 		float sessionSec = 60.0f;
-		int maxActivePoints = 3;
+		int maxActivePoints = 5; // desde 2026-12-01 (antes 3)
 		float spawnMinSec = 3.0f;
 		float spawnMaxSec = 6.0f;
 		// Al disolver un punto, el siguiente aparece a lo más en este tiempo (−1 = sin adelantar).
@@ -170,6 +170,13 @@ struct Settings {
 		// Ancla de cada token (la clave es la etiqueta del token).
 		std::map<std::string, AnchorZone> zones = { { "A", { 4.0f, -4.0f, 3.0f } }, { "B", { -4.0f, -4.0f, 3.0f } } };
 	} ancla;
+
+	// --- Sonido (feedback auditivo; clips en bin/data/sonidos, generados con tools/generar_sonidos.py) ---
+	struct {
+		bool enabled = true;
+		float volume = 0.7f; // 0..1
+		float minGapSec = 0.08f; // el mismo clip no se repite antes de este tiempo
+	} sonido;
 
 	// --- Simulador ---
 	float simTokenSideCm = 2.5f;

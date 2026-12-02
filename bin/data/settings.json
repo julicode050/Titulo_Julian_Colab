@@ -104,7 +104,7 @@
         "highReliefPerSec": 0.23,
         "holdRadiusCm": 3.5,
         "lowReliefPerSec": 0.11,
-        "maxActivePoints": 3,
+        "maxActivePoints": 5,
         "minSpawnDistanceCm": 5.0,
         "pointRadiusCm": 2.6,
         "risePerSec": 0.03,
@@ -160,6 +160,11 @@
     },
     "simulador": {
         "tokenSideCm": 2.5
+    },
+    "sonido": {
+        "enabled": true,
+        "minGapSec": 0.08,
+        "volume": 0.7
     },
     "tutorial": {
         "demoSec": 14.0,

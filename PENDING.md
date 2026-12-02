@@ -12,7 +12,7 @@ Open commitments and the rules still to review while testing. Tick items off as 
 - [ ] Add the game «Híbrido» to `Planilla_analisis_sesiones.xlsx` (its stages already appear as «Ensamblaje», «Resonancia» and «Marea»).
 - [ ] **Look at the new tutorial examples** (key 0, then → six times to jump to them): are the three animations clear? Is 14 s each right (`tutorial.demoSec`)? Do they give away too much strategy (they show that joined fills faster)? Only compiled, never seen on screen (2026-12-01).
 - [ ] Marea: a new point now appears 0.5 s after one is dissolved (`spawnAfterDissolveSec`). Check the pace at the table.
-- [ ] **Sound** (asked 2026-12-01): short feedback clips. Not started; see the answer in the conversation of 2026-12-01.
+- [ ] **Sound** (added 2026-12-01; never heard in the app): listen at the table. Are any clips annoying or too loud (`sonido.volume` 0.7)? Is «punto nuevo» too frequent in Marea? To change a clip, edit its recipe in `tools/generar_sonidos.py` and run it again. Decide whether all sessions use sound (it reinforces joining). Key V mutes.
 - [ ] **Visuals** of the games and the tutorial (next focus of branch `testeo`, 2026-12-01).
 - [ ] **Merge `testeo` into `main`** once the tutorial and the new menu are validated (`main` is at `d6843a1`).
 - [ ] **Play Modo testeo once in full** with a test pair code (Tutorial → Ensamblaje → Resonancia → Marea). It's the flow of the real sessions and has never been played end to end. Also check the pause between games (`menu.testResultsSec` = 8 s).
@@ -42,7 +42,7 @@ All values are in `bin/data/settings.json` and can be changed without recompilin
 - [ ] Single node: 3.5 s with one token, **1.5 s joined**, 1 pt. Double node: joined pair only, 2.5 s, 3 pts. Activation radius 3.5 cm; fill drains at 0.25/s when the token leaves.
 
 **Marea de Presión**
-- [ ] 60 s. Up to 3 points at once, a new one every 3–6 s. Pressure starts at 40 % and rises 0.03/s (an untouched point bursts in ~20 s: −5, «Punto perdido»).
+- [ ] 60 s. Up to 5 points at once (was 3, 2026-12-01), a new one every 3–6 s, or 0.5 s after one is dissolved. Pressure starts at 40 % and rises 0.03/s (an untouched point bursts in ~20 s: −5, «Punto perdido»).
 - [ ] One token (or two not joined) lowers it at 0.11/s (~5 s to dissolve); joined at 0.23/s (~2 s). Dissolved = +5, «Punto disuelto». Hold radius 3.5 cm.
 - [ ] Fusion of two close points needs a joined group of ≥ 4 tokens (`fusionMinTokens`), so it never happens with 2 people (kept from the brief).
 
