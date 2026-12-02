@@ -550,3 +550,10 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Reemplaza a:** «cada práctica dura una ronda y avanza sola» (02-12, entrada anterior).
 **Prueba (02-12, ronda acortada a 4 s):** la ronda terminó a los 4 s y la pantalla quedó en «Práctica terminada» con el resultado; el paso se completó recién con el toque, a los 7,5 s.
 **Commit:** `86b4194`
+
+### 2026-12-02 · Tutorial: texto más grande
+**Decisión:** todo el texto propio del tutorial (instrucciones, ayudas, rótulos de los ejemplos, lista del modo ancla, botón y resumen final) se dibuja 1,35 veces más grande que el resto de la app. Las prácticas mantienen el tamaño de su juego para que se vean igual que en el juego real. El botón se ensancha según su rótulo («Siguiente juego» ya no cabía). Ajustes de espacio: «no cuenta» del ejemplo de ancla más abajo (tapaba el círculo) y filas del resumen más separadas.
+**Motivo:** pedido de Julián: que el texto del tutorial sea más grande, para leerlo bien en la mesa.
+**Parámetro:** `tutorial.textScale` = 1.35 en `settings.json` (se puede subir o bajar sin recompilar).
+**Prueba (02-12):** capturas de los pasos 1, ejemplo de ancla, práctica de ancla, ejemplo de Ensamblaje, práctica de Resonancia y resumen final; sin textos encimados.
+**Commit:** (ver siguiente)

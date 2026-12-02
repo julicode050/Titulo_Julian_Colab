@@ -1,4 +1,5 @@
 #include "Ui.h"
+#include "Settings.h"
 
 namespace Ui {
 
@@ -7,12 +8,21 @@ const ofColor neutral(120, 130, 150);
 const ofColor accent(255, 190, 70);
 const ofColor accentJoined(90, 230, 200);
 
-static ofTrueTypeFont fonts[3];
+static ofTrueTypeFont fonts[6]; // 0-2 normales, 3-5 grandes
+static bool large = false;
+
+LargeText::LargeText() : prev(large) { large = true; }
+LargeText::~LargeText() { large = prev; }
+
+static ofTrueTypeFont & font(int size) {
+	return fonts[std::clamp(size, 0, 2) + (large ? 3 : 0)];
+}
 
 void setup() {
 	// Fuente sans del sistema, con rango Latin para tildes y ñ.
-	int sizes[3] = { 14, 22, 40 };
-	for (int i = 0; i < 3; ++i) {
+	float scale = std::max(0.5f, settings().tutorial.textScale);
+	int sizes[6] = { 14, 22, 40, (int)std::round(14 * scale), (int)std::round(22 * scale), (int)std::round(40 * scale) };
+	for (int i = 0; i < 6; ++i) {
 		ofTrueTypeFontSettings s(OF_TTF_SANS, sizes[i]);
 		s.antialiased = true;
 		s.addRanges(ofAlphabet::Latin);
@@ -21,7 +31,7 @@ void setup() {
 }
 
 void text(const std::string & s, float x, float y, int size) {
-	auto & f = fonts[std::clamp(size, 0, 2)];
+	auto & f = font(size);
 	if (!f.isLoaded()) {
 		ofDrawBitmapString(s, x, y);
 		return;
@@ -31,7 +41,7 @@ void text(const std::string & s, float x, float y, int size) {
 }
 
 float textWidth(const std::string & s, int size) {
-	auto & f = fonts[std::clamp(size, 0, 2)];
+	auto & f = font(size);
 	if (!f.isLoaded()) return s.size() * 8.0f;
 	return f.getStringBoundingBox(s, 0, 0).width;
 }

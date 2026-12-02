@@ -384,7 +384,7 @@ namespace {
 				ofDrawLine(q + glm::vec2(cos(a0), sin(a0)) * cm(1.2f), q + glm::vec2(cos(a1), sin(a1)) * cm(1.2f));
 			}
 			P.color(Ui::neutral);
-			Ui::text("no cuenta", q.x, q.y + cm(1.9f), 0);
+			Ui::text("no cuenta", q.x, q.y + cm(2.9f), 0);
 		}
 		if (!released) {
 			popup(P, nodePos, "+1", t, 3.5f, kGreen);

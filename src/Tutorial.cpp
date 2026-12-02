@@ -65,7 +65,11 @@ void Tutorial::enterStep(Step s) {
 		anchorHold = 0;
 	}
 	// Botón "Siguiente" abajo al centro, entre las anclas
-	float bw = cm(7.0f), bh = cm(2.2f);
+	float bw, bh = cm(2.2f);
+	{
+		Ui::LargeText big; // ancho según el rótulo (texto grande + flecha)
+		bw = std::max(cm(7.0f), Ui::textWidth(nextLabel(), 1) + cm(3.0f));
+	}
 	nextRect.set(cx - bw * 0.5f, ofGetHeight() - cm(0.5f) - bh, bw, bh);
 	fingerAwaySec = 0; // un dedo que estaba encima (o acaba de soltar "Practicar") no cuenta
 	nextShownSec = 0;
@@ -324,12 +328,16 @@ void Tutorial::draw(const TokenTracker & tracker) {
 		if (practiceDone) {
 			// Terminada: su resultado y la invitación a seguir
 			ofSetColor(Ui::accentJoined);
-			Ui::text("Práctica terminada", cx, cm(4.0f), 1);
+			{
+				Ui::LargeText big;
+				Ui::text("Práctica terminada", cx, cm(4.0f), 1);
+			}
 			practiceGame()->drawResults();
 			drawTokens(tracker);
 		} else {
 			practiceGame()->draw(tracker);
 		}
+		Ui::LargeText big; // los rótulos del tutorial; el juego de práctica usa su propio tamaño
 		ofSetColor(Ui::neutral);
 		Ui::text(practiceDone ? "Cuando estén listos, toquen «" + nextLabel() + "» con un dedo"
 							  : "Práctica · " + TutorialDemo::title(gameOf(step)) + " · no cuenta para el juego",
@@ -345,6 +353,7 @@ void Tutorial::draw(const TokenTracker & tracker) {
 	}
 
 	// Encabezado: avance (puntos) y la instrucción del paso
+	Ui::LargeText big;
 	ofPushStyle();
 	int total = DONE; // un punto por paso: guiados, exploración, y ejemplo + práctica de cada juego
 	float dotGap = cm(1.0f);
@@ -381,7 +390,7 @@ void Tutorial::draw(const TokenTracker & tracker) {
 	}
 	if (!hint.empty()) {
 		ofSetColor(Ui::neutral);
-		Ui::text(hint, cx, cm(4.4f), 0);
+		Ui::text(hint, cx, cm(4.5f), 0);
 	}
 
 	// Token puesto pero sin su ancla tocada (modo ancla): aviso junto al token.
@@ -499,6 +508,7 @@ void Tutorial::drawAnchorPractice(const TokenTracker & tracker) const {
 }
 
 void Tutorial::drawNextButton() const {
+	Ui::LargeText big;
 	ofPushStyle();
 	// Mientras no responde (recién aparecido), se ve atenuado y sin pulso.
 	float cool = std::max(0.01f, settings().tutorial.nextCooldownSec);
@@ -524,6 +534,7 @@ void Tutorial::drawNextButton() const {
 }
 
 void Tutorial::drawResults() {
+	Ui::LargeText big;
 	float cx = ofGetWidth() * 0.5f;
 	float y = ofGetHeight() * 0.25f;
 	ofSetColor(255);
@@ -535,7 +546,7 @@ void Tutorial::drawResults() {
 		std::string value = sec < 0 ? "saltado" : num(std::round(sec * 10) / 10) + " s";
 		float x = cx + (i < half ? -1.0f : 1.0f) * cm(9.0f);
 		ofSetColor(Ui::neutral);
-		Ui::text(name + "   " + value, x, y + cm(2.5f) + (i % half) * cm(1.0f), 0);
+		Ui::text(name + "   " + value, x, y + cm(2.5f) + (i % half) * cm(1.3f), 0);
 	}
 }
 

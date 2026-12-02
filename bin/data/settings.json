@@ -177,6 +177,7 @@
         "tapGapSec": 0.3,
         "targetRadiusCm": 3.0,
         "targetSpreadCm": 10.0,
+        "textScale": 1.35,
         "trailSec": 2.0
     },
     "visual": {

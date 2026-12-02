@@ -4,6 +4,13 @@
 // Ayudas de dibujo compartidas por el menú y los minijuegos.
 namespace Ui {
 void setup();
+// Mientras exista, Ui::text y Ui::textWidth usan la versión grande de cada tamaño
+// (tutorial.textScale en settings). Se usa en el tutorial para que se lea bien en la mesa.
+struct LargeText {
+	LargeText();
+	~LargeText();
+	bool prev;
+};
 // Texto centrado en (x, y). size: 0 = pequeño, 1 = mediano, 2 = grande
 void text(const std::string & s, float x, float y, int size = 1);
 // Ancho en px del texto en ese tamaño.

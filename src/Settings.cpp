@@ -79,6 +79,7 @@ void Settings::load(const std::string & path) {
 		read(t, "practiceMareaSec", tutorial.practiceMareaSec);
 		read(t, "nextCooldownSec", tutorial.nextCooldownSec);
 		read(t, "tapGapSec", tutorial.tapGapSec);
+		read(t, "textScale", tutorial.textScale);
 	}
 	if (j.contains("ensamblaje")) {
 		auto & e = j["ensamblaje"];
@@ -226,6 +227,7 @@ void Settings::save(const std::string & path) const {
 		{ "practiceMareaSec", tutorial.practiceMareaSec },
 		{ "nextCooldownSec", tutorial.nextCooldownSec },
 		{ "tapGapSec", tutorial.tapGapSec },
+		{ "textScale", tutorial.textScale },
 	};
 	j["registro"] = {
 		{ "separator", registro.separator },

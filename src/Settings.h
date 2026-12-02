@@ -66,6 +66,8 @@ struct Settings {
 		// cuenta solo si el dedo estuvo fuera del botón al menos tapGapSec (evita saltarse una pantalla).
 		float nextCooldownSec = 1.0f;
 		float tapGapSec = 0.3f;
+		// Tamaño del texto propio del tutorial respecto del resto de la app (las prácticas usan el del juego).
+		float textScale = 1.35f;
 	} tutorial;
 
 	// --- Modo híbrido: un solo juego por etapas que mezcla las tres mecánicas ---
