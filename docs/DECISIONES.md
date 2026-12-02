@@ -454,6 +454,7 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 - Los clips suenan **solo mientras se juega**: no en el menú, las pantallas de resultados y cuenta regresiva, las pantallas entre etapas del Modo híbrido ni el modo diagnóstico.
 - La unión y la separación pasan de dos notas (que subían o bajaban) a un **golpe sordo y sutil** («thud»): la unión, un poco más grave y llena; la separación, más liviana y suave.
 **Motivo:** pedido de Julián. Las notas que subían al unirse y bajaban al separarse sugerían que unirse es lo bueno; un golpe neutro solo confirma la acción.
+**Commit:** `1535270`
 
 ### 2026-12-01 · Tutorial: ejemplos sin valoración y práctica tras cada ejemplo
 **Decisión:**
@@ -462,3 +463,4 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 - Lo que ocurre en la práctica (piezas, nodos, puntos, uniones) se registra con el juego **«Tutorial»**, sin «Inicio de juego» ni «Fin de juego» propios, para no mezclarse con los juegos medidos. Cada práctica termina con «Paso completado: Práctica …».
 - El tutorial queda así: 5 pasos guiados, exploración libre, y por cada juego ejemplo + práctica (12 pasos).
 **Motivo:** pedido de Julián. El ejemplo de Ensamblaje tenía una carga valorativa (sugería que unirse es mejor), lo que podía influir en la conducta que se estudia. Practicar después de ver cada ejemplo ayuda a entender las reglas antes de las rondas medidas.
+**Commit:** `1535270`
