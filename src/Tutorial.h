@@ -26,6 +26,8 @@ public:
 
 	// El investigador salta el paso actual (tecla flecha derecha). Queda en el registro.
 	void skipStep();
+	// Clic del investigador sobre el botón "Siguiente" de un ejemplo o práctica. true si lo tocó.
+	bool click(float x, float y);
 
 private:
 	enum Step { PLACE, MOVE, JOIN, MOVE_JOINED, SEPARATE, EXPLORE,
@@ -70,6 +72,15 @@ private:
 	ofRectangle readyRects[2];
 	bool readyCovered[2] = { false, false };
 	float readyHold = 0;
+
+	// Ejemplos y prácticas no avanzan con tiempo: un toque con el dedo en el botón "Siguiente".
+	ofRectangle nextRect;
+	bool fingerOnNext = false; // para avanzar solo al tocar (no por un dedo que ya estaba)
+	bool nextRequested = false;
+	int practiceRound = 0; // la práctica se repite (con otra variante) hasta tocar "Siguiente"
+	std::string nextLabel() const;
+	void startPractice();
+	void drawNextButton() const;
 
 	// Juegos reales para las prácticas
 	Ensamblaje ensamblaje;

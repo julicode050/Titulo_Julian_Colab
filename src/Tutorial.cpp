@@ -54,15 +54,38 @@ void Tutorial::enterStep(Step s) {
 		readyRects[0].set(cx - gap * 0.5f - w, y, w, h);
 		readyRects[1].set(cx + gap * 0.5f, y, w, h);
 	} else if (isPractice(s)) {
-		// Práctica con el juego real. Semillas distintas a las del juego, para no adelantar
-		// una figura o ronda que después se mide.
-		Minigame * g = practiceGame();
-		g->setEventHost(id());
-		g->setScoreOffset(0);
-		if (s == PRACTICE_ENSAMBLAJE) ensamblaje.startStage(0, 100);
-		else if (s == PRACTICE_RESONANCIA) resonancia.startStage(50);
-		else marea.startStage(t.practiceMareaSec, 50);
+		practiceRound = 0;
+		startPractice();
 	}
+	// Botón "Siguiente" abajo al centro, entre las anclas
+	float bw = cm(7.0f), bh = cm(2.2f);
+	nextRect.set(cx - bw * 0.5f, ofGetHeight() - cm(0.5f) - bh, bw, bh);
+	fingerOnNext = true; // un dedo que ya estaba encima no cuenta: hay que levantarlo y tocar
+	nextRequested = false;
+}
+
+// Práctica con el juego real. Semillas distintas a las del juego, para no adelantar una figura
+// o ronda que después se mide. Al terminar, se repite con otra variante hasta tocar "Siguiente".
+void Tutorial::startPractice() {
+	auto & t = settings().tutorial;
+	Minigame * g = practiceGame();
+	g->setEventHost(id());
+	g->setScoreOffset(0);
+	int v = practiceRound++;
+	if (step == PRACTICE_ENSAMBLAJE) ensamblaje.startStage(0, 100 + v);
+	else if (step == PRACTICE_RESONANCIA) resonancia.startStage(50 + v);
+	else marea.startStage(t.practiceMareaSec, 50 + v);
+}
+
+std::string Tutorial::nextLabel() const {
+	if (isDemo(step)) return "Practicar";
+	return step == PRACTICE_MAREA ? "Terminar" : "Siguiente juego";
+}
+
+bool Tutorial::click(float x, float y) {
+	if (finished || !(isDemo(step) || isPractice(step)) || !nextRect.inside(x, y)) return false;
+	nextRequested = true;
+	return true;
 }
 
 Minigame * Tutorial::practiceGame() {
@@ -155,16 +178,21 @@ void Tutorial::update(float dt, const TokenTracker & tracker) {
 	case DEMO_ENSAMBLAJE:
 	case DEMO_RESONANCIA:
 	case DEMO_MAREA:
-		// Ejemplos animados: avanzan solos (o con la flecha derecha)
-		if (stepTime >= t.demoSec) completeStep();
-		return;
 	case PRACTICE_ENSAMBLAJE:
 	case PRACTICE_RESONANCIA:
 	case PRACTICE_MAREA: {
-		// Práctica: el juego real, hasta que termine (figura armada o ronda acabada) o se acabe el tope.
-		Minigame * g = practiceGame();
-		g->update(dt, tracker);
-		if (g->isFinished() || stepTime >= t.practiceMaxSec) completeStep();
+		// Sin tiempo: avanzan al tocar "Siguiente" con un dedo (o clic, o flecha derecha).
+		if (isPractice(step)) {
+			Minigame * g = practiceGame();
+			g->update(dt, tracker);
+			if (g->isFinished()) startPractice(); // otra figura / ronda, hasta que decidan seguir
+		}
+		bool fingerIn = false;
+		for (auto & f : tracker.getFingers())
+			if (nextRect.inside(f.x, f.y)) fingerIn = true;
+		bool tapped = fingerIn && !fingerOnNext;
+		fingerOnNext = fingerIn;
+		if (tapped || nextRequested) completeStep();
 		return;
 	}
 	default:
@@ -251,13 +279,14 @@ void Tutorial::draw(const TokenTracker & tracker) {
 		ofPushStyle();
 		ofSetColor(Ui::neutral);
 		Ui::text("Práctica · " + TutorialDemo::title(TutorialDemo::Game(gameOf(step))) + " · no cuenta para el juego", cx,
-			ofGetHeight() - cm(1.0f), 0);
+			nextRect.y - cm(0.8f), 0);
 		for (auto & tk : tracker.getTokens()) {
 			if (tracker.isActive(tk)) continue;
 			ofSetColor(Ui::accent);
 			Ui::text("Toca tu ancla", tk.pos.x, tk.pos.y - cm(2.0f), 0);
 		}
 		ofPopStyle();
+		drawNextButton();
 		return;
 	}
 
@@ -286,7 +315,7 @@ void Tutorial::draw(const TokenTracker & tracker) {
 		if (g.isJoined()) joined = true;
 	if (step == PLACE && tokens.size() == 1) hint = "Falta un token";
 	if (step == MOVE_JOINED && !joined) hint = "Primero vuelvan a unirse";
-	if (isDemo(step)) hint = "Así se juega separados y unidos. Después, una práctica corta";
+	if (isDemo(step)) hint = "Así se juega separados y unidos. Cuando terminen de mirar, toquen «Practicar» con un dedo";
 	if (step == EXPLORE) {
 		if (readyCovered[0] != readyCovered[1])
 			hint = "Esperando a la otra persona";
@@ -335,13 +364,14 @@ void Tutorial::draw(const TokenTracker & tracker) {
 
 	// Ejemplos animados: dos paneles lado a lado, separados (izquierda) y unidos (derecha)
 	if (isDemo(step)) {
-		Ui::timerBar(1.0f - stepTime / std::max(0.1f, t.demoSec), Ui::neutral);
 		float w = ofGetWidth() * 0.42f, gap = ofGetWidth() * 0.04f;
 		float top = cm(5.5f), h = cm(15.5f);
 		auto game = TutorialDemo::Game(gameOf(step));
 		TutorialDemo::drawPanel(game, false, ofRectangle(cx - gap * 0.5f - w, top, w, h), stepTime);
 		TutorialDemo::drawPanel(game, true, ofRectangle(cx + gap * 0.5f, top, w, h), stepTime);
 	}
+
+	if (isDemo(step)) drawNextButton();
 
 	// Destello al completar un paso
 	float k = (now - completedAt) / 1.0f;
@@ -352,6 +382,27 @@ void Tutorial::draw(const TokenTracker & tracker) {
 	ofPopStyle();
 
 	drawTokens(tracker);
+}
+
+void Tutorial::drawNextButton() const {
+	ofPushStyle();
+	float pulse = 0.5f + 0.5f * sin(ofGetElapsedTimef() * 3.0f);
+	ofFill();
+	ofSetColor(Ui::accent, 30 + 30 * pulse);
+	ofDrawRectRounded(nextRect, 12);
+	ofNoFill();
+	ofSetLineWidth(3);
+	ofSetColor(Ui::accent);
+	ofDrawRectRounded(nextRect, 12);
+	// Texto y una flecha dibujada a la derecha
+	float tw = Ui::textWidth(nextLabel(), 1);
+	glm::vec2 c = nextRect.getCenter();
+	ofSetColor(255);
+	Ui::text(nextLabel(), c.x - cm(0.4f), c.y, 1);
+	ofFill();
+	float ax = c.x - cm(0.4f) + tw * 0.5f + cm(0.5f);
+	ofDrawTriangle(ax, c.y - cm(0.35f), ax, c.y + cm(0.35f), ax + cm(0.45f), c.y);
+	ofPopStyle();
 }
 
 void Tutorial::drawResults() {
@@ -383,9 +434,11 @@ std::vector<std::string> Tutorial::instructions() const {
 		"  5. Separarse.",
 		"Exploracion libre: estela de cada token (amarilla sola, verde unidos).",
 		"La exploracion termina cuando cada uno deja su token sobre \"Listo\" a la vez (" + num(t.readySec) + " s).",
-		"Por cada juego: ejemplo animado (" + num(t.demoSec) + " s), separados (izquierda, amarillo) y",
-		"  unidos (derecha, verde); luego una practica corta con el juego real que no cuenta:",
-		"  una figura de Ensamblaje, una ronda de Resonancia y " + num(t.practiceMareaSec) + " s de Marea (tope " + num(t.practiceMaxSec) + " s).",
+		"Por cada juego: ejemplo animado en bucle, separados (izquierda, amarillo) y unidos",
+		"  (derecha, verde); luego una practica con el juego real que no cuenta (figuras de",
+		"  Ensamblaje, rondas de Resonancia, rondas de " + num(t.practiceMareaSec) + " s de Marea, que se repiten).",
+		"Ejemplos y practicas no tienen tiempo: avanzan al tocar el boton de abajo con un dedo",
+		"  (\"Practicar\", \"Siguiente juego\", \"Terminar\") o con un clic.",
 		"",
 		"Investigador: flecha derecha salta el paso actual (queda en el registro).",
 	};

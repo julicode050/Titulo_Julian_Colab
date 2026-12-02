@@ -554,7 +554,10 @@ void ofApp::mousePressed(int x, int y, int button) {
 	if (simulator.mousePressed(x, y)) return;
 
 	// Clic directo del investigador (sin permanencia)
-	if (state == APP_PLAYING) return;
+	if (state == APP_PLAYING) {
+		if (auto * t = dynamic_cast<Tutorial *>(games[currentGame].get())) t->click(x, y); // "Siguiente"
+		return;
+	}
 	if (state == APP_RESULTS && testMode) {
 		// En una secuencia solo hay botón al final: "Volver ahora"
 		if (lastTestStep() && backNowButton[0].rect.inside(x, y)) {

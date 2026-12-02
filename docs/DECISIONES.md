@@ -469,3 +469,11 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Decisión:** se documenta en `docs/GUIA_WINDOWS.md` cómo compilar y correr el prototipo en un laptop Windows (openFrameworks 0.12.1 para Visual Studio + `ofxTuio` copiado a mano + un puente táctil → TUIO en UDP 3333). No se cambia el código: la app sigue recibiendo el tacto solo por TUIO.
 **Motivo:** Julián necesita probar en otro computador con Windows. El código no depende de macOS, pero `ofxTuio` no está en el repositorio, y en Windows hace falta otro programa que traduzca los toques a TUIO, además de ajustar la escala de pantalla, el firewall y los gestos.
 **Commit:** `e4a3d8d`
+
+### 2026-12-01 · Tutorial: ejemplos y prácticas avanzan con un botón, sin tiempo
+**Decisión:** los ejemplos animados y las prácticas del tutorial ya no tienen tiempo. Avanzan cuando alguien **toca con un dedo** el botón de abajo al centro: «Practicar» (en cada ejemplo), «Siguiente juego» (en las prácticas de Ensamblaje y Resonancia) y «Terminar» (en la de Marea). El investigador puede usar un clic o la flecha derecha.
+- Los ejemplos se repiten en bucle hasta tocar «Practicar». Se quitó la barra de tiempo.
+- Las prácticas se repiten con otra variante (otra figura, otra ronda) hasta tocar «Siguiente juego» o «Terminar». Ya no hay tope de 60 s.
+- Cuenta el toque, no la permanencia: un dedo que ya estaba sobre el botón al cambiar de paso no avanza el siguiente. Los tokens no activan este botón, para evitar avances accidentales al jugar cerca.
+- Se eliminan `tutorial.demoSec` y `tutorial.practiceMaxSec` de `settings.json`.
+**Motivo:** pedido de Julián: el tiempo fijo dificultaba la lectura. Ahora cada pareja mira y practica a su ritmo, y el tiempo que se toma queda en el registro («Paso completado: …»).
