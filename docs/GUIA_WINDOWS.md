@@ -4,6 +4,26 @@ Escrita el 2026-12-01. El proyecto se desarrolla en Mac con openFrameworks 0.12.
 
 ---
 
+## Versión corta: solo con el simulador (sin pantalla táctil ni tokens)
+
+Sirve para probar **reglas, ritmo, textos y visuales** en cualquier laptop. **No** valida la detección de los tokens físicos: el simulador genera formas perfectas.
+
+Qué hacer:
+- **Parte A:** solo los pasos 1 (push), 2 (pendrive con el proyecto y **`ofxTuio`**, que sigue siendo obligatorio porque el código lo incluye) y 4 (openFrameworks 0.12.1 para VS; Touch2Tuio no hace falta).
+- **Parte B:** completa.
+- **Parte C:** se salta entera. Cuando el firewall pregunte por el puerto 3333 se puede **cancelar**; el simulador funciona igual.
+- **Parte D:** solo el paso 1, más un juego completo para revisar el CSV.
+- Escala de pantalla: conviene 100 %. Si el laptop tiene otra resolución o escala, los juegos se ven más grandes o más chicos que en la mesa.
+
+Controles del simulador (**S** lo activa):
+- arrastrar con el mouse los tokens virtuales A y B;
+- **J** une o separa;
+- **Q / E** giran el último token movido;
+- **Z / X** hacen aparecer o desaparecer A o B;
+- con el modo ancla encendido, las anclas se "tocan" con un clic (**K** apaga el modo ancla).
+
+---
+
 ## Parte A — En el Mac, antes de ir (la noche anterior)
 
 1. **Subir lo último a GitHub.** Revisar con `git status` que no haya cambios sin commit y hacer `git push` de la rama `testeo`. En Windows se baja con `git clone` (o el ZIP desde github.com, rama `testeo`).
