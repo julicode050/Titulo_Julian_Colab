@@ -48,7 +48,7 @@ All values are in `bin/data/settings.json` and can be changed without recompilin
 - [ ] Single node: 3.5 s with one token, **1.5 s joined**, 1 pt. Double node: joined pair only, 2.5 s, 3 pts. Activation radius 3.5 cm; fill drains at 0.25/s when the token leaves.
 
 **Marea de Presión**
-- [ ] 60 s. Starts with 2 points; up to 5 at once; a new one every 1.5–3 s (2026-12-02), or 0.5 s after one is dissolved. Pressure starts at 40 % and rises 0.03/s (an untouched point bursts in ~20 s: −5, «Punto perdido»).
+- [ ] 60 s. 15 points in total (15 per minute; ends early if all are resolved). Starts with 2; up to 5 at once; a new one every 1.5–3 s (2026-12-02), or 0.5 s after one is dissolved. Pressure starts at 40 % and rises 0.03/s (an untouched point bursts in ~20 s: −5, «Punto perdido»).
 - [ ] One token (or two not joined) lowers it at 0.11/s (~5 s to dissolve); joined at 0.23/s (~2 s). Dissolved = +5, «Punto disuelto». Hold radius 3.5 cm.
 - [ ] Fusion of two close points needs a joined group of ≥ 4 tokens (`fusionMinTokens`), so it never happens with 2 people (kept from the brief).
 
