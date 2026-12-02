@@ -413,10 +413,12 @@ El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 
 ### 2026-12-01 · Marea: al disolver un punto aparece otro enseguida
 **Decisión:** cuando la pareja disuelve un punto, el siguiente aparece a lo más 0,5 s después (`marea.spawnAfterDissolveSec`; −1 lo desactiva), en vez de esperar los 3–6 s habituales. Se mantiene el máximo de 3 puntos a la vez.
 **Motivo:** pedido de Julián: que vayan apareciendo más puntos al resolver uno. Así el ritmo lo marca la pareja: cuanto más rápido disuelven, más puntos reciben. También aplica a las rondas de Marea del Modo híbrido.
+**Commit:** `58e9763`
 
 ### 2026-12-01 · Botón «Volver ahora» al final del Modo testeo y del Modo híbrido
 **Decisión:** en la pantalla final de una secuencia, bajo «Volviendo al menú en N s», hay un botón pequeño «Volver ahora» (6 × 2 cm) que se elige con un token 1,5 s encima o con un clic. Solo aparece al final, no entre juegos.
 **Motivo:** pedido de Julián, para no esperar la cuenta regresiva.
+**Commit:** `58e9763`
 
 ### 2026-12-01 · Tutorial: ejemplos animados de cada juego, separados frente a unidos
 **Decisión:** después de la exploración libre, el tutorial muestra tres ejemplos animados (Ensamblaje, Resonancia y Marea), de 14 s cada uno (`tutorial.demoSec`). Cada ejemplo tiene dos paneles lado a lado en bucle:
@@ -427,3 +429,4 @@ El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 
 - Los tiempos de las animaciones se calculan con los valores de `settings.json`, así que siempre coinciden con el juego.
 - Avanzan solos; el investigador puede saltarlos con la flecha derecha. Se registran como «Paso completado: Ejemplo …».
 **Motivo:** pedido de Julián: que antes de jugar se vea cómo es cada juego y qué cambia al hacerlo juntos o separados, de forma clara y visual. Las animaciones no leen los tokens reales, para que todas las parejas vean lo mismo.
+**Commit:** `58e9763`
