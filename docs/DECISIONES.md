@@ -468,4 +468,4 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 ### 2026-12-01 · Guía para correr el prototipo en Windows
 **Decisión:** se documenta en `docs/GUIA_WINDOWS.md` cómo compilar y correr el prototipo en un laptop Windows (openFrameworks 0.12.1 para Visual Studio + `ofxTuio` copiado a mano + un puente táctil → TUIO en UDP 3333). No se cambia el código: la app sigue recibiendo el tacto solo por TUIO.
 **Motivo:** Julián necesita probar en otro computador con Windows. El código no depende de macOS, pero `ofxTuio` no está en el repositorio, y en Windows hace falta otro programa que traduzca los toques a TUIO, además de ajustar la escala de pantalla, el firewall y los gestos.
-**Commit:** (este commit)
+**Commit:** `e4a3d8d`
