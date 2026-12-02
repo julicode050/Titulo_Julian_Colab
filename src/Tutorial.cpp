@@ -60,7 +60,7 @@ void Tutorial::enterStep(Step s) {
 	// Botón "Siguiente" abajo al centro, entre las anclas
 	float bw = cm(7.0f), bh = cm(2.2f);
 	nextRect.set(cx - bw * 0.5f, ofGetHeight() - cm(0.5f) - bh, bw, bh);
-	fingerOnNext = true; // un dedo que ya estaba encima no cuenta: hay que levantarlo y tocar
+	fingerAwaySec = 0; // un dedo que estaba encima (o acaba de soltar "Practicar") no cuenta
 	nextRequested = false;
 }
 
@@ -187,11 +187,15 @@ void Tutorial::update(float dt, const TokenTracker & tracker) {
 			g->update(dt, tracker);
 			if (g->isFinished()) startPractice(); // otra figura / ronda, hasta que decidan seguir
 		}
+		// El botón recién aparecido no responde durante nextCooldownSec (está en el mismo lugar
+		// que el anterior), y un toque solo cuenta si el dedo estuvo fuera al menos tapGapSec.
 		bool fingerIn = false;
 		for (auto & f : tracker.getFingers())
 			if (nextRect.inside(f.x, f.y)) fingerIn = true;
-		bool tapped = fingerIn && !fingerOnNext;
-		fingerOnNext = fingerIn;
+		bool armed = stepTime >= t.nextCooldownSec;
+		bool tapped = fingerIn && armed && fingerAwaySec >= t.tapGapSec;
+		fingerAwaySec = fingerIn ? 0 : fingerAwaySec + dt;
+		if (!armed) nextRequested = false; // un clic durante la espera tampoco cuenta
 		if (tapped || nextRequested) completeStep();
 		return;
 	}
@@ -386,18 +390,22 @@ void Tutorial::draw(const TokenTracker & tracker) {
 
 void Tutorial::drawNextButton() const {
 	ofPushStyle();
-	float pulse = 0.5f + 0.5f * sin(ofGetElapsedTimef() * 3.0f);
+	// Mientras no responde (recién aparecido), se ve atenuado y sin pulso.
+	float cool = std::max(0.01f, settings().tutorial.nextCooldownSec);
+	float on = ofClamp(stepTime / cool, 0, 1);
+	float a = 0.3f + 0.7f * on * on;
+	float pulse = on >= 1 ? 0.5f + 0.5f * sin(ofGetElapsedTimef() * 3.0f) : 0.0f;
 	ofFill();
-	ofSetColor(Ui::accent, 30 + 30 * pulse);
+	ofSetColor(Ui::accent, (30 + 30 * pulse) * a);
 	ofDrawRectRounded(nextRect, 12);
 	ofNoFill();
 	ofSetLineWidth(3);
-	ofSetColor(Ui::accent);
+	ofSetColor(Ui::accent, 255 * a);
 	ofDrawRectRounded(nextRect, 12);
 	// Texto y una flecha dibujada a la derecha
 	float tw = Ui::textWidth(nextLabel(), 1);
 	glm::vec2 c = nextRect.getCenter();
-	ofSetColor(255);
+	ofSetColor(255, 255 * a);
 	Ui::text(nextLabel(), c.x - cm(0.4f), c.y, 1);
 	ofFill();
 	float ax = c.x - cm(0.4f) + tw * 0.5f + cm(0.5f);

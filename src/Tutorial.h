@@ -75,7 +75,9 @@ private:
 
 	// Ejemplos y prácticas no avanzan con tiempo: un toque con el dedo en el botón "Siguiente".
 	ofRectangle nextRect;
-	bool fingerOnNext = false; // para avanzar solo al tocar (no por un dedo que ya estaba)
+	// Un toque cuenta solo si el dedo estuvo fuera del botón un rato antes: un contacto que
+	// parpadea (se pierde un frame y vuelve) no es un toque nuevo.
+	float fingerAwaySec = 0;
 	bool nextRequested = false;
 	int practiceRound = 0; // la práctica se repite (con otra variante) hasta tocar "Siguiente"
 	std::string nextLabel() const;

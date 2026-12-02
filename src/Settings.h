@@ -62,6 +62,10 @@ struct Settings {
 		// (resonancia.cycleSec) y rondas de Marea de practiceMareaSec, que se repiten hasta tocar
 		// "Siguiente". Ejemplos y prácticas no tienen tiempo.
 		float practiceMareaSec = 20.0f;
+		// Botón "Practicar" / "Siguiente": no responde durante este tiempo al aparecer, y un toque
+		// cuenta solo si el dedo estuvo fuera del botón al menos tapGapSec (evita saltarse una pantalla).
+		float nextCooldownSec = 1.0f;
+		float tapGapSec = 0.3f;
 	} tutorial;
 
 	// --- Modo híbrido: un solo juego por etapas que mezcla las tres mecánicas ---

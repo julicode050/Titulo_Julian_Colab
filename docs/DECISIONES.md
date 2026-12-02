@@ -478,3 +478,9 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 - Se eliminan `tutorial.demoSec` y `tutorial.practiceMaxSec` de `settings.json`.
 **Motivo:** pedido de Julián: el tiempo fijo dificultaba la lectura. Ahora cada pareja mira y practica a su ritmo, y el tiempo que se toma queda en el registro («Paso completado: …»).
 **Commit:** `0b05dfb`
+
+### 2026-12-02 · Tutorial: el botón «Siguiente» no se salta pantallas
+**Decisión:** el botón de abajo del tutorial («Practicar», «Siguiente juego», «Terminar») ahora:
+- **no responde durante 1 s** al aparecer (`tutorial.nextCooldownSec`) y se ve atenuado mientras tanto;
+- cuenta un toque solo si el dedo estuvo **fuera del botón al menos 0,3 s** antes (`tutorial.tapGapSec`).
+**Motivo:** Julián vio en la mesa que, al tocar «Practicar», a veces se saltaba la práctica entera. Todos los botones están en el mismo lugar, y un contacto de dedo que parpadea (se pierde un frame y vuelve) contaba como un toque nuevo sobre el botón siguiente. La regla anterior solo exigía que el dedo no estuviera encima en el instante del cambio.
