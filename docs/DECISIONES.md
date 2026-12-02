@@ -561,7 +561,7 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 ### 2026-12-02 · Primer testeo (EX01) cargado en la planilla
 **Decisión:** el CSV de la sesión `EX01_2026-12-02_15-20-31.csv` (Tutorial y luego Modo híbrido completo; 272 eventos) se pega en la hoja **Registro** de `Planilla_analisis_sesiones.xlsx`, ordenado por `t (s)`, con el tiempo como número. En **Sesiones** se agrega la pareja: persona A «FER» (token A) y persona B «PAC» (token B), ambas diestras; orden de juegos «Tutorial → Híbrido». Consentimiento y cámaras quedan en blanco hasta que Julián los confirme. Las columnas que salen del video (tipo de unión, segundos para encajar) y las hojas Estados, Episodios y Entrevistas se llenan al revisar la grabación. El `_tokens.csv` (lo que ocurre fuera de los juegos) no se carga.
 **Motivo:** primera sesión con una pareja externa; Julián pidió que la cargara Claude. Ordenar por tiempo sigue la limitación conocida de las separaciones con fecha retroactiva.
-**Verificación:** las 13.143 fórmulas quedaron iguales; respaldo previo en el Escritorio (`Planilla_analisis_sesiones_respaldo_antes_EX01.xlsx`). Los resultados se calculan al abrir la planilla en Excel.
+**Verificación:** las 13.143 fórmulas quedaron iguales; respaldo previo en el Escritorio (`Planilla_analisis_sesiones_respaldo_antes_PACITA01.xlsx`, luego enviado a la Papelera a pedido de Julián). Los resultados se calculan al abrir la planilla en Excel.
 **Commit:** (sin cambios de código; esta entrada)
 
 ### 2026-12-02 · EX01: datos de la sesión e impresiones
