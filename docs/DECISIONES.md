@@ -557,3 +557,9 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Parámetro:** `tutorial.textScale` = 1.35 en `settings.json` (se puede subir o bajar sin recompilar).
 **Prueba (02-12):** capturas de los pasos 1, ejemplo de ancla, práctica de ancla, ejemplo de Ensamblaje, práctica de Resonancia y resumen final; sin textos encimados.
 **Commit:** `391a7d8`
+
+### 2026-12-02 · Primer testeo (PACITA01) cargado en la planilla
+**Decisión:** el CSV de la sesión `PACITA01_2026-12-02_15-20-31.csv` (Tutorial y luego Modo híbrido completo; 272 eventos) se pega en la hoja **Registro** de `Planilla_analisis_sesiones.xlsx`, ordenado por `t (s)`, con el tiempo como número. En **Sesiones** se agrega la pareja: persona A «FER» (token A) y persona B «PAC» (token B), ambas diestras; orden de juegos «Tutorial → Híbrido». Consentimiento y cámaras quedan en blanco hasta que Julián los confirme. Las columnas que salen del video (tipo de unión, segundos para encajar) y las hojas Estados, Episodios y Entrevistas se llenan al revisar la grabación. El `_tokens.csv` (lo que ocurre fuera de los juegos) no se carga.
+**Motivo:** primera sesión con una pareja externa; Julián pidió que la cargara Claude. Ordenar por tiempo sigue la limitación conocida de las separaciones con fecha retroactiva.
+**Verificación:** las 13.143 fórmulas quedaron iguales; respaldo previo en el Escritorio (`Planilla_analisis_sesiones_respaldo_antes_PACITA01.xlsx`). Los resultados se calculan al abrir la planilla en Excel.
+**Commit:** (sin cambios de código; esta entrada)
