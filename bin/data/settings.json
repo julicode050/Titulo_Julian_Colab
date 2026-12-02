@@ -93,7 +93,7 @@
         "order": [],
         "resonanciaStages": 3,
         "seed": 2468,
-        "transitionSec": 4.0
+        "transitionSec": 2.5
     },
     "marea": {
         "burstPenalty": 5.0,

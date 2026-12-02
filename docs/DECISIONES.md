@@ -404,3 +404,7 @@ El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 
 - **Registro:** cada etapa aparece en el CSV con el nombre de su juego («Ensamblaje», «Resonancia», «Marea»), con su propio «Inicio de juego» y «Fin de juego», así que la planilla las puede analizar por mecánica sin cambios. Todo el modo queda entre un «Inicio de juego» y un «Fin de juego» del juego **«Híbrido»**, y lo que ocurre entre etapas (uniones, anclas) se anota como «Híbrido».
 **Motivo:** idea del participante de la prueba con dos personas (01-12), que Julián decidió implementar como modo alternativo. Se construyó encima del Modo testeo y de los juegos existentes para no tocar sus reglas ni el formato del CSV; lo único nuevo en la planilla es el juego «Híbrido».
 **Commit:** `493c32a`
+
+### 2026-12-01 · Modo híbrido: 2,5 s entre etapas
+**Decisión:** la pantalla entre etapas dura **2,5 s** (`hibrido.transitionSec`; antes 4 s).
+**Motivo:** pedido de Julián.

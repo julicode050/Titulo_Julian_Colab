@@ -8,7 +8,7 @@ Open commitments and the rules still to review while testing. Tick items off as 
 
 ## 1. Before sessions with participants (most urgent)
 - [ ] **Try the new tutorial** (branch `testeo`: its own menu button «Conoce tu token», key 0, or Modo testeo): do the five guided steps read well at the table? Are the circles and the «Listo» buttons in good places? Does the free exploration add something? Values in `tutorial` in `settings.json`. *Julián tried it at the table (2026-12-01); tell Claude how it went (steps, positions, timing) so values can be tuned.*
-- [ ] **Try the Modo híbrido** (key 5: Tutorial → 9 stages, ~4–6 min): is the stage order clear? Is 4 s between stages enough? Are 20 s Marea rounds and 3 figures right? Does the score make sense when it accumulates across Resonancia and Marea? Values in `hibrido` in `settings.json`. Then decide whether sessions use Modo testeo, Modo híbrido, or both.
+- [ ] **Try the Modo híbrido** (key 5: Tutorial → 9 stages, ~4–6 min): is the stage order clear? Is 2.5 s between stages enough (was 4 s)? Are 20 s Marea rounds and 3 figures right? Does the score make sense when it accumulates across Resonancia and Marea? Values in `hibrido` in `settings.json`. Then decide whether sessions use Modo testeo, Modo híbrido, or both.
 - [ ] Add the game «Híbrido» to `Planilla_analisis_sesiones.xlsx` (its stages already appear as «Ensamblaje», «Resonancia» and «Marea»).
 - [ ] **Visuals** of the games and the tutorial (next focus of branch `testeo`, 2026-12-01).
 - [ ] **Merge `testeo` into `main`** once the tutorial and the new menu are validated (`main` is at `d6843a1`).

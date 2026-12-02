@@ -68,7 +68,7 @@ struct Settings {
 		// Figura de Ensamblaje de cada etapa, en orden (índices de fragmentsPerCycle: 0, 2, 4 = 3, 4 y 5 piezas).
 		std::vector<int> ensamblajeCycles = { 0, 2, 4 };
 		float mareaStageSec = 20.0f; // duración de cada ronda de Marea
-		float transitionSec = 4.0f; // pantalla "Siguiente: ..." entre etapas
+		float transitionSec = 2.5f; // pantalla "Siguiente: ..." entre etapas
 		// Orden de las etapas: al azar con esta semilla (igual para todas las parejas; -1 = distinto cada vez),
 		// sin repetir la misma mecánica dos veces seguidas. Si `order` no está vacío, se usa tal cual
 		// (p. ej. ["ensamblaje", "resonancia", "marea", ...]) y se ignoran las cantidades.
