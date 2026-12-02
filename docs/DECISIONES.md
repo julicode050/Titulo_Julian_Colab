@@ -556,4 +556,4 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Motivo:** pedido de Julián: que el texto del tutorial sea más grande, para leerlo bien en la mesa.
 **Parámetro:** `tutorial.textScale` = 1.35 en `settings.json` (se puede subir o bajar sin recompilar).
 **Prueba (02-12):** capturas de los pasos 1, ejemplo de ancla, práctica de ancla, ejemplo de Ensamblaje, práctica de Resonancia y resumen final; sin textos encimados.
-**Commit:** (ver siguiente)
+**Commit:** `391a7d8`
