@@ -464,3 +464,8 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 - El tutorial queda así: 5 pasos guiados, exploración libre, y por cada juego ejemplo + práctica (12 pasos).
 **Motivo:** pedido de Julián. El ejemplo de Ensamblaje tenía una carga valorativa (sugería que unirse es mejor), lo que podía influir en la conducta que se estudia. Practicar después de ver cada ejemplo ayuda a entender las reglas antes de las rondas medidas.
 **Commit:** `1535270`
+
+### 2026-12-01 · Guía para correr el prototipo en Windows
+**Decisión:** se documenta en `docs/GUIA_WINDOWS.md` cómo compilar y correr el prototipo en un laptop Windows (openFrameworks 0.12.1 para Visual Studio + `ofxTuio` copiado a mano + un puente táctil → TUIO en UDP 3333). No se cambia el código: la app sigue recibiendo el tacto solo por TUIO.
+**Motivo:** Julián necesita probar en otro computador con Windows. El código no depende de macOS, pero `ofxTuio` no está en el repositorio, y en Windows hace falta otro programa que traduzca los toques a TUIO, además de ajustar la escala de pantalla, el firewall y los gestos.
+**Commit:** (este commit)

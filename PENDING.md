@@ -22,6 +22,8 @@ Open commitments and the rules still to review while testing. Tick items off as 
 - [ ] Check that the **clock** (top-right, 7.5 × 2.3 cm; pair code now small above the time, 2026-12-01) and the **score** (top-centre, Resonancia and Marea) don't cover nodes or points near the top edge. *Claude, 2026-12-01: checked in the code. Resonancia was already safe; Marea points and Ensamblaje piece tips could reach under the clock/score and now stay below that strip. Only a quick look at the table is left.*
 - [ ] **Thesis, spec 3.3:** rewrite it. With modo ancla on, the software (not the token's shape) prevents one-person use; the physical interlock sustains codependence.
 
+- [ ] **Run it on the Windows laptop** (2026-12-02): follow [docs/GUIA_WINDOWS.md](docs/GUIA_WINDOWS.md). Bring `ofxTuio` on a USB stick (not in Git) and note which TUIO bridge the Mac uses. Tell Claude about any build errors and whether touches arrive as mouse clicks.
+
 ## 2. Tell Claude after testing
 - [ ] Impressions from the two-person games (2026-12-01): is the solo/joined time difference noticeable in Resonancia? Is there dead time? Is Marea understandable, and is 60 s right? Do pairs really choose between joining and splitting?
 - [ ] **Occlusion:** is a token covering what's drawn under it (pieces, nodes, points) a problem? All games use the token's centre, with no offset.
