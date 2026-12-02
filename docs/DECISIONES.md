@@ -568,3 +568,9 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Decisión:** en Sesiones, consentimiento «Sí» (firmado) y cámaras «1 cenital». Las impresiones de Julián se registran en **Afinidad** (A5–A7, fuente «Observación libre»): las participantes valoraron el tutorial; fueron captando las mecánicas a medida que avanzaban los juegos; muchas veces eligieron estar por separado, y se unían y separaban cada vez que hacía falta.
 **Motivo:** datos que Julián entregó después del testeo. Que la pareja elija separarse con frecuencia es relevante para la hipótesis: el encaje funciona como opción, no como obligación (el registro muestra 40 uniones en el Híbrido).
 **Commit:** (esta entrada)
+
+### 2026-12-02 · Segundo testeo (EX02) cargado; separaciones falsas marcadas
+**Decisión:** el CSV `EX02_2026-12-02_16-41-31.csv` (Tutorial y Modo híbrido completo; 198 eventos) se agrega a **Registro** (filas 277–474), ordenado por `t (s)`. En **Sesiones** (fila 6): persona A «REN», persona B «CAR», ambas diestras, consentimiento «Sí», cámara «1 cenital», nota sobre el parpadeo. En **Afinidad** (A8–A10), las impresiones de Julián: se comunicaron mucho, coordinaron bien y siempre estuvieron unidas.
+Julián reporta **mucho parpadeo de los pads** en esta sesión: parte de las 48 separaciones registradas son falsas. No se borra ninguna fila: en la columna **Nota** de Registro se marcan como «Posible separación falsa» las 16 separaciones seguidas de una nueva unión en ≤ 1 s, para confirmarlas o descartarlas con el video.
+**Motivo:** la impresión de Julián («siempre unidas») contradice el registro (unidas ~50 % del tiempo de las etapas). Marcar en vez de borrar conserva el dato crudo, y el umbral de 1 s separa los cortes breves de las separaciones reales; es una propuesta que el video debe validar. Si el parpadeo se repite, afecta las fórmulas de % encajados y N uniones.
+**Commit:** (esta entrada)
