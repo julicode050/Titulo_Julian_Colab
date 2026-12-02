@@ -39,6 +39,9 @@ void ofApp::setup() {
 		session.start(launch.code);
 		state = APP_MENU;
 		if (!launch.game.empty() && gameIndex(launch.game) >= 0) startGame(gameIndex(launch.game));
+		if (launch.sequence == "testeo") startTestMode(settings().testOrder, "modo testeo");
+		if (launch.sequence == "hibrido") startTestMode(settings().hybridOrder, "modo híbrido", false);
+		if (launch.captureEverySec > 0) ofDirectory::createDirectory("capturas", true, true);
 	}
 
 	// Modo ancla: avisar si la configuración deja un ancla fuera de pantalla o cerca del juego.
@@ -127,7 +130,7 @@ void ofApp::update() {
 		if (chosen >= 0 && menuButtons[chosen].game == -1)
 			startTestMode(settings().testOrder, "modo testeo");
 		else if (chosen >= 0 && menuButtons[chosen].game == -2)
-			startTestMode(settings().hybridOrder, "modo híbrido");
+			startTestMode(settings().hybridOrder, "modo híbrido", false);
 		else if (chosen >= 0)
 			startGame(menuButtons[chosen].game);
 	} else if (state == APP_PLAYING) {
@@ -152,7 +155,13 @@ void ofApp::update() {
 		}
 	} else if (state == APP_RESULTS) {
 		resultsTime += dt;
-		if (testMode) {
+		if (waitsForMenuButton()) {
+			// Fin del modo híbrido: el resumen queda en pantalla hasta elegir "Volver al menú".
+			if (updateDwell(resultButtons, dt) >= 0) {
+				testMode = false;
+				goToMenu();
+			}
+		} else if (testMode) {
 			// Modo testeo: tras unos segundos de resultados, sigue el próximo juego (o vuelve al menú)
 			bool backNow = lastTestStep() && updateDwell(backNowButton, dt) >= 0;
 			if (backNow || resultsTime >= settings().testResultsSec) {
@@ -187,8 +196,9 @@ void ofApp::abortGameIfRunning() {
 	if (state == APP_PLAYING) Events::notifyGame(games[currentGame]->id(), "game_aborted");
 }
 
-void ofApp::startTestMode(const std::vector<std::string> & order, const std::string & name) {
+void ofApp::startTestMode(const std::vector<std::string> & order, const std::string & name, bool autoReturn) {
 	if (state == APP_SESSION_START) return;
+	testAutoReturn = autoReturn;
 	testOrder = order;
 	testName = name;
 	testMode = true;
@@ -271,7 +281,9 @@ void ofApp::draw() {
 		games[currentGame]->draw(tracker);
 	} else if (state == APP_RESULTS) {
 		games[currentGame]->drawResults();
-		if (testMode) {
+		if (waitsForMenuButton()) {
+			drawButtons(resultButtons); // sin cuenta regresiva
+		} else if (testMode) {
 			// En modo testeo no hay botón: cuenta regresiva al próximo juego
 			auto & order = testOrder;
 			int left = std::max(0, (int)std::ceil(settings().testResultsSec - resultsTime));
@@ -314,6 +326,12 @@ void ofApp::draw() {
 	}
 	if (showInstructions) drawInstructionsPanel();
 	drawClock();
+
+	// Opción de arranque --capturar-cada: captura periódica de la pantalla (para revisar sin mirar)
+	if (launch.captureEverySec > 0 && ofGetElapsedTimef() >= launch.nextCapture) {
+		launch.nextCapture = ofGetElapsedTimef() + launch.captureEverySec;
+		ofSaveScreen("capturas/captura_" + ofToString(launch.captureCount++, 3, '0') + ".png");
+	}
 }
 
 // Reloj de la sesión en la esquina superior derecha, grande para que lo lea la cámara cenital.
@@ -504,7 +522,7 @@ void ofApp::keyPressed(int key) {
 		startTestMode(settings().testOrder, "modo testeo");
 		break;
 	case '5':
-		startTestMode(settings().hybridOrder, "modo híbrido");
+		startTestMode(settings().hybridOrder, "modo híbrido", false);
 		break;
 	case '0':
 		testMode = false;
@@ -577,8 +595,9 @@ void ofApp::mousePressed(int x, int y, int button) {
 		return;
 	}
 	if (state == APP_RESULTS && testMode) {
-		// En una secuencia solo hay botón al final: "Volver ahora"
-		if (lastTestStep() && backNowButton[0].rect.inside(x, y)) {
+		// En una secuencia solo hay botón al final: "Volver al menú" (híbrido) o "Volver ahora"
+		ofRectangle r = waitsForMenuButton() ? resultButtons[0].rect : backNowButton[0].rect;
+		if (lastTestStep() && r.inside(x, y)) {
 			testMode = false;
 			goToMenu();
 		}
@@ -590,7 +609,7 @@ void ofApp::mousePressed(int x, int y, int button) {
 		if (state == APP_MENU && buttons[i].game == -1)
 			startTestMode(settings().testOrder, "modo testeo");
 		else if (state == APP_MENU && buttons[i].game == -2)
-			startTestMode(settings().hybridOrder, "modo híbrido");
+			startTestMode(settings().hybridOrder, "modo híbrido", false);
 		else if (state == APP_MENU)
 			startGame(buttons[i].game);
 		else {

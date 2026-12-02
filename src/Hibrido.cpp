@@ -64,6 +64,7 @@ void Hibrido::start() {
 	showLast = false;
 	played[0] = played[1] = played[2] = 0;
 	points = 0;
+	resonanciaPoints = mareaPoints = 0;
 	figureTimes.clear();
 	singlesDone = singlesTotal = doublesDone = doublesTotal = 0;
 	dissolved = dissolvedJoined = burst = 0;
@@ -104,12 +105,14 @@ void Hibrido::finishStage() {
 			figureTimes.push_back(t);
 	} else if (k == RESONANCIA) {
 		points += resonancia.score();
+		resonanciaPoints += resonancia.score();
 		singlesDone += resonancia.singlesDone();
 		singlesTotal += resonancia.singlesTotal();
 		doublesDone += resonancia.doublesDone();
 		doublesTotal += resonancia.doublesTotal();
 	} else {
 		points += marea.currentScore();
+		mareaPoints += marea.currentScore();
 		dissolved += marea.dissolvedCount();
 		dissolvedJoined += marea.dissolvedJoined();
 		burst += marea.burstTotal();
@@ -187,23 +190,60 @@ void Hibrido::draw(const TokenTracker & tracker) {
 	drawTokens(tracker);
 }
 
+// Resumen final: una columna por juego, con lo que hizo la pareja en sus etapas.
 void Hibrido::drawResults() {
 	float cx = ofGetWidth() * 0.5f;
-	float y = ofGetHeight() * 0.3f;
+	float top = ofGetHeight() * 0.12f;
+	auto mmss = [](float sec) {
+		int t = (int)sec;
+		return ofToString(t / 60) + ":" + ofToString(t % 60, 2, '0');
+	};
+	ofPushStyle();
 	ofSetColor(255);
-	Ui::text("Puntaje   " + num(points), cx, y, 2);
+	Ui::text("Resumen del modo híbrido", cx, top, 2);
+	ofSetColor(Ui::neutral);
+	Ui::text("Puntaje total (Resonancia + Marea)   " + num(points), cx, top + cm(2.2f), 1);
+
+	struct Column {
+		std::string title;
+		ofColor color;
+		std::string big; // dato principal
+		std::vector<std::string> lines;
+	};
 	float figTotal = 0;
 	for (float t : figureTimes)
 		figTotal += t;
-	int ft = (int)figTotal;
-	Ui::text("Figuras   " + ofToString(figureTimes.size()) + "   en " + ofToString(ft / 60) + ":" + ofToString(ft % 60, 2, '0'),
-		cx, y + cm(3.0f), 1);
-	Ui::text("Nodos simples   " + ofToString(singlesDone) + " de " + ofToString(singlesTotal) + "     dobles   "
-			+ ofToString(doublesDone) + " de " + ofToString(doublesTotal),
-		cx, y + cm(4.5f), 1);
-	Ui::text("Puntos disueltos   " + ofToString(dissolved) + " (unidos " + ofToString(dissolvedJoined) + ")     reventados   "
-			+ ofToString(burst),
-		cx, y + cm(6.0f), 1);
+	Column ens { "Ensamblaje Progresivo", ofColor(255), ofToString(figureTimes.size()) + " figuras", {} };
+	for (size_t i = 0; i < figureTimes.size(); ++i)
+		ens.lines.push_back("Figura " + ofToString(i + 1) + "   " + mmss(figureTimes[i]));
+	ens.lines.push_back("Total   " + mmss(figTotal));
+	Column res { "Resonancia Dividida", Ui::accent, num(resonanciaPoints) + " pts",
+		{ "Nodos simples   " + ofToString(singlesDone) + " de " + ofToString(singlesTotal),
+			"Nodos dobles   " + ofToString(doublesDone) + " de " + ofToString(doublesTotal) } };
+	Column mar { "Marea de Presión", Ui::accentJoined, num(mareaPoints) + " pts",
+		{ "Disueltos   " + ofToString(dissolved), "  unidos   " + ofToString(dissolvedJoined),
+			"  con un token   " + ofToString(dissolved - dissolvedJoined), "Reventados   " + ofToString(burst) } };
+	Column cols[3] = { ens, res, mar };
+
+	float w = ofGetWidth() * 0.28f, gap = ofGetWidth() * 0.03f;
+	float x0 = cx - 1.5f * w - gap, y = top + cm(4.0f), h = ofGetHeight() * 0.42f; // por encima de las anclas
+	for (int k = 0; k < 3; ++k) {
+		ofRectangle r(x0 + k * (w + gap), y, w, h);
+		auto & col = cols[k];
+		ofNoFill();
+		ofSetLineWidth(2);
+		ofSetColor(col.color, 140);
+		ofDrawRectRounded(r, 16);
+		ofFill();
+		ofSetColor(col.color);
+		Ui::text(col.title, r.getCenter().x, r.y + cm(1.3f), 1);
+		ofSetColor(255);
+		Ui::text(col.big, r.getCenter().x, r.y + cm(3.6f), 2);
+		ofSetColor(Ui::neutral);
+		for (size_t i = 0; i < col.lines.size(); ++i)
+			Ui::text(col.lines[i], r.getCenter().x, r.y + cm(6.0f) + i * cm(1.1f), 0);
+	}
+	ofPopStyle();
 }
 
 std::vector<std::string> Hibrido::instructions() const {

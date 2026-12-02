@@ -122,6 +122,7 @@ void Settings::load(const std::string & path) {
 		read(m, "maxActivePoints", marea.maxActivePoints);
 		read(m, "spawnMinSec", marea.spawnMinSec);
 		read(m, "spawnMaxSec", marea.spawnMaxSec);
+		read(m, "startPoints", marea.startPoints);
 		read(m, "spawnAfterDissolveSec", marea.spawnAfterDissolveSec);
 		read(m, "startPressure", marea.startPressure);
 		read(m, "risePerSec", marea.risePerSec);
@@ -158,6 +159,10 @@ void Settings::load(const std::string & path) {
 		read(so, "enabled", sonido.enabled);
 		read(so, "volume", sonido.volume);
 		read(so, "minGapSec", sonido.minGapSec);
+	}
+	if (j.contains("visual")) {
+		read(j["visual"], "outerRingGapCm", visual.outerRingGapCm);
+		read(j["visual"], "outerRingWidthCm", visual.outerRingWidthCm);
 	}
 	if (j.contains("simulador")) {
 		read(j["simulador"], "tokenSideCm", simTokenSideCm);
@@ -266,6 +271,7 @@ void Settings::save(const std::string & path) const {
 		{ "maxActivePoints", marea.maxActivePoints },
 		{ "spawnMinSec", marea.spawnMinSec },
 		{ "spawnMaxSec", marea.spawnMaxSec },
+		{ "startPoints", marea.startPoints },
 		{ "spawnAfterDissolveSec", marea.spawnAfterDissolveSec },
 		{ "startPressure", marea.startPressure },
 		{ "risePerSec", marea.risePerSec },
@@ -291,6 +297,7 @@ void Settings::save(const std::string & path) const {
 		{ "zonas", zonas },
 	};
 	j["sonido"] = { { "enabled", sonido.enabled }, { "volume", sonido.volume }, { "minGapSec", sonido.minGapSec } };
+	j["visual"] = { { "outerRingGapCm", visual.outerRingGapCm }, { "outerRingWidthCm", visual.outerRingWidthCm } };
 	j["simulador"] = { { "tokenSideCm", simTokenSideCm } };
 	tidy(j);
 	ofSavePrettyJson(path, j);

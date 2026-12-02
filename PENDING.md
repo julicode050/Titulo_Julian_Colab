@@ -15,7 +15,7 @@ Open commitments and the rules still to review while testing. Tick items off as 
 - [ ] Add the game «Híbrido» to `Planilla_analisis_sesiones.xlsx` (its stages already appear as «Ensamblaje», «Resonancia» and «Marea»).
 - [ ] **Try the modo ancla step of the tutorial** (2026-12-02; key 0 or `--juego tutorial --saltar 6`): is the example clear? Does the 4-task practice work with the real tokens? Task 4 (join with both anchors touched) was not simulated. Add «Tarea modo ancla: …» to the analysis sheet.
 - [ ] **Look at the new tutorial examples and practices** (key 0, then → six times to jump to them): are the three animations clear and neutral? Do the practices feel useful? They have no time limit and advance when someone taps the button at the bottom with a finger («Practicar», «Siguiente juego», «Terminar»): **check that a finger tap is detected** at the table (with modo ancla, the free hand has to leave the token or the anchor to tap). Tried at the table 2026-12-01 (Julián); tell Claude how it went.
-- [ ] Marea: up to 5 points, and a new point 0.5 s after one is dissolved (`spawnAfterDissolveSec`). Tried at the table 2026-12-01: is it still readable or does the screen saturate?
+- [ ] Marea: starts with 2 points, a new one every 1.5–3 s (was 3–6), up to 5, and 0.5 s after one is dissolved (2026-12-02). Is it still readable or does the screen saturate?
 - [ ] **Sound** (added 2026-12-01; only during play; joining/separating are now soft thuds; tried at the table 2026-12-01): tell Claude how it sounded. Are any clips annoying or too loud (`sonido.volume` 0.7)? Is «punto nuevo» too frequent in Marea? To change a clip, edit its recipe in `tools/generar_sonidos.py` and run it again. Decide whether all sessions use sound. Key V mutes.
 - [ ] **Visuals** of the games and the tutorial (next focus of branch `testeo`, 2026-12-01).
 - [ ] **Merge `testeo` into `main`** once the tutorial and the new menu are validated (`main` is at `d6843a1`).
@@ -30,7 +30,7 @@ Open commitments and the rules still to review while testing. Tick items off as 
 
 ## 2. Tell Claude after testing
 - [ ] Impressions from the two-person games (2026-12-01): is the solo/joined time difference noticeable in Resonancia? Is there dead time? Is Marea understandable, and is 60 s right? Do pairs really choose between joining and splitting?
-- [ ] **Occlusion:** is a token covering what's drawn under it (pieces, nodes, points) a problem? All games use the token's centre, with no offset.
+- [ ] **Occlusion:** Resonancia and Marea now repeat the progress / pressure in an outer ring 2.6 cm outside the element while a token is on it (2026-12-02, `visual.outerRingGapCm`). Check at the table that the ring is outside the hand and doesn't overlap neighbouring nodes too much. Ensamblaje unchanged.
 
 ## 3. Current rules to review while testing
 All values are in `bin/data/settings.json` and can be changed without recompiling.
@@ -48,7 +48,7 @@ All values are in `bin/data/settings.json` and can be changed without recompilin
 - [ ] Single node: 3.5 s with one token, **1.5 s joined**, 1 pt. Double node: joined pair only, 2.5 s, 3 pts. Activation radius 3.5 cm; fill drains at 0.25/s when the token leaves.
 
 **Marea de Presión**
-- [ ] 60 s. Up to 5 points at once (was 3, 2026-12-01), a new one every 3–6 s, or 0.5 s after one is dissolved. Pressure starts at 40 % and rises 0.03/s (an untouched point bursts in ~20 s: −5, «Punto perdido»).
+- [ ] 60 s. Starts with 2 points; up to 5 at once; a new one every 1.5–3 s (2026-12-02), or 0.5 s after one is dissolved. Pressure starts at 40 % and rises 0.03/s (an untouched point bursts in ~20 s: −5, «Punto perdido»).
 - [ ] One token (or two not joined) lowers it at 0.11/s (~5 s to dissolve); joined at 0.23/s (~2 s). Dissolved = +5, «Punto disuelto». Hold radius 3.5 cm.
 - [ ] Fusion of two close points needs a joined group of ≥ 4 tokens (`fusionMinTokens`), so it never happens with 2 people (kept from the brief).
 

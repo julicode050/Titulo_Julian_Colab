@@ -6,3 +6,5 @@ bin/data/registros/
 
 # Fotos de las pruebas en la mesa (pesadas; solo locales)
 docs/tokens/fotos/
+
+bin/data/capturas/

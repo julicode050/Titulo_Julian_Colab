@@ -21,6 +21,10 @@ public:
 		std::string code; // "" = pedir el código como siempre
 		std::string game; // "" = quedarse en el menú
 		int skipSteps = 0; // pasos del tutorial a saltar al abrirlo
+		std::string sequence; // "testeo" o "hibrido"
+		float captureEverySec = 0; // > 0: capturas de pantalla periódicas (bin/data/capturas)
+		float nextCapture = 0;
+		int captureCount = 0;
 	} launch;
 
 	void setup() override;
@@ -58,7 +62,8 @@ private:
 	void drawSessionStart();
 	void abortGameIfRunning();
 	// Corre los juegos de `order` seguidos (modo testeo: menu.testOrder; modo híbrido: menu.hybridOrder).
-	void startTestMode(const std::vector<std::string> & order, const std::string & name);
+	// autoReturn = false: al final no hay cuenta regresiva, se vuelve con el botón "Volver al menú".
+	void startTestMode(const std::vector<std::string> & order, const std::string & name, bool autoReturn = true);
 	bool startTestStep(); // inicia el juego del paso actual; false si ya no quedan
 
 	// --- Input & Tracking ---
@@ -81,6 +86,8 @@ private:
 	std::vector<Button> resultButtons;
 	std::vector<Button> backNowButton; // "Volver ahora": fin del modo testeo / híbrido, sin esperar la cuenta
 	bool lastTestStep() const { return testMode && testStep + 1 >= (int)testOrder.size(); }
+	bool testAutoReturn = true; // false en el modo híbrido: su resumen final espera al botón
+	bool waitsForMenuButton() const { return lastTestStep() && !testAutoReturn; }
 	bool showDebug = true;
 	bool showInstructions = false;
 	bool testMode = false; // "Modo testeo": los juegos seguidos en orden fijo

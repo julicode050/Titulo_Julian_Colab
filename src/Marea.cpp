@@ -6,23 +6,29 @@ float Marea::randomRange(float a, float b) {
 }
 
 void Marea::startStage(float seconds, int index) {
-	start();
-	rng.seed(settings().marea.seed + 1000 * (index + 1));
-	duration = seconds;
+	begin(settings().marea.seed + 1000 * (index + 1), seconds);
 }
 
 void Marea::start() {
-	duration = settings().marea.sessionSec;
-	rng.seed(settings().marea.seed);
+	begin(settings().marea.seed, settings().marea.sessionSec);
+}
+
+// Partida completa o ronda del modo híbrido: cada una con su semilla desde el primer punto.
+void Marea::begin(unsigned seed, float seconds) {
+	duration = seconds;
+	rng.seed(seed);
 	points.clear();
 	elapsed = 0;
-	nextSpawn = 0.5f;
+	nextSpawn = settings().marea.spawnMinSec;
 	nextId = 1;
 	finished = false;
 	dissolvedSolo = dissolvedPair = burstCount = 0;
 	score = 0;
 	resetScoreDisplay();
 	event("game_start");
+	// Varios puntos de entrada, para que haya trabajo desde el comienzo.
+	for (int i = 0; i < std::min(settings().marea.startPoints, settings().marea.maxActivePoints); ++i)
+		spawnPoint();
 }
 
 void Marea::spawnPoint() {
@@ -206,6 +212,15 @@ void Marea::draw(const TokenTracker & tracker) {
 		Ui::ring(pos, size, 1.0f, 4);
 		ofSetColor(c, 255 * alpha);
 		Ui::ring(pos, size, p.pressure, p.mode == HIGH ? 10 : 6);
+		// Con un token encima, la presión se repite en un anillo exterior que el token no tapa.
+		if (p.mode != NONE) {
+			auto & v = settings().visual;
+			float R = size + cm(v.outerRingGapCm);
+			ofSetColor(Ui::neutral, 70);
+			Ui::ring(pos, R, 1.0f, cm(v.outerRingWidthCm) * 0.5f);
+			ofSetColor(c, 255);
+			Ui::ring(pos, R, p.pressure, cm(v.outerRingWidthCm));
+		}
 	}
 	ofPopStyle();
 

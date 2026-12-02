@@ -40,6 +40,7 @@ private:
 		float fade = 1; // 1 -> 0 al desaparecer
 	};
 
+	void begin(unsigned seed, float seconds);
 	void spawnPoint();
 	void tryFusion(const TokenTracker & tracker);
 	float randomRange(float a, float b);

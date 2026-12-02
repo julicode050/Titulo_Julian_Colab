@@ -7,6 +7,8 @@
 //   --codigo PAREJA   inicia la sesión con ese código (sin pasar por la pantalla del código)
 //   --juego ID        abre ese juego: tutorial, ensamblaje, resonancia, marea, hibrido
 //   --saltar N        salta N pasos del tutorial (como la flecha derecha)
+//   --secuencia S     inicia una secuencia: testeo o hibrido (en vez de --juego)
+//   --capturar-cada X guarda una captura de la pantalla cada X segundos en bin/data/capturas/
 // Ejemplo: cd bin && ./Titulo_Julian_Colab.app/Contents/MacOS/Titulo_Julian_Colab --codigo PRUEBA --juego tutorial --saltar 6
 int main(int argc, char * argv[]){
 
@@ -24,6 +26,8 @@ int main(int argc, char * argv[]){
         if (k == "--codigo") mainApp->launch.code = v;
         else if (k == "--juego") mainApp->launch.game = v;
         else if (k == "--saltar") mainApp->launch.skipSteps = std::max(0, atoi(v.c_str()));
+        else if (k == "--secuencia") mainApp->launch.sequence = v;
+        else if (k == "--capturar-cada") mainApp->launch.captureEverySec = (float)atof(v.c_str());
     }
 
     ofRunApp(mainWindow, mainApp);

@@ -196,6 +196,18 @@ void Resonancia::draw(const TokenTracker & tracker) {
 		ofDrawCircle(n.pos, r);
 		if (n.isDouble) ofDrawCircle(n.pos, r * 1.35f);
 
+		// Mientras se llena, el progreso se repite en un anillo exterior que el token no tapa.
+		if (!n.completed && n.fill > 0) {
+			auto & v = settings().visual;
+			float R = r * (n.isDouble ? 1.35f : 1.0f) + cm(v.outerRingGapCm);
+			ofFill();
+			ofSetColor(Ui::neutral, 70);
+			Ui::ring(n.pos, R, 1.0f, cm(v.outerRingWidthCm) * 0.5f);
+			ofSetColor(c);
+			Ui::ring(n.pos, R, n.fill, cm(v.outerRingWidthCm));
+			ofNoFill();
+		}
+
 		// Destello breve al completarse
 		if (n.completed) {
 			float k = (now - n.completedAt) / 0.6f;

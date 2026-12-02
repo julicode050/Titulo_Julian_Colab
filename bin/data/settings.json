@@ -111,8 +111,9 @@
         "seed": 4321,
         "sessionSec": 60.0,
         "spawnAfterDissolveSec": 0.5,
-        "spawnMaxSec": 6.0,
-        "spawnMinSec": 3.0,
+        "spawnMaxSec": 3.0,
+        "spawnMinSec": 1.5,
+        "startPoints": 2,
         "startPressure": 0.4
     },
     "menu": {
@@ -176,5 +177,9 @@
         "targetRadiusCm": 3.0,
         "targetSpreadCm": 10.0,
         "trailSec": 2.0
+    },
+    "visual": {
+        "outerRingGapCm": 2.6,
+        "outerRingWidthCm": 0.35
     }
 }

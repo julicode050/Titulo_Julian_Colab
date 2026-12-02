@@ -50,6 +50,7 @@ private:
 
 	// Totales del modo
 	float points = 0; // Resonancia + Marea
+	float resonanciaPoints = 0, mareaPoints = 0;
 	std::vector<float> figureTimes;
 	int singlesDone = 0, singlesTotal = 0, doublesDone = 0, doublesTotal = 0;
 	int dissolved = 0, dissolvedJoined = 0, burst = 0;

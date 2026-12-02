@@ -142,8 +142,9 @@ struct Settings {
 		// Un token encima la baja; al llegar a cero el punto se disuelve (suma). Unidos la bajan más rápido.
 		float sessionSec = 60.0f;
 		int maxActivePoints = 5; // desde 2026-12-01 (antes 3)
-		float spawnMinSec = 3.0f;
-		float spawnMaxSec = 6.0f;
+		float spawnMinSec = 1.5f; // desde 2026-12-02 (antes 3 a 6 s)
+		float spawnMaxSec = 3.0f;
+		int startPoints = 2; // puntos que aparecen juntos al empezar (partida o ronda del modo híbrido)
 		// Al disolver un punto, el siguiente aparece a lo más en este tiempo (−1 = sin adelantar).
 		float spawnAfterDissolveSec = 0.5f;
 		float startPressure = 0.4f;
@@ -184,6 +185,15 @@ struct Settings {
 		float volume = 0.7f; // 0..1
 		float minGapSec = 0.08f; // el mismo clip no se repite antes de este tiempo
 	} sonido;
+
+	// --- Visual ---
+	// Oclusión: el token (y la mano) tapan lo que está debajo. El progreso de un nodo de
+	// Resonancia y la presión de un punto de Marea se repiten en un anillo exterior, a esta
+	// distancia del borde del elemento, mientras un token está encima.
+	struct {
+		float outerRingGapCm = 2.6f;
+		float outerRingWidthCm = 0.35f;
+	} visual;
 
 	// --- Simulador ---
 	float simTokenSideCm = 2.5f;
