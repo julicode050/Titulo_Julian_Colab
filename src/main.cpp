@@ -3,7 +3,12 @@
 #include "ofAppGLFWWindow.h"
 
 //========================================================================
-int main( ){
+// Opciones de arranque (para probar sin teclado; sin opciones, la app arranca como siempre):
+//   --codigo PAREJA   inicia la sesión con ese código (sin pasar por la pantalla del código)
+//   --juego ID        abre ese juego: tutorial, ensamblaje, resonancia, marea, hibrido
+//   --saltar N        salta N pasos del tutorial (como la flecha derecha)
+// Ejemplo: cd bin && ./Titulo_Julian_Colab.app/Contents/MacOS/Titulo_Julian_Colab --codigo PRUEBA --juego tutorial --saltar 6
+int main(int argc, char * argv[]){
 
     ofGLFWWindowSettings settings;
     settings.setSize(1920, 1080);
@@ -14,6 +19,12 @@ int main( ){
 
     //run the app
     shared_ptr<ofApp> mainApp(new ofApp);
+    for (int i = 1; i + 1 < argc; i += 2) {
+        std::string k = argv[i], v = argv[i + 1];
+        if (k == "--codigo") mainApp->launch.code = v;
+        else if (k == "--juego") mainApp->launch.game = v;
+        else if (k == "--saltar") mainApp->launch.skipSteps = std::max(0, atoi(v.c_str()));
+    }
 
     ofRunApp(mainWindow, mainApp);
     ofRunMainLoop();

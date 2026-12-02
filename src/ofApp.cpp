@@ -33,6 +33,14 @@ void ofApp::setup() {
 
 	layoutButtons();
 
+	// Opciones de arranque: sesión, juego y pasos del tutorial a saltar.
+	if (!launch.code.empty()) {
+		typedCode = launch.code;
+		session.start(launch.code);
+		state = APP_MENU;
+		if (!launch.game.empty() && gameIndex(launch.game) >= 0) startGame(gameIndex(launch.game));
+	}
+
 	// Modo ancla: avisar si la configuración deja un ancla fuera de pantalla o cerca del juego.
 	anchors.filter({});
 	for (auto & w : anchors.warnings())
@@ -123,6 +131,10 @@ void ofApp::update() {
 		else if (chosen >= 0)
 			startGame(menuButtons[chosen].game);
 	} else if (state == APP_PLAYING) {
+		if (launch.skipSteps > 0) { // opción de arranque --saltar: un paso por frame
+			if (auto * t = dynamic_cast<Tutorial *>(games[currentGame].get())) t->skipStep();
+			launch.skipSteps--;
+		}
 		games[currentGame]->update(dt, tracker.forGames()); // sin los tokens inactivos (modo ancla)
 		if (games[currentGame]->isFinished()) {
 			state = APP_RESULTS;

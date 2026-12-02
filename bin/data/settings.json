@@ -170,9 +170,9 @@
         "holdSec": 1.0,
         "nextCooldownSec": 1.0,
         "practiceMareaSec": 20.0,
-        "tapGapSec": 0.3,
         "readyGapCm": 6.0,
         "readySec": 1.5,
+        "tapGapSec": 0.3,
         "targetRadiusCm": 3.0,
         "targetSpreadCm": 10.0,
         "trailSec": 2.0

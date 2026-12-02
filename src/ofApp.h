@@ -16,6 +16,13 @@ enum AppState { APP_SESSION_START, APP_MENU, APP_PLAYING, APP_RESULTS };
 
 class ofApp : public ofBaseApp {
 public:
+	// Opciones de arranque (main.cpp): para probar sin teclado.
+	struct {
+		std::string code; // "" = pedir el código como siempre
+		std::string game; // "" = quedarse en el menú
+		int skipSteps = 0; // pasos del tutorial a saltar al abrirlo
+	} launch;
+
 	void setup() override;
 	void update() override;
 	void draw() override;
