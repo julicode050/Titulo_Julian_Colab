@@ -536,3 +536,9 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 - Las **visuales** dejan de ser un pendiente.
 - Julián jugó el **Modo testeo completo** y confirmó que el reloj no tapa nada. El próximo paso es jugar con una persona externa y hacerle las preguntas pendientes.
 **Motivo:** pedido de Julián (02-12).
+
+### 2026-12-02 · Tutorial: cada práctica dura una ronda y avanza sola
+**Decisión:** las prácticas del tutorial ya no se repiten. Cada una es **una sola ronda** del juego real (una figura de Ensamblaje, una ronda de 20 s de Resonancia, una ronda de 20 s de Marea con 5 puntos) y al terminar **pasa sola** al paso siguiente; la de Marea cierra el tutorial. El botón «Siguiente juego» / «Terminar» sigue disponible para salir antes. Los ejemplos animados siguen esperando el toque en «Practicar» (para leerlos sin apuro).
+**Motivo:** pedido de Julián: las prácticas se repetían hasta tocar el botón y el tutorial podía no terminar nunca, sobre todo en Resonancia y Marea.
+**Reemplaza a:** «las prácticas se repiten con otra variante hasta tocar el botón» (02-12).
+**Prueba (02-12, rondas acortadas a 4 s):** la práctica de Resonancia terminó sola a los 4,2 s, el ejemplo de Marea esperó el toque y la práctica de Marea terminó sola 4 s después, cerrando el tutorial.

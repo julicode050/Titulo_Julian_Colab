@@ -103,7 +103,7 @@ private:
 	float fingerAwaySec = 0;
 	float nextShownSec = 0; // desde cuándo se ve el botón (para la espera inicial)
 	bool nextRequested = false;
-	int practiceRound = 0; // la práctica se repite (con otra variante) hasta tocar "Siguiente"
+	int practiceRound = 0; // variante de la práctica (una ronda por paso)
 	std::string nextLabel() const;
 	void startPractice();
 	void drawNextButton() const;

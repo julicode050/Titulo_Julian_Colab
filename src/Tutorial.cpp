@@ -195,7 +195,12 @@ void Tutorial::update(float dt, const TokenTracker & tracker) {
 		if (isPractice(step)) {
 			Minigame * g = practiceGame();
 			g->update(dt, tracker);
-			if (g->isFinished()) startPractice(); // otra figura / ronda, hasta que decidan seguir
+			// Una sola ronda: al terminar (figura armada, ronda de Resonancia o de Marea acabada)
+			// pasa sola al paso siguiente. El botón permite salir antes.
+			if (g->isFinished()) {
+				completeStep();
+				return;
+			}
 		}
 		if (step == PRACTICE_ANCLA && anchorTask < anchorTaskCount) {
 			// Tareas en orden; cada una se cumple al sostenerla un momento. `tracker` ya excluye
@@ -542,9 +547,9 @@ std::vector<std::string> Tutorial::instructions() const {
 		"  guiada: tocar ambas anclas, soltar una, volver a tocarla, unirse con ambas tocadas.",
 		"Por cada juego: ejemplo animado en bucle, separados (izquierda, amarillo) y unidos",
 		"  (derecha, verde); luego una practica con el juego real que no cuenta (figuras de",
-		"  Ensamblaje, rondas de Resonancia, rondas de " + num(t.practiceMareaSec) + " s de Marea, que se repiten).",
-		"Ejemplos y practicas no tienen tiempo: avanzan al tocar el boton de abajo con un dedo",
-		"  (\"Practicar\", \"Siguiente juego\", \"Terminar\") o con un clic.",
+		"  una figura de Ensamblaje, una ronda de Resonancia, una ronda de " + num(t.practiceMareaSec) + " s de Marea).",
+		"Los ejemplos esperan a que toquen \"Practicar\" con un dedo. Cada practica dura una ronda y",
+		"  pasa sola al terminar; \"Siguiente juego\" / \"Terminar\" permite salir antes (o un clic).",
 		"",
 		"Investigador: flecha derecha salta el paso actual (queda en el registro).",
 	};
