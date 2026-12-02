@@ -408,3 +408,4 @@ El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 
 ### 2026-12-01 · Modo híbrido: 2,5 s entre etapas
 **Decisión:** la pantalla entre etapas dura **2,5 s** (`hibrido.transitionSec`; antes 4 s).
 **Motivo:** pedido de Julián.
+**Commit:** `08fbc65`
