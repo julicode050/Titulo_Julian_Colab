@@ -30,6 +30,7 @@ private:
 	std::string pair;
 	float t0 = 0;
 	std::string currentGame; // "Ensamblaje", "Resonancia", "Marea" o "" fuera de un juego
+	std::string outerGame; // "Híbrido" mientras corre el modo híbrido (sus etapas son juegos internos)
 	bool skipNextPhase = false; // el primer cambio de fase coincide con el inicio del juego
 	std::ofstream mainFile, tokensFile;
 	std::string mainPath;

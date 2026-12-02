@@ -40,11 +40,23 @@ static glm::vec2 rayHit(const std::vector<glm::vec2> & poly, float a) {
 }
 
 void Ensamblaje::start() {
+	stageOnly = false;
 	cycle = 0;
 	cycleTimes.clear();
 	spentUnion.clear();
 	center = glm::vec2(ofGetWidth() * 0.5f, ofGetHeight() * 0.5f);
 	event("game_start");
+	startCycle();
+}
+
+void Ensamblaje::startStage(int cycleIndex) {
+	int n = std::max(1, (int)settings().ensamblaje.fragmentsPerCycle.size());
+	stageOnly = true;
+	cycle = ((cycleIndex % n) + n) % n;
+	cycleTimes.clear();
+	spentUnion.clear();
+	center = glm::vec2(ofGetWidth() * 0.5f, ofGetHeight() * 0.5f);
+	event("game_start", "etapa figura=" + ofToString(cycle + 1));
 	startCycle();
 }
 
@@ -290,7 +302,7 @@ void Ensamblaje::update(float dt, const TokenTracker & tracker) {
 		}
 	} else if (phase == RESULT) {
 		if (phaseTime > s.resultShowSec) {
-			if (++cycle >= (int)s.fragmentsPerCycle.size()) {
+			if (stageOnly || ++cycle >= (int)s.fragmentsPerCycle.size()) {
 				phase = FINISHED;
 				event("game_end");
 			} else {
@@ -381,8 +393,9 @@ void Ensamblaje::draw(const TokenTracker & tracker) {
 	if (phase == RESULT) {
 		ofSetColor(255);
 		int secs = (int)cycleTimes.back();
-		Ui::text("Figura " + ofToString(cycle + 1) + " de " + ofToString(s.fragmentsPerCycle.size()), center.x,
-			center.y + cm(s.zoneRadiusCm) + cm(2.0f), 1);
+		if (!stageOnly)
+			Ui::text("Figura " + ofToString(cycle + 1) + " de " + ofToString(s.fragmentsPerCycle.size()), center.x,
+				center.y + cm(s.zoneRadiusCm) + cm(2.0f), 1);
 		Ui::text(ofToString(secs / 60) + ":" + ofToString(secs % 60, 2, '0'), center.x,
 			center.y + cm(s.zoneRadiusCm) + cm(3.5f), 2);
 	}

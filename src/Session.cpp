@@ -7,6 +7,7 @@ static std::string gameName(const std::string & id) {
 	if (id == "resonancia") return "Resonancia";
 	if (id == "marea") return "Marea";
 	if (id == "tutorial") return "Tutorial";
+	if (id == "hibrido") return "Híbrido";
 	return "";
 }
 
@@ -27,6 +28,7 @@ void Session::start(const std::string & pairCode) {
 	pair = pairCode;
 	t0 = ofGetElapsedTimef();
 	currentGame.clear();
+	outerGame.clear();
 	active = true;
 
 	std::string folder = ofToDataPath(r.folder, true);
@@ -50,6 +52,9 @@ void Session::start(const std::string & pairCode) {
 void Session::stop() {
 	if (!active) return;
 	if (!currentGame.empty()) writeRow(mainFile, currentGame, elapsed(), "Juego interrumpido", "No aplica");
+	if (!outerGame.empty() && outerGame != currentGame) writeRow(mainFile, outerGame, elapsed(), "Juego interrumpido", "No aplica");
+	outerGame.clear();
+	currentGame.clear();
 	mainFile.close();
 	if (tokensFile.is_open()) tokensFile.close();
 	active = false;
@@ -78,8 +83,15 @@ void Session::onGame(GameEventArgs & e) {
 	if (game.empty()) return;
 	float t = e.time - t0;
 
+	// Modo híbrido: sus etapas son juegos dentro del juego «Híbrido». Al terminar una etapa,
+	// lo que pasa entre etapas (uniones, anclas) vuelve a anotarse como «Híbrido».
+	bool outer = e.game == "hibrido";
+	if (outer && e.name == "game_aborted" && !currentGame.empty() && currentGame != game)
+		writeRow(mainFile, currentGame, t, "Juego interrumpido", "No aplica"); // la etapa en curso
+
 	std::string event;
 	if (e.name == "game_start") {
+		if (outer) outerGame = game;
 		currentGame = game;
 		skipNextPhase = true;
 		event = "Inicio de juego";
@@ -109,7 +121,10 @@ void Session::onGame(GameEventArgs & e) {
 		return; // el resto de los eventos internos no va a la planilla
 	}
 	writeRow(mainFile, game, t, event, e.token);
-	if (e.name == "game_end" || e.name == "game_aborted") currentGame.clear();
+	if (e.name == "game_end" || e.name == "game_aborted") {
+		if (outer) outerGame.clear();
+		currentGame = outerGame; // vacío fuera del modo híbrido
+	}
 }
 
 void Session::onToken(TokenEventArgs & e) {

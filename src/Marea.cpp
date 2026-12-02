@@ -5,7 +5,14 @@ float Marea::randomRange(float a, float b) {
 	return std::uniform_real_distribution<float>(a, b)(rng);
 }
 
+void Marea::startStage(float seconds, int index) {
+	start();
+	rng.seed(settings().marea.seed + 1000 * (index + 1));
+	duration = seconds;
+}
+
 void Marea::start() {
+	duration = settings().marea.sessionSec;
 	rng.seed(settings().marea.seed);
 	points.clear();
 	elapsed = 0;
@@ -141,7 +148,7 @@ void Marea::update(float dt, const TokenTracker & tracker) {
 	}
 	points.erase(std::remove_if(points.begin(), points.end(), [](auto & p) { return !p.alive && p.fade <= 0; }), points.end());
 
-	if (elapsed >= s.sessionSec) {
+	if (elapsed >= duration) {
 		finished = true;
 		event("game_end", "disueltosSolo=" + ofToString(dissolvedSolo) + " disueltosUnidos=" + ofToString(dissolvedPair)
 				+ " reventados=" + ofToString(burstCount) + " total=" + ofToString(score));
@@ -154,7 +161,7 @@ void Marea::draw(const TokenTracker & tracker) {
 	float r = cm(s.pointRadiusCm);
 	float t = ofGetElapsedTimef();
 
-	Ui::timerBar(1.0f - elapsed / s.sessionSec, Ui::neutral);
+	Ui::timerBar(1.0f - elapsed / duration, Ui::neutral);
 	drawScore(score);
 
 	ofPushStyle();

@@ -81,6 +81,20 @@
         ],
         "zoneRadiusCm": 10.5
     },
+    "hibrido": {
+        "ensamblajeCycles": [
+            0,
+            2,
+            4
+        ],
+        "ensamblajeStages": 3,
+        "mareaStageSec": 20.0,
+        "mareaStages": 3,
+        "order": [],
+        "resonanciaStages": 3,
+        "seed": 2468,
+        "transitionSec": 4.0
+    },
     "marea": {
         "burstPenalty": 5.0,
         "dissolveScore": 5.0,
@@ -107,6 +121,10 @@
             "ensamblaje",
             "resonancia",
             "marea"
+        ],
+        "hybridOrder": [
+            "tutorial",
+            "hibrido"
         ],
         "testResultsSec": 8.0
     },

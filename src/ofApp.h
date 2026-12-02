@@ -34,7 +34,7 @@ private:
 		ofRectangle rect;
 		std::string label;
 		float dwell = 0; // segundos con un token encima
-		int game = -1; // índice en `games`; -1 = modo testeo (o el botón de resultados)
+		int game = -1; // índice en `games`; -1 = modo testeo, -2 = modo híbrido (o el botón de resultados)
 	};
 
 	void startGame(int index);
@@ -49,7 +49,8 @@ private:
 	void drawClock();
 	void drawSessionStart();
 	void abortGameIfRunning();
-	void startTestMode();
+	// Corre los juegos de `order` seguidos (modo testeo: menu.testOrder; modo híbrido: menu.hybridOrder).
+	void startTestMode(const std::vector<std::string> & order, const std::string & name);
 	bool startTestStep(); // inicia el juego del paso actual; false si ya no quedan
 
 	// --- Input & Tracking ---
@@ -73,6 +74,8 @@ private:
 	bool showInstructions = false;
 	bool testMode = false; // "Modo testeo": los juegos seguidos en orden fijo
 	int testStep = 0;
+	std::vector<std::string> testOrder; // juegos de la secuencia en curso
+	std::string testName = "modo testeo"; // para el texto "Fin del ..."
 	float resultsTime = 0;
 	size_t contactCount = 0; // puntos de contacto crudos del último frame
 };

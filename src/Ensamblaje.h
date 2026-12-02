@@ -19,6 +19,10 @@ public:
 	void drawResults() override;
 	std::vector<std::string> instructions() const override;
 
+	// Modo híbrido: juega solo la figura `cycleIndex` (con sus piezas y su opacidad de contornos).
+	void startStage(int cycleIndex);
+	const std::vector<float> & figureTimes() const { return cycleTimes; }
+
 private:
 	enum Phase { PLAYING, ASSEMBLING, RESULT, FINISHED };
 	struct Fragment {
@@ -43,6 +47,7 @@ private:
 
 	Phase phase = PLAYING;
 	int cycle = 0;
+	bool stageOnly = false; // modo híbrido: termina tras una figura
 	float phaseTime = 0;
 	float cycleTime = 0;
 	bool freshCycle = false;

@@ -1,5 +1,6 @@
 #include "ofApp.h"
 #include "Ensamblaje.h"
+#include "Hibrido.h"
 #include "Marea.h"
 #include "Resonancia.h"
 #include "Tutorial.h"
@@ -27,6 +28,7 @@ void ofApp::setup() {
 	games.push_back(std::make_unique<Resonancia>());
 	games.push_back(std::make_unique<Marea>());
 	games.push_back(std::make_unique<Tutorial>()); // también va al inicio del modo testeo
+	games.push_back(std::make_unique<Hibrido>()); // solo desde "Sesión completa" (modo híbrido)
 
 	layoutButtons();
 
@@ -38,8 +40,8 @@ void ofApp::setup() {
 
 void ofApp::layoutButtons() {
 	// Dos grupos lado a lado. Izquierda: cada juego por separado en una grilla de 2 x 2
-	// (tutorial y Ensamblaje arriba, Resonancia y Marea abajo). Derecha: el modo testeo,
-	// que corre el tutorial y los tres juegos seguidos.
+	// (tutorial y Ensamblaje arriba, Resonancia y Marea abajo). Derecha, uno sobre otro: el modo
+	// testeo (tutorial y los tres juegos seguidos) y el modo híbrido (tutorial y un juego por etapas).
 	float w = settings().cm(11.0f);
 	float h = settings().cm(5.0f);
 	float gap = settings().cm(1.2f); // entre botones de un grupo
@@ -51,7 +53,7 @@ void ofApp::layoutButtons() {
 	int tut = gameIndex("tutorial");
 	if (tut >= 0) order.push_back(tut);
 	for (int i = 0; i < (int)games.size(); ++i)
-		if (i != tut) order.push_back(i);
+		if (i != tut && games[i]->id() != "hibrido") order.push_back(i);
 
 	int rows = ((int)order.size() + 1) / 2;
 	float gridW = 2 * w + gap;
@@ -69,9 +71,10 @@ void ofApp::layoutButtons() {
 	menuGroups.push_back({ "Individuales", ofRectangle(x0 - pad, y0 - header - pad, gridW + 2 * pad, gridH + header + 2 * pad) });
 
 	float tx = x0 + gridW + groupGap;
-	float ty = y0 + (gridH - h) * 0.5f; // centrado en alto con la grilla
+	float ty = y0; // alineados con las filas de la grilla
 	menuButtons.push_back({ ofRectangle(tx, ty, w, h), "Modo testeo", 0, -1 });
-	menuGroups.push_back({ "Sesión completa", ofRectangle(tx - pad, ty - header - pad, w + 2 * pad, h + header + 2 * pad) });
+	menuButtons.push_back({ ofRectangle(tx, ty + h + gap, w, h), "Modo híbrido", 0, -2 });
+	menuGroups.push_back({ "Sesión completa", ofRectangle(tx - pad, ty - header - pad, w + 2 * pad, 2 * h + gap + header + 2 * pad) });
 
 	resultButtons = { { ofRectangle(ofGetWidth() * 0.5f - w * 0.5f, ofGetHeight() * 0.75f, w, h * 0.7f), "Volver al menú" } };
 }
@@ -107,8 +110,10 @@ void ofApp::update() {
 
 	if (state == APP_MENU) {
 		int chosen = updateDwell(menuButtons, dt);
-		if (chosen >= 0 && menuButtons[chosen].game < 0)
-			startTestMode();
+		if (chosen >= 0 && menuButtons[chosen].game == -1)
+			startTestMode(settings().testOrder, "modo testeo");
+		else if (chosen >= 0 && menuButtons[chosen].game == -2)
+			startTestMode(settings().hybridOrder, "modo híbrido");
 		else if (chosen >= 0)
 			startGame(menuButtons[chosen].game);
 	} else if (state == APP_PLAYING) {
@@ -155,8 +160,10 @@ void ofApp::abortGameIfRunning() {
 	if (state == APP_PLAYING) Events::notifyGame(games[currentGame]->id(), "game_aborted");
 }
 
-void ofApp::startTestMode() {
+void ofApp::startTestMode(const std::vector<std::string> & order, const std::string & name) {
 	if (state == APP_SESSION_START) return;
+	testOrder = order;
+	testName = name;
 	testMode = true;
 	testStep = 0;
 	if (!startTestStep()) testMode = false;
@@ -169,7 +176,7 @@ int ofApp::gameIndex(const std::string & id) const {
 }
 
 bool ofApp::startTestStep() {
-	auto & order = settings().testOrder;
+	auto & order = testOrder;
 	while (testStep < (int)order.size()) {
 		int i = gameIndex(order[testStep]);
 		if (i >= 0) {
@@ -238,13 +245,13 @@ void ofApp::draw() {
 		games[currentGame]->drawResults();
 		if (testMode) {
 			// En modo testeo no hay botón: cuenta regresiva al próximo juego
-			auto & order = settings().testOrder;
+			auto & order = testOrder;
 			int left = std::max(0, (int)std::ceil(settings().testResultsSec - resultsTime));
 			std::string next;
 			for (auto & g : games)
 				if (testStep + 1 < (int)order.size() && g->id() == order[testStep + 1]) next = g->title();
 			ofSetColor(Ui::neutral);
-			Ui::text(next.empty() ? "Fin del modo testeo. Volviendo al menú en " + ofToString(left) + " s"
+			Ui::text(next.empty() ? "Fin del " + testName + ". Volviendo al menú en " + ofToString(left) + " s"
 								  : "Siguiente: " + next + " en " + ofToString(left) + " s",
 				ofGetWidth() * 0.5f, ofGetHeight() * 0.8f, 1);
 		} else {
@@ -318,10 +325,11 @@ void ofApp::drawInstructionsPanel() {
 	std::vector<std::string> lines;
 	if (state == APP_MENU || currentGame < 0) {
 		lines = { "INSTRUCCIONES (I para ocultar)", "",
-			"Izquierda: cada juego por separado (y el tutorial). Derecha: el modo testeo.",
+			"Izquierda: cada juego por separado (y el tutorial). Derecha: modo testeo y modo hibrido.",
 			"Elige un minijuego para ver sus instrucciones:",
 			"teclas 1/2/3, clic, o un token 1,5 s sobre el boton.",
 			"Modo testeo (tecla 4): tutorial y los tres juegos seguidos, en orden fijo.",
+			"Modo hibrido (tecla 5): tutorial y un solo juego por etapas que mezcla los tres.",
 			"Tutorial solo (tecla 0). Flecha derecha: saltar un paso del tutorial." };
 	} else {
 		lines = games[currentGame]->instructions();
@@ -394,7 +402,7 @@ void ofApp::drawDebugPanel() {
 		if (g.isJoined()) joined++;
 	lines.push_back("Grupos unidos: " + ofToString(joined));
 	lines.push_back("");
-	lines.push_back("1/2/3 juego | 4 modo testeo | 0 tutorial | -> saltar paso | M menu | R reiniciar | S simulador | I instrucciones | P diagnostico | K anclas | N nueva sesion | F pantalla completa");
+	lines.push_back("1/2/3 juego | 4 modo testeo | 5 modo hibrido | 0 tutorial | -> saltar paso | M menu | R reiniciar | S simulador | I instrucciones | P diagnostico | K anclas | N nueva sesion | F pantalla completa");
 
 	ofPushStyle();
 	int y = 24;
@@ -447,7 +455,10 @@ void ofApp::keyPressed(int key) {
 		startGame(key - '1');
 		break;
 	case '4':
-		startTestMode();
+		startTestMode(settings().testOrder, "modo testeo");
+		break;
+	case '5':
+		startTestMode(settings().hybridOrder, "modo híbrido");
 		break;
 	case '0':
 		testMode = false;
@@ -515,8 +526,10 @@ void ofApp::mousePressed(int x, int y, int button) {
 	if (state == APP_PLAYING) return;
 	for (int i = 0; i < (int)buttons.size(); ++i) {
 		if (!buttons[i].rect.inside(x, y)) continue;
-		if (state == APP_MENU && buttons[i].game < 0)
-			startTestMode();
+		if (state == APP_MENU && buttons[i].game == -1)
+			startTestMode(settings().testOrder, "modo testeo");
+		else if (state == APP_MENU && buttons[i].game == -2)
+			startTestMode(settings().hybridOrder, "modo híbrido");
 		else if (state == APP_MENU)
 			startGame(buttons[i].game);
 		else {

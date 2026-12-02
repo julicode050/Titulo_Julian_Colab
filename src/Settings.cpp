@@ -55,6 +55,18 @@ void Settings::load(const std::string & path) {
 		read(j["menu"], "dwellSec", menuDwellSec);
 		read(j["menu"], "testOrder", testOrder);
 		read(j["menu"], "testResultsSec", testResultsSec);
+		read(j["menu"], "hybridOrder", hybridOrder);
+	}
+	if (j.contains("hibrido")) {
+		auto & h = j["hibrido"];
+		read(h, "ensamblajeStages", hibrido.ensamblajeStages);
+		read(h, "resonanciaStages", hibrido.resonanciaStages);
+		read(h, "mareaStages", hibrido.mareaStages);
+		read(h, "ensamblajeCycles", hibrido.ensamblajeCycles);
+		read(h, "mareaStageSec", hibrido.mareaStageSec);
+		read(h, "transitionSec", hibrido.transitionSec);
+		read(h, "seed", hibrido.seed);
+		read(h, "order", hibrido.order);
 	}
 	if (j.contains("tutorial")) {
 		auto & t = j["tutorial"];
@@ -177,7 +189,17 @@ void Settings::save(const std::string & path) const {
 		{ "interlockedPadDistMm", interlockedPadDistMm },
 		{ "interlockedPadTolMm", interlockedPadTolMm },
 	};
-	j["menu"] = { { "dwellSec", menuDwellSec }, { "testOrder", testOrder }, { "testResultsSec", testResultsSec } };
+	j["menu"] = { { "dwellSec", menuDwellSec }, { "testOrder", testOrder }, { "testResultsSec", testResultsSec }, { "hybridOrder", hybridOrder } };
+	j["hibrido"] = {
+		{ "ensamblajeStages", hibrido.ensamblajeStages },
+		{ "resonanciaStages", hibrido.resonanciaStages },
+		{ "mareaStages", hibrido.mareaStages },
+		{ "ensamblajeCycles", hibrido.ensamblajeCycles },
+		{ "mareaStageSec", hibrido.mareaStageSec },
+		{ "transitionSec", hibrido.transitionSec },
+		{ "seed", hibrido.seed },
+		{ "order", hibrido.order },
+	};
 	j["tutorial"] = {
 		{ "holdSec", tutorial.holdSec },
 		{ "targetRadiusCm", tutorial.targetRadiusCm },

@@ -19,6 +19,13 @@ public:
 	void drawResults() override;
 	std::vector<std::string> instructions() const override;
 
+	// Modo híbrido: una ronda de `seconds` segundos (semilla propia por etapa).
+	void startStage(float seconds, int index);
+	float currentScore() const { return score; }
+	int dissolvedCount() const { return dissolvedSolo + dissolvedPair; }
+	int dissolvedJoined() const { return dissolvedPair; }
+	int burstTotal() const { return burstCount; }
+
 private:
 	enum Mode { NONE, LOW, HIGH };
 	struct Point {
@@ -39,6 +46,7 @@ private:
 
 	std::vector<Point> points;
 	float elapsed = 0;
+	float duration = 60; // segundos de la partida (sessionSec, o la ronda del modo híbrido)
 	float nextSpawn = 0;
 	int nextId = 1;
 	bool finished = false;

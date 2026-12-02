@@ -52,9 +52,13 @@ public:
 		ofPopStyle();
 	}
 
+	// Modo híbrido: el puntaje en pantalla suma este valor (lo ganado en etapas anteriores).
+	void setScoreOffset(float v) { scoreOffset = v; }
+
 protected:
 	// Puntaje grande arriba al centro; destella en verde al sumar y en rojo al restar.
 	void drawScore(float score) {
+		score += scoreOffset; // modo híbrido: puntaje acumulado de las etapas anteriores
 		float now = ofGetElapsedTimef();
 		if (score != shownScore) {
 			flashColor = score > shownScore ? ofColor(120, 230, 140) : ofColor(235, 80, 80);
@@ -87,7 +91,7 @@ protected:
 	}
 	void resetScoreDisplay() {
 		popups.clear();
-		shownScore = 0;
+		shownScore = scoreOffset;
 		flashAt = -10;
 	}
 
@@ -110,5 +114,6 @@ private:
 	};
 	std::vector<Popup> popups;
 	float shownScore = 0, flashAt = -10;
+	float scoreOffset = 0;
 	ofColor flashColor = ofColor(255);
 };

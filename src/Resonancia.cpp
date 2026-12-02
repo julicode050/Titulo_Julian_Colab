@@ -14,10 +14,28 @@ void Resonancia::start() {
 	}
 
 	cycle = 0;
+	endCycle = s.cycles;
 	finished = false;
 	individualDone = individualTotal = doubleDone = doubleTotal = 0;
 	resetScoreDisplay();
 	event("game_start");
+	startCycle();
+}
+
+void Resonancia::startStage(int cycleIndex) {
+	auto & s = settings().resonancia;
+	// Semilla fija por etapa: la etapa N del modo híbrido es igual en todas las sesiones.
+	rng.seed(s.seed + 1000 * (cycleIndex + 1));
+	countSequence.assign(cycleIndex + 1, 0);
+	std::uniform_int_distribution<int> count(s.minIndividualNodes, s.maxIndividualNodes);
+	countSequence[cycleIndex] = count(rng);
+
+	cycle = cycleIndex;
+	endCycle = cycleIndex + 1;
+	finished = false;
+	individualDone = individualTotal = doubleDone = doubleTotal = 0;
+	resetScoreDisplay();
+	event("game_start", "etapa ronda=" + ofToString(cycleIndex + 1));
 	startCycle();
 }
 
@@ -142,7 +160,7 @@ void Resonancia::update(float dt, const TokenTracker & tracker) {
 	}
 
 	if (cycleTime >= s.cycleSec) {
-		if (++cycle >= s.cycles) {
+		if (++cycle >= endCycle) {
 			finished = true;
 			nodes.clear();
 			event("game_end", "individuales=" + ofToString(individualDone) + "/" + ofToString(individualTotal)

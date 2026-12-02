@@ -47,6 +47,8 @@ struct Settings {
 	// Modo testeo: juegos seguidos en este orden, con sus resultados visibles unos segundos entre uno y otro.
 	std::vector<std::string> testOrder = { "tutorial", "ensamblaje", "resonancia", "marea" };
 	float testResultsSec = 8.0f;
+	// Modo híbrido: como el modo testeo, pero con un solo juego que mezcla los tres por etapas.
+	std::vector<std::string> hybridOrder = { "tutorial", "hibrido" };
 
 	// --- Tutorial "Conoce tu token" (primer paso del modo testeo) ---
 	struct {
@@ -57,6 +59,22 @@ struct Settings {
 		float readyGapCm = 6.0f; // separación entre los dos botones "Listo"
 		float trailSec = 2.0f; // duración de la estela en la exploración libre
 	} tutorial;
+
+	// --- Modo híbrido: un solo juego por etapas que mezcla las tres mecánicas ---
+	struct {
+		int ensamblajeStages = 3; // figuras de Ensamblaje (una por etapa)
+		int resonanciaStages = 3; // rondas de Resonancia (una por etapa, de resonancia.cycleSec)
+		int mareaStages = 3; // rondas de Marea
+		// Figura de Ensamblaje de cada etapa, en orden (índices de fragmentsPerCycle: 0, 2, 4 = 3, 4 y 5 piezas).
+		std::vector<int> ensamblajeCycles = { 0, 2, 4 };
+		float mareaStageSec = 20.0f; // duración de cada ronda de Marea
+		float transitionSec = 4.0f; // pantalla "Siguiente: ..." entre etapas
+		// Orden de las etapas: al azar con esta semilla (igual para todas las parejas; -1 = distinto cada vez),
+		// sin repetir la misma mecánica dos veces seguidas. Si `order` no está vacío, se usa tal cual
+		// (p. ej. ["ensamblaje", "resonancia", "marea", ...]) y se ignoran las cantidades.
+		int seed = 2468;
+		std::vector<std::string> order = {};
+	} hibrido;
 
 	// --- Registro de eventos (CSV por sesión, para Excel en español) ---
 	struct {

@@ -393,3 +393,13 @@ El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 
 **Decisión:** los puntos de Marea aparecen como mínimo 2 cm más abajo del margen superior (igual que los nodos de Resonancia), y ninguna punta de una pieza de Ensamblaje queda en espera a menos de 3 cm del borde superior. Así el reloj (arriba a la derecha) y el puntaje (arriba al centro) no tapan elementos del juego.
 **Motivo:** revisión del pendiente del reloj y el puntaje. En el código, un punto de Marea (radio 2,6 cm, centro a ≥ 4 cm del borde) podía quedar hasta ~1,2 cm bajo el reloj o el puntaje, y una pieza de Ensamblaje en la columna derecha podía asomar bajo el reloj. Resonancia ya dejaba esa franja libre. Con la semilla fija, las piezas siguen en la misma posición en todas las sesiones.
 **Commit:** `260cf07`
+
+### 2026-12-01 · Modo híbrido: un solo juego por etapas que mezcla los tres
+**Decisión:** nuevo modo de sesión, junto al Modo testeo (grupo «Sesión completa» del menú, tecla 5): Tutorial → **Modo híbrido**. El Modo híbrido es un solo juego que pasa por etapas cortas de los tres minijuegos en orden al azar.
+- **Etapas por defecto (9):** 3 figuras de Ensamblaje (las de 3, 4 y 5 piezas, `ensamblajeCycles` = 0, 2, 4), 3 rondas de Resonancia de 20 s y 3 rondas de Marea de 20 s (`mareaStageSec`).
+- **Orden al azar con semilla fija** (`hibrido.seed` = 2468): igual para todas las parejas y sin repetir la misma mecánica dos veces seguidas. Con `seed` = −1 cambia cada vez. Con `hibrido.order` se puede fijar un orden a mano.
+- **Entre etapas**, una pantalla de 4 s (`transitionSec`) con el nombre de la siguiente, una línea de ayuda, el avance (un punto por etapa) y lo ganado en la etapa anterior.
+- **Reglas:** cada etapa usa el juego original sin cambios, con su semilla propia por etapa.
+- **Puntaje:** el de Resonancia y Marea se acumula entre etapas; Ensamblaje se mide en tiempo, como en su juego.
+- **Registro:** cada etapa aparece en el CSV con el nombre de su juego («Ensamblaje», «Resonancia», «Marea»), con su propio «Inicio de juego» y «Fin de juego», así que la planilla las puede analizar por mecánica sin cambios. Todo el modo queda entre un «Inicio de juego» y un «Fin de juego» del juego **«Híbrido»**, y lo que ocurre entre etapas (uniones, anclas) se anota como «Híbrido».
+**Motivo:** idea del participante de la prueba con dos personas (01-12), que Julián decidió implementar como modo alternativo. Se construyó encima del Modo testeo y de los juegos existentes para no tocar sus reglas ni el formato del CSV; lo único nuevo en la planilla es el juego «Híbrido».

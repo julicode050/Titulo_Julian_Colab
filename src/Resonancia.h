@@ -18,6 +18,14 @@ public:
 	void drawResults() override;
 	std::vector<std::string> instructions() const override;
 
+	// Modo híbrido: juega solo el ciclo `cycleIndex` (una ronda).
+	void startStage(int cycleIndex);
+	float score() const { return points(); }
+	int singlesDone() const { return individualDone; }
+	int singlesTotal() const { return individualTotal; }
+	int doublesDone() const { return doubleDone; }
+	int doublesTotal() const { return doubleTotal; }
+
 private:
 	struct Node {
 		glm::vec2 pos;
@@ -35,6 +43,7 @@ private:
 
 	bool finished = false;
 	int cycle = 0;
+	int endCycle = 0; // el juego termina al llegar a este ciclo
 	float cycleTime = 0;
 	std::vector<Node> nodes;
 	std::vector<int> countSequence;
