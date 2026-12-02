@@ -529,3 +529,10 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Motivo:** pedido de Julián: que haya un máximo de puntos y que sea posible hacerlos todos a tiempo. Antes los puntos seguían apareciendo sin fin, así que nunca se podía «terminar». Cálculo: separados disuelven dos puntos cada ~6 s (con el traslado) y unidos uno cada ~3 s, o sea unos 20 por minuto en ambos casos; 15 por minuto deja margen.
 **Prueba (02-12):** partida de 30 s con 3 puntos y presión acelerada para que revienten solos: los tres reventaron y la partida terminó a los 4,4 s; la captura mostró «Quedan 3 de 3».
 **Commit:** `14a65e8`
+
+### 2026-12-02 · Planilla de análisis al día con el software; visuales fuera del pendiente
+**Decisión:**
+- En `Planilla_analisis_sesiones.xlsx` (Escritorio) se agregan, en la hoja **Listas**, el juego «Híbrido» (A9, debajo de «Tutorial», para no tocar el rango A5:A7 que usa Resumen) y 20 eventos nuevos (B33–B52): «Paso completado / Paso saltado» de los ejemplos y prácticas del modo ancla y de cada juego, y las cuatro «Tarea modo ancla». En **Guía** se actualiza la fila del Tutorial y se agrega la del Modo híbrido: sus etapas cuentan en Resumen como partidas de su juego, así que si una pareja juega ambos modos conviene usar códigos distintos (p. ej. P01 y P01H). Ninguna fórmula cambió (13.143, verificadas iguales); respaldo de la versión anterior en el Escritorio.
+- Las **visuales** dejan de ser un pendiente.
+- Julián jugó el **Modo testeo completo** y confirmó que el reloj no tapa nada. El próximo paso es jugar con una persona externa y hacerle las preguntas pendientes.
+**Motivo:** pedido de Julián (02-12).
