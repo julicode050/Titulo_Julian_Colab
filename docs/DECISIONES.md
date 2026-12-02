@@ -549,3 +549,4 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Motivo:** pedido de Julián, el mismo día: que el paso dependa de presionar el botón, no del tiempo.
 **Reemplaza a:** «cada práctica dura una ronda y avanza sola» (02-12, entrada anterior).
 **Prueba (02-12, ronda acortada a 4 s):** la ronda terminó a los 4 s y la pantalla quedó en «Práctica terminada» con el resultado; el paso se completó recién con el toque, a los 7,5 s.
+**Commit:** `86b4194`
