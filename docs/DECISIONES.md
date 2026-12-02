@@ -477,3 +477,4 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 - Cuenta el toque, no la permanencia: un dedo que ya estaba sobre el botón al cambiar de paso no avanza el siguiente. Los tokens no activan este botón, para evitar avances accidentales al jugar cerca.
 - Se eliminan `tutorial.demoSec` y `tutorial.practiceMaxSec` de `settings.json`.
 **Motivo:** pedido de Julián: el tiempo fijo dificultaba la lectura. Ahora cada pareja mira y practica a su ritmo, y el tiempo que se toma queda en el registro («Paso completado: …»).
+**Commit:** `0b05dfb`
