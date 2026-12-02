@@ -58,6 +58,7 @@ void Tutorial::enterStep(Step s) {
 		readyRects[1].set(cx + gap * 0.5f, y, w, h);
 	} else if (isPractice(s)) {
 		practiceRound = 0;
+		practiceDone = false;
 		startPractice();
 	} else if (s == PRACTICE_ANCLA) {
 		anchorTask = 0;
@@ -193,13 +194,12 @@ void Tutorial::update(float dt, const TokenTracker & tracker) {
 	case PRACTICE_MAREA: {
 		// Sin tiempo: avanzan al tocar "Siguiente" con un dedo (o clic, o flecha derecha).
 		if (isPractice(step)) {
-			Minigame * g = practiceGame();
-			g->update(dt, tracker);
 			// Una sola ronda: al terminar (figura armada, ronda de Resonancia o de Marea acabada)
-			// pasa sola al paso siguiente. El botón permite salir antes.
-			if (g->isFinished()) {
-				completeStep();
-				return;
+			// queda su resultado en pantalla y se espera el toque en el botón; no se repite.
+			Minigame * g = practiceGame();
+			if (!practiceDone) {
+				g->update(dt, tracker);
+				if (g->isFinished()) practiceDone = true;
 			}
 		}
 		if (step == PRACTICE_ANCLA && anchorTask < anchorTaskCount) {
@@ -320,11 +320,20 @@ void Tutorial::draw(const TokenTracker & tracker) {
 
 	// Práctica: se ve el juego real, con un rótulo abajo
 	if (isPractice(step)) {
-		practiceGame()->draw(tracker);
 		ofPushStyle();
+		if (practiceDone) {
+			// Terminada: su resultado y la invitación a seguir
+			ofSetColor(Ui::accentJoined);
+			Ui::text("Práctica terminada", cx, cm(4.0f), 1);
+			practiceGame()->drawResults();
+			drawTokens(tracker);
+		} else {
+			practiceGame()->draw(tracker);
+		}
 		ofSetColor(Ui::neutral);
-		Ui::text("Práctica · " + TutorialDemo::title(gameOf(step)) + " · no cuenta para el juego", cx,
-			nextRect.y - cm(0.8f), 0);
+		Ui::text(practiceDone ? "Cuando estén listos, toquen «" + nextLabel() + "» con un dedo"
+							  : "Práctica · " + TutorialDemo::title(gameOf(step)) + " · no cuenta para el juego",
+			cx, nextRect.y - cm(0.8f), 0);
 		for (auto & tk : tracker.getTokens()) {
 			if (tracker.isActive(tk)) continue;
 			ofSetColor(Ui::accent);
@@ -548,8 +557,8 @@ std::vector<std::string> Tutorial::instructions() const {
 		"Por cada juego: ejemplo animado en bucle, separados (izquierda, amarillo) y unidos",
 		"  (derecha, verde); luego una practica con el juego real que no cuenta (figuras de",
 		"  una figura de Ensamblaje, una ronda de Resonancia, una ronda de " + num(t.practiceMareaSec) + " s de Marea).",
-		"Los ejemplos esperan a que toquen \"Practicar\" con un dedo. Cada practica dura una ronda y",
-		"  pasa sola al terminar; \"Siguiente juego\" / \"Terminar\" permite salir antes (o un clic).",
+		"Todo avanza al tocar el boton de abajo con un dedo (o un clic): los ejemplos con \"Practicar\";",
+		"  cada practica dura una ronda, muestra su resultado y espera \"Siguiente juego\" / \"Terminar\".",
 		"",
 		"Investigador: flecha derecha salta el paso actual (queda en el registro).",
 	};

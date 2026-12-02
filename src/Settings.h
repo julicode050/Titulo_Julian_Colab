@@ -60,7 +60,7 @@ struct Settings {
 		float trailSec = 2.0f; // duración de la estela en la exploración libre
 		// Práctica tras cada ejemplo, con el juego real y una sola ronda: una figura de Ensamblaje,
 		// una ronda de Resonancia (resonancia.cycleSec) y una ronda de Marea de practiceMareaSec.
-		// Al terminar pasa sola al paso siguiente; los ejemplos esperan el toque en "Practicar".
+		// Al terminar muestra su resultado y espera el toque en el botón, igual que los ejemplos.
 		float practiceMareaSec = 20.0f;
 		// Botón "Practicar" / "Siguiente": no responde durante este tiempo al aparecer, y un toque
 		// cuenta solo si el dedo estuvo fuera del botón al menos tapGapSec (evita saltarse una pantalla).

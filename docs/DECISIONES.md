@@ -543,3 +543,9 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Reemplaza a:** «las prácticas se repiten con otra variante hasta tocar el botón» (02-12).
 **Prueba (02-12, rondas acortadas a 4 s):** la práctica de Resonancia terminó sola a los 4,2 s, el ejemplo de Marea esperó el toque y la práctica de Marea terminó sola 4 s después, cerrando el tutorial.
 **Commit:** `2010bfa`
+
+### 2026-12-02 · Tutorial: la práctica termina en una ronda pero espera el botón
+**Decisión:** cada práctica sigue durando **una sola ronda**, pero al terminar **no avanza sola**: muestra «Práctica terminada» con el resultado de la ronda (puntaje, nodos, puntos o tiempo de la figura) y espera el toque en «Siguiente juego» / «Terminar». Todo el tutorial avanza así, con el botón.
+**Motivo:** pedido de Julián, el mismo día: que el paso dependa de presionar el botón, no del tiempo.
+**Reemplaza a:** «cada práctica dura una ronda y avanza sola» (02-12, entrada anterior).
+**Prueba (02-12, ronda acortada a 4 s):** la ronda terminó a los 4 s y la pantalla quedó en «Práctica terminada» con el resultado; el paso se completó recién con el toque, a los 7,5 s.

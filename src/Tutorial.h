@@ -104,6 +104,7 @@ private:
 	float nextShownSec = 0; // desde cuándo se ve el botón (para la espera inicial)
 	bool nextRequested = false;
 	int practiceRound = 0; // variante de la práctica (una ronda por paso)
+	bool practiceDone = false; // la ronda de práctica terminó: se muestra su resultado y se espera el botón
 	std::string nextLabel() const;
 	void startPractice();
 	void drawNextButton() const;
