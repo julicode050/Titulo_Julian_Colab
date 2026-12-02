@@ -20,7 +20,8 @@ public:
 	std::vector<std::string> instructions() const override;
 
 	// Modo híbrido: juega solo la figura `cycleIndex` (con sus piezas y su opacidad de contornos).
-	void startStage(int cycleIndex);
+	// `seedOffset` cambia los cortes y posiciones (la práctica del tutorial no repite una figura del juego).
+	void startStage(int cycleIndex, int seedOffset = 0);
 	const std::vector<float> & figureTimes() const { return cycleTimes; }
 
 private:
@@ -48,6 +49,7 @@ private:
 	Phase phase = PLAYING;
 	int cycle = 0;
 	bool stageOnly = false; // modo híbrido: termina tras una figura
+	int seedOffset = 0;
 	float phaseTime = 0;
 	float cycleTime = 0;
 	bool freshCycle = false;

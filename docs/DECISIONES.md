@@ -448,3 +448,17 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Motivo:** pedido de Julián: feedback auditivo con algo ya diseñado, sin tener que buscar clips. Se eligió generarlos por código en vez de descargar una biblioteca para no depender de archivos externos y poder ajustar cada sonido editando su receta.
 **A considerar en la tesis:** el sonido refuerza ciertas acciones (unirse tiene un sonido propio y agradable), así que es parte de las condiciones del estudio. Conviene decidir si todas las sesiones lo usan.
 **Commit:** `9183e4c`
+
+### 2026-12-01 · Sonido solo durante el juego; unión y separación como golpe sordo
+**Decisión:**
+- Los clips suenan **solo mientras se juega**: no en el menú, las pantallas de resultados y cuenta regresiva, las pantallas entre etapas del Modo híbrido ni el modo diagnóstico.
+- La unión y la separación pasan de dos notas (que subían o bajaban) a un **golpe sordo y sutil** («thud»): la unión, un poco más grave y llena; la separación, más liviana y suave.
+**Motivo:** pedido de Julián. Las notas que subían al unirse y bajaban al separarse sugerían que unirse es lo bueno; un golpe neutro solo confirma la acción.
+
+### 2026-12-01 · Tutorial: ejemplos sin valoración y práctica tras cada ejemplo
+**Decisión:**
+- **Ejemplos más neutrales.** En Ensamblaje, el panel «Separados» ya no termina en «no se fija»: tras el aviso, A y B se unen sobre el lugar, la pieza se fija, y luego fijan la otra. Los textos de los tres ejemplos describen lo que pasa sin decir qué es mejor (p. ej. «Separados: dos nodos a la vez» / «Unidos: uno a la vez; también el nodo doble»). En Marea, el punto sin atender tiene el mismo rótulo neutro («sin atender: sube») en ambos paneles; antes solo aparecía en rojo en «Unidos».
+- **Práctica después de cada ejemplo**, con el juego real: una figura de Ensamblaje (3 piezas, cortes distintos a los del juego; termina al armarla), una ronda de Resonancia (20 s, nodos distintos) y 20 s de Marea (`tutorial.practiceMareaSec`). Tope de 60 s por práctica (`practiceMaxSec`); la flecha derecha la salta. Abajo se lee «Práctica · … · no cuenta para el juego».
+- Lo que ocurre en la práctica (piezas, nodos, puntos, uniones) se registra con el juego **«Tutorial»**, sin «Inicio de juego» ni «Fin de juego» propios, para no mezclarse con los juegos medidos. Cada práctica termina con «Paso completado: Práctica …».
+- El tutorial queda así: 5 pasos guiados, exploración libre, y por cada juego ejemplo + práctica (12 pasos).
+**Motivo:** pedido de Julián. El ejemplo de Ensamblaje tenía una carga valorativa (sugería que unirse es mejor), lo que podía influir en la conducta que se estudia. Practicar después de ver cada ejemplo ayuda a entender las reglas antes de las rondas medidas.

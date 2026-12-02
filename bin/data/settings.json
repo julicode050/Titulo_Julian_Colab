@@ -168,6 +168,8 @@
     },
     "tutorial": {
         "demoSec": 14.0,
+        "practiceMareaSec": 20.0,
+        "practiceMaxSec": 60.0,
         "holdSec": 1.0,
         "readyGapCm": 6.0,
         "readySec": 1.5,

@@ -108,25 +108,54 @@ namespace {
 		poly(tri2, slot2, slot2, false);
 
 		if (!joined) {
-			// Cada uno recoge una pieza y la lleva a su lugar, pero sin unirse no se fija.
-			std::vector<Key> a = { { 0, { -9, 4 } }, { 1.2f, start1 }, { 3.2f, slot1 } };
-			std::vector<Key> b = { { 0, { 9, -4 } }, { 1.2f, start2 }, { 3.2f, slot2 } };
+			// Cada uno recoge una pieza y la lleva a su lugar. Separados no se fija; entonces se
+			// unen ahí mismo y se fija, y después, todavía unidos, fijan la otra.
+			const float tPick = 1.2f, tSlot = 3.2f, tWait = 4.4f, tJoin = 5.2f, tFix1 = 5.8f, tFix2 = 7.2f;
+			std::vector<Key> a = { { 0, { -9, 4 } }, { tPick, start1 }, { tSlot, slot1 } };
+			std::vector<Key> b = { { 0, { 9, -4 } }, { tPick, start2 }, { tSlot, slot2 }, { tWait, slot2 }, { tJoin, slot1 + glm::vec2(1.9f, 0) } };
+			// Ya unidos, el par se desplaza del lugar 1 al lugar 2 (A sigue siendo quien lleva la pieza 1).
+			std::vector<Key> pairPath = { { tFix1, slot1 + glm::vec2(0.95f, 0) }, { tFix2, slot2 + glm::vec2(-0.95f, 0) } };
 			glm::vec2 pa = along(a, t), pb = along(b, t);
-			glm::vec2 p1 = t < 1.2f ? start1 : pa, p2 = t < 1.2f ? start2 : pb;
-			bool waiting = t > 3.2f;
+			bool joinedNow = t >= tJoin;
+			glm::vec2 pc = joinedNow ? along(pairPath, t) : (pa + pb) * 0.5f;
+			if (joinedNow) {
+				pa = pc - glm::vec2(0.95f, 0);
+				pb = pc + glm::vec2(0.95f, 0);
+			}
+			glm::vec2 p1 = t < tPick ? start1 : t < tFix1 ? pa : slot1;
+			glm::vec2 p2 = t < tPick ? start2 : t < tFix2 ? pb : slot2;
+			bool waiting = t > tSlot && t < tWait;
 			float pulse = 0.5f + 0.5f * sin(t * 8.0f);
+			auto pieceColor = [&](float fixedAt) {
+				if (t >= fixedAt) {
+					float f = ofClamp((t - fixedAt) / 0.6f, 0, 1);
+					return Ui::accentJoined.getLerped(ofColor::white, (1 - f) * 0.7f);
+				}
+				if (t < tPick) return Ui::neutral;
+				return waiting ? Ui::accent.getLerped(kRed, 0.4f * pulse) : Ui::accent;
+			};
 			ofFill();
-			P.color(waiting ? Ui::accent.getLerped(kRed, 0.4f * pulse) : (t < 1.2f ? Ui::neutral : Ui::accent), 220);
+			P.color(pieceColor(tFix1), 225);
 			poly(tri1, slot1, p1, true);
+			P.color(pieceColor(tFix2), 225);
 			poly(tri2, slot2, p2, true);
-			token(P, pa, "A");
-			token(P, pb, "B");
+			if (joinedNow) {
+				pairTokens(P, pc);
+			} else {
+				token(P, pa, "A");
+				token(P, pb, "B");
+			}
+			glm::vec2 q = P.at({ 0, 4.2f });
 			if (waiting) {
 				P.color(kRed, 200 + 55 * pulse);
-				glm::vec2 q = P.at({ 0, 4.2f });
-				Ui::text("no se fija", q.x, q.y, 0);
+				Ui::text("separados, no se fija", q.x, q.y, 0);
+			} else if (t >= tWait && t < tFix2 + 1.0f) {
+				P.color(Ui::accentJoined);
+				Ui::text("se unen sobre su lugar: se fija", q.x, q.y, 0);
 			}
-			caption(P, r, "Cada uno lleva una pieza", "pero separados, las piezas no se fijan", Ui::accent);
+			popup(P, slot1, "¡fijada!", t, tFix1, kGreen);
+			popup(P, slot2, "¡fijada!", t, tFix2, kGreen);
+			caption(P, r, "Separados: cada uno lleva una pieza", "para fijarla, se unen sobre su lugar", Ui::accent);
 		} else {
 			// Unidos llevan una pieza a la vez, y al llegar a su lugar se fija.
 			std::vector<Key> k = { { 0, { -7, 4 } }, { 1.2f, start1 }, { 2.8f, slot1 }, { 4.4f, start2 }, { 6.0f, slot2 } };
@@ -157,7 +186,7 @@ namespace {
 			pairTokens(P, pp);
 			popup(P, slot1, "¡fijada!", t, 2.8f, kGreen);
 			popup(P, slot2, "¡fijada!", t, 6.0f, kGreen);
-			caption(P, r, "Unidos, la pieza se fija", "al llegar a su lugar de la figura", Ui::accentJoined);
+			caption(P, r, "Unidos: llevan una pieza a la vez", "y se fija al llegar a su lugar", Ui::accentJoined);
 		}
 	}
 
@@ -195,8 +224,8 @@ namespace {
 			float done = 0.8f + s.fillSec;
 			popup(P, n1, "+" + num(s.individualValue), t, done, kGreen);
 			popup(P, n2, "+" + num(s.individualValue), t, done, kGreen);
-			caption(P, r, "Cada uno llena un nodo en " + num(s.fillSec) + " s",
-				"los dos a la vez; el nodo doble queda vacío", Ui::accent);
+			caption(P, r, "Separados: cada uno llena un nodo en " + num(s.fillSec) + " s",
+				"dos nodos a la vez; el nodo doble necesita unirse", Ui::accent);
 		} else {
 			float t1 = 0.8f + s.joinedFillSec; // nodo 1 lleno
 			float t2 = t1 + 0.8f + s.doubleFillSec; // nodo doble lleno
@@ -210,7 +239,7 @@ namespace {
 			popup(P, dbl, "+" + num(s.doubleValue), t, t2, kGreen);
 			popup(P, n2, "+" + num(s.individualValue), t, t3, kGreen);
 			caption(P, r, "Unidos: un nodo en " + num(s.joinedFillSec) + " s",
-				"y solo unidos activan el nodo doble (+" + num(s.doubleValue) + ")", Ui::accentJoined);
+				"uno a la vez; también el nodo doble (+" + num(s.doubleValue) + ")", Ui::accentJoined);
 		}
 	}
 
@@ -254,6 +283,13 @@ namespace {
 		P.color(c);
 		Ui::ring(q, r, pressure, joinedOn ? 10 : 6);
 	}
+	// Rótulo neutro junto al punto que nadie atiende (igual en ambos paneles).
+	void risingLabel(const Panel & P, glm::vec2 q3, float t) {
+		if (t < 1.0f) return;
+		P.color(Ui::neutral);
+		glm::vec2 q = P.at(q3 + glm::vec2(6.5f, 0.4f));
+		Ui::text("sin atender: sube", q.x, q.y, 0);
+	}
 	void drawMarea(const Panel & P, const ofRectangle & r, bool joined, float t) {
 		auto & s = settings().marea;
 		glm::vec2 q1(-6, -2), q2(6, -2), q3(0, 2.2f);
@@ -269,8 +305,9 @@ namespace {
 			token(P, along(b, t), "B");
 			popup(P, q1, "+" + num(s.dissolveScore), t, g1, kGreen);
 			popup(P, q2, "+" + num(s.dissolveScore), t, g1, kGreen);
-			caption(P, r, "Cada uno disuelve un punto en ~" + num(std::round(g1 - 0.8f)) + " s",
-				"los dos a la vez", Ui::accent);
+			risingLabel(P, q3, t);
+			caption(P, r, "Separados: cada uno disuelve un punto en ~" + num(std::round(g1 - 0.8f)) + " s",
+				"dos puntos a la vez", Ui::accent);
 		} else {
 			float g1 = dissolveAt(p0, 0.8f, s.highReliefPerSec);
 			float from2 = g1 + 0.8f;
@@ -282,20 +319,15 @@ namespace {
 			pairTokens(P, along(k, t));
 			popup(P, q1, "+" + num(s.dissolveScore), t, g1, kGreen);
 			popup(P, q2, "+" + num(s.dissolveScore), t, g2, kGreen);
-			if (t > from2) {
-				float pulse = 0.5f + 0.5f * sin(t * 8.0f);
-				P.color(kRed, 180 + 75 * pulse);
-				glm::vec2 q = P.at(q3 + glm::vec2(6.5f, 0.4f));
-				Ui::text("¡sigue subiendo!", q.x, q.y, 0);
-			}
-			caption(P, r, "Unidos: ~" + num(std::round(g1 - 0.8f)) + " s por punto",
-				"pero de a uno: los demás siguen subiendo", Ui::accentJoined);
+			risingLabel(P, q3, t);
+			caption(P, r, "Unidos: un punto en ~" + num(std::round(g1 - 0.8f)) + " s",
+				"uno a la vez", Ui::accentJoined);
 		}
 	}
 
 	// Duración de una vuelta de cada animación (s)
 	float loopSec(Game g, bool joined) {
-		if (g == ENSAMBLAJE) return joined ? 8.0f : 7.0f;
+		if (g == ENSAMBLAJE) return joined ? 8.0f : 9.2f;
 		if (g == RESONANCIA) {
 			auto & s = settings().resonancia;
 			return joined ? 0.8f + s.joinedFillSec + 0.8f + s.doubleFillSec + 0.8f + s.joinedFillSec + 1.6f : 0.8f + s.fillSec + 2.0f;

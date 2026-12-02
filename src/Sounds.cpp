@@ -34,7 +34,7 @@ void Sounds::exit() {
 
 void Sounds::play(const std::string & name) {
 	auto & s = settings().sonido;
-	if (!s.enabled || muted) return;
+	if (!s.enabled || muted || !active) return;
 	auto it = players.find(name);
 	if (it == players.end()) return;
 	float now = ofGetElapsedTimef();

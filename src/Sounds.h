@@ -14,6 +14,9 @@ public:
 	void setup();
 	void exit();
 	void toggleMute() { muted = !muted; }
+	// Solo suena mientras se juega: no en el menú, los resultados, las pantallas entre etapas
+	// ni el diagnóstico. ofApp lo actualiza cada frame.
+	void setActive(bool a) { active = a; }
 	bool isMuted() const { return muted; }
 
 private:
@@ -24,4 +27,5 @@ private:
 	std::map<std::string, ofSoundPlayer> players;
 	std::map<std::string, float> lastPlayed; // para no repetir el mismo clip demasiado seguido
 	bool muted = false;
+	bool active = false;
 };

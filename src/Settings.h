@@ -59,6 +59,10 @@ struct Settings {
 		float readyGapCm = 6.0f; // separación entre los dos botones "Listo"
 		float trailSec = 2.0f; // duración de la estela en la exploración libre
 		float demoSec = 14.0f; // duración de cada ejemplo animado (separados vs. unidos) al final
+		// Práctica tras cada ejemplo: una figura de Ensamblaje (termina al armarla), una ronda de
+		// Resonancia (resonancia.cycleSec) y una ronda de Marea de practiceMareaSec.
+		float practiceMareaSec = 20.0f;
+		float practiceMaxSec = 60.0f; // tope de cualquier práctica (p. ej. si no terminan la figura)
 	} tutorial;
 
 	// --- Modo híbrido: un solo juego por etapas que mezcla las tres mecánicas ---

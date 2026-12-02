@@ -105,6 +105,9 @@ void ofApp::update() {
 	tracker.setGate(anchors.enabled(), anchors.activeLabels(), anchors.releaseTimes());
 	tracker.update(playPts);
 
+	// El sonido solo acompaña al juego en curso (no al menú, los resultados ni las pantallas intermedias).
+	sounds.setActive(!diagnostic.active && state == APP_PLAYING && currentGame >= 0 && !games[currentGame]->isInterlude());
+
 	// Modo diagnóstico: sin reglas de juego; el juego en curso queda en pausa.
 	if (diagnostic.active) {
 		diagnostic.update(playPts);

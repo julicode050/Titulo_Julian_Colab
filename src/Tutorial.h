@@ -1,13 +1,17 @@
 #pragma once
+#include "Ensamblaje.h"
+#include "Marea.h"
 #include "Minigame.h"
+#include "Resonancia.h"
 #include <deque>
 #include <map>
 
 // Tutorial "Conoce tu token": primer paso del modo testeo, antes de los tres juegos.
 // Pasos guiados que avanzan solos cuando la pareja cumple cada uno (poner los tokens, moverlos,
 // unirse, moverse unidos, separarse) y después una exploración libre. La exploración termina
-// cuando cada persona deja su token sobre un botón "Listo" al mismo tiempo. Al final, tres
-// ejemplos animados (uno por juego) comparan lado a lado qué pasa separados y unidos.
+// cuando cada persona deja su token sobre un botón "Listo" al mismo tiempo. Al final, por cada
+// juego, un ejemplo animado (separados y unidos, lado a lado) y una práctica corta con el juego
+// real. Lo que pasa en la práctica se registra como parte del «Tutorial».
 // Se registra en el CSV como el juego "Tutorial" (inicio, cada paso, fin).
 class Tutorial : public Minigame {
 public:
@@ -24,10 +28,14 @@ public:
 	void skipStep();
 
 private:
-	enum Step { PLACE, MOVE, JOIN, MOVE_JOINED, SEPARATE, EXPLORE, DEMO_ENSAMBLAJE, DEMO_RESONANCIA, DEMO_MAREA, DONE };
+	enum Step { PLACE, MOVE, JOIN, MOVE_JOINED, SEPARATE, EXPLORE,
+		DEMO_ENSAMBLAJE, PRACTICE_ENSAMBLAJE, DEMO_RESONANCIA, PRACTICE_RESONANCIA, DEMO_MAREA, PRACTICE_MAREA, DONE };
 	static constexpr int guidedSteps = 5; // pasos antes de la exploración libre
-	static constexpr int demoSteps = 3; // ejemplos animados al final
-	static bool isDemo(Step s) { return s >= DEMO_ENSAMBLAJE && s <= DEMO_MAREA; }
+	static constexpr int demoSteps = 3; // ejemplos animados (cada uno seguido de su práctica)
+	static bool isDemo(Step s) { return s == DEMO_ENSAMBLAJE || s == DEMO_RESONANCIA || s == DEMO_MAREA; }
+	static bool isPractice(Step s) { return s == PRACTICE_ENSAMBLAJE || s == PRACTICE_RESONANCIA || s == PRACTICE_MAREA; }
+	static int gameOf(Step s) { return (s - DEMO_ENSAMBLAJE) / 2; } // 0 Ensamblaje, 1 Resonancia, 2 Marea
+	Minigame * practiceGame();
 
 	struct Target {
 		glm::vec2 pos;
@@ -62,4 +70,9 @@ private:
 	ofRectangle readyRects[2];
 	bool readyCovered[2] = { false, false };
 	float readyHold = 0;
+
+	// Juegos reales para las prácticas
+	Ensamblaje ensamblaje;
+	Resonancia resonancia;
+	Marea marea;
 };

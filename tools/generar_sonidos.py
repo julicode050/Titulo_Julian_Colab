@@ -82,6 +82,18 @@ def sweep(f0, f1, dur, amp=0.45, shape="sine", decay=0.0, attack=0.01):
     return out
 
 
+def thud(freq, dur=0.2, decay=22.0, amp=0.8):
+    """Golpe sordo: seno grave cuya frecuencia cae un poco, con caída rápida (como apoyar algo)."""
+    n = int(dur * RATE)
+    out, phase = [], 0.0
+    for i in range(n):
+        t = i / RATE
+        f = freq * (1.0 + 0.6 * math.exp(-40 * t))
+        phase += 2 * math.pi * f / RATE
+        out.append(amp * math.sin(phase) * math.exp(-decay * t) * min(1.0, t / 0.003))
+    return out
+
+
 def noise(dur, amp=0.3, decay=20.0, lowpass=0.15, seed=1):
     """Ruido filtrado (golpe, estallido)."""
     rnd = random.Random(seed)
@@ -111,8 +123,10 @@ def save(name, samples, gain=1.0):
 # La ganancia de cada sonido (segundo argumento de save) fija su volumen relativo.
 SOUNDS = {
     # Tokens
-    "union": (lambda: mix(bell(note("E5"), 0.35, decay=9), at(0.07, bell(note("B5"), 0.45, decay=8))), 0.8),
-    "separacion": (lambda: mix(bell(note("B5"), 0.3, decay=11), at(0.07, bell(note("E5"), 0.35, decay=11))), 0.45),
+    # Unión y separación: golpes sordos y neutrales ("thud"), sin valoración. La unión es un poco
+    # más grave y llena; la separación, más liviana.
+    "union": (lambda: mix(thud(75, 0.22), noise(0.06, amp=0.25, decay=55, lowpass=0.05, seed=3)), 0.45),
+    "separacion": (lambda: mix(thud(110, 0.15, decay=30), noise(0.04, amp=0.2, decay=70, lowpass=0.06, seed=4)), 0.3),
     # Ensamblaje
     "pieza_recogida": (lambda: pluck(note("A5")), 0.45),
     "pieza_fijada": (lambda: mix(noise(0.05, decay=60, lowpass=0.5), at(0.01, bell(note("G5"), 0.5, decay=7)),

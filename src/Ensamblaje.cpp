@@ -41,6 +41,7 @@ static glm::vec2 rayHit(const std::vector<glm::vec2> & poly, float a) {
 
 void Ensamblaje::start() {
 	stageOnly = false;
+	seedOffset = 0;
 	cycle = 0;
 	cycleTimes.clear();
 	spentUnion.clear();
@@ -49,9 +50,10 @@ void Ensamblaje::start() {
 	startCycle();
 }
 
-void Ensamblaje::startStage(int cycleIndex) {
+void Ensamblaje::startStage(int cycleIndex, int offset) {
 	int n = std::max(1, (int)settings().ensamblaje.fragmentsPerCycle.size());
 	stageOnly = true;
+	seedOffset = offset;
 	cycle = ((cycleIndex % n) + n) % n;
 	cycleTimes.clear();
 	spentUnion.clear();
@@ -65,7 +67,7 @@ void Ensamblaje::startCycle() {
 	int n = s.fragmentsPerCycle[cycle];
 	float R = cm(s.figureRadiusCm);
 	// Generador propio de cada ciclo: con semilla fija, el ciclo N es igual en todas las sesiones.
-	std::mt19937 rng(s.seed >= 0 ? (unsigned)(s.seed + cycle) : std::random_device{}());
+	std::mt19937 rng(s.seed >= 0 ? (unsigned)(s.seed + cycle + seedOffset) : std::random_device{}());
 	auto rnd = [&](float a, float b) { return std::uniform_real_distribution<float>(a, b)(rng); };
 
 	figure = figureShape(cycle);

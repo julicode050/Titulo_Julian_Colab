@@ -21,6 +21,7 @@ public:
 	void update(float dt, const TokenTracker & tracker) override;
 	void draw(const TokenTracker & tracker) override;
 	bool isFinished() const override { return finished; }
+	bool isInterlude() const override { return inTransition; }
 	void drawResults() override;
 	std::vector<std::string> instructions() const override;
 

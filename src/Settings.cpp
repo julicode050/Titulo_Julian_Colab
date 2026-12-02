@@ -77,6 +77,8 @@ void Settings::load(const std::string & path) {
 		read(t, "readyGapCm", tutorial.readyGapCm);
 		read(t, "trailSec", tutorial.trailSec);
 		read(t, "demoSec", tutorial.demoSec);
+		read(t, "practiceMareaSec", tutorial.practiceMareaSec);
+		read(t, "practiceMaxSec", tutorial.practiceMaxSec);
 	}
 	if (j.contains("ensamblaje")) {
 		auto & e = j["ensamblaje"];
@@ -216,6 +218,8 @@ void Settings::save(const std::string & path) const {
 		{ "readyGapCm", tutorial.readyGapCm },
 		{ "trailSec", tutorial.trailSec },
 		{ "demoSec", tutorial.demoSec },
+		{ "practiceMareaSec", tutorial.practiceMareaSec },
+		{ "practiceMaxSec", tutorial.practiceMaxSec },
 	};
 	j["registro"] = {
 		{ "separator", registro.separator },

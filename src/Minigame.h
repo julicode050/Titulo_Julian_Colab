@@ -20,6 +20,9 @@ public:
 	// Instrucciones y condición de victoria (panel "I"). Si cambian las reglas del juego,
 	// actualizar este texto también.
 	virtual std::vector<std::string> instructions() const = 0;
+	// true mientras el juego muestra una pantalla intermedia (p. ej. entre etapas del modo híbrido):
+	// ahí no suenan los clips de feedback.
+	virtual bool isInterlude() const { return false; }
 
 	// Dibuja cada token (o grupo unido) con un marcador simple.
 	static void drawTokens(const TokenTracker & tracker) {
@@ -51,6 +54,10 @@ public:
 		}
 		ofPopStyle();
 	}
+
+	// Práctica dentro de otro juego (el tutorial): los eventos se registran con el nombre del juego
+	// anfitrión y sin inicio ni fin propios, para no mezclarse con los juegos medidos. "" = normal.
+	void setEventHost(const std::string & host) { eventHost = host; }
 
 	// Modo híbrido: el puntaje en pantalla suma este valor (lo ganado en etapas anteriores).
 	void setScoreOffset(float v) { scoreOffset = v; }
@@ -96,6 +103,11 @@ protected:
 	}
 
 	void event(const std::string & name, const std::string & detail = "", const std::string & token = "No aplica") {
+		if (!eventHost.empty()) {
+			if (name == "game_start" || name == "game_end" || name == "phase_start") return;
+			Events::notifyGame(eventHost, name, detail, token);
+			return;
+		}
 		Events::notifyGame(id(), name, detail, token);
 	}
 	static float cm(float v) { return settings().cm(v); }
@@ -115,5 +127,6 @@ private:
 	std::vector<Popup> popups;
 	float shownScore = 0, flashAt = -10;
 	float scoreOffset = 0;
+	std::string eventHost;
 	ofColor flashColor = ofColor(255);
 };
