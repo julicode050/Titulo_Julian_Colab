@@ -484,3 +484,4 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 - **no responde durante 1 s** al aparecer (`tutorial.nextCooldownSec`) y se ve atenuado mientras tanto;
 - cuenta un toque solo si el dedo estuvo **fuera del botón al menos 0,3 s** antes (`tutorial.tapGapSec`).
 **Motivo:** Julián vio en la mesa que, al tocar «Practicar», a veces se saltaba la práctica entera. Todos los botones están en el mismo lugar, y un contacto de dedo que parpadea (se pierde un frame y vuelve) contaba como un toque nuevo sobre el botón siguiente. La regla anterior solo exigía que el dedo no estuviera encima en el instante del cambio.
+**Commit:** `c13d752`
