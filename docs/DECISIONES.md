@@ -501,3 +501,4 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 - El tutorial queda en 14 pasos.
 **Motivo:** pedido de Julián. El primer paso del tutorial solo pedía tocar el ancla; no se explicaba qué pasa al soltarla ni que unirse exige las dos anclas.
 **Prueba (02-12, toques TUIO simulados, con el modo ancla apagado al inicio):** el tutorial encendió el modo ancla, y se registraron en orden «Ancla tocada» A y B, «Tocar ambas anclas», «Ancla soltada» B, «Soltar un ancla», «Ancla tocada» B y «Volver a tocarla». La tarea 4 (unirse) no se simuló, porque requiere la geometría exacta del encaje; queda por probar en la mesa.
+**Commit:** `4a2c41b`
