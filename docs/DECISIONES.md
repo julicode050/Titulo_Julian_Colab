@@ -506,16 +506,20 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 ### 2026-12-02 · Modo híbrido: resumen final de los tres juegos, sin cuenta regresiva
 **Decisión:** al terminar el Modo híbrido aparece «Resumen del modo híbrido»: el puntaje total (Resonancia + Marea) y una columna por juego. Ensamblaje muestra las figuras armadas, el tiempo de cada una y el total. Resonancia muestra sus puntos, los nodos simples y los dobles. Marea muestra sus puntos, los disueltos (unidos o con un token) y los reventados. **No hay cuenta regresiva:** el resumen queda en pantalla hasta elegir «Volver al menú» (token 1,5 s encima o clic). El Modo testeo mantiene su cuenta regresiva y el botón «Volver ahora».
 **Motivo:** pedido de Julián: al final del híbrido se necesita ver lo que hizo la pareja en cada juego, sin que la pantalla se cierre sola.
+**Commit:** `185b72c`
 
 ### 2026-12-02 · Oclusión: el progreso se repite en un anillo exterior
 **Decisión:** mientras un token está sobre un nodo de Resonancia, su progreso de llenado se repite en un **anillo exterior**, 2,6 cm por fuera del borde del nodo (`visual.outerRingGapCm`; grosor `outerRingWidthCm` = 0,35 cm). En Marea pasa lo mismo con la presión de un punto mientras un token lo atiende. El indicador interior se mantiene.
 **Motivo:** Julián vio que los tokens (y la mano) tapaban el indicador de progreso de Resonancia y Marea. Es el pendiente de oclusión abierto desde el 10-11, para estos dos juegos. Ensamblaje no cambia: la pieza va bajo el token, pero el lugar de destino queda visible.
+**Commit:** `185b72c`
 
 ### 2026-12-02 · Marea: más puntos por ronda
 **Decisión:** cada partida o ronda de Marea empieza con **2 puntos a la vez** (`marea.startPoints`), y los siguientes aparecen cada **1,5 a 3 s** (antes 3 a 6 s; `spawnMinSec` / `spawnMaxSec`). Se mantienen el máximo de 5 y el punto nuevo a los 0,5 s de disolver uno. Cada ronda del Modo híbrido usa su propia semilla desde el primer punto.
 **Motivo:** pedido de Julián: en las rondas de Marea aparecían pocos puntos. Con 20 s por ronda, antes llegaban unos 4; ahora 8 o más.
+**Commit:** `185b72c`
 
 ### 2026-12-02 · Opciones de arranque: secuencia y capturas
 **Decisión:** dos opciones más al lanzar la app: `--secuencia testeo|hibrido` (inicia el Modo testeo o el híbrido) y `--capturar-cada X` (la app guarda una captura de su pantalla cada X segundos en `bin/data/capturas/`, excluida de Git).
 **Motivo:** para que Claude pueda revisar las pantallas sin permiso de grabación del sistema.
 **Prueba (02-12, toques TUIO simulados, el par encajado calculado con la geometría del encaje, error 0,13 mm²):** el par se reconoció como unido sobre el nodo doble de Resonancia y la captura mostró el anillo exterior completo por fuera de los tokens. El resumen del híbrido siguió en pantalla 16 s después del final, con «Volver al menú». Marea empezó con 2 puntos. El anillo exterior de Marea no se vio en captura (sus puntos aparecen al azar).
+**Commit:** `185b72c`
