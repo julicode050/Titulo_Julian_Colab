@@ -58,6 +58,7 @@ struct Settings {
 		float readySec = 1.5f; // los dos tokens sobre "Listo" a la vez para terminar
 		float readyGapCm = 6.0f; // separación entre los dos botones "Listo"
 		float trailSec = 2.0f; // duración de la estela en la exploración libre
+		float demoSec = 14.0f; // duración de cada ejemplo animado (separados vs. unidos) al final
 	} tutorial;
 
 	// --- Modo híbrido: un solo juego por etapas que mezcla las tres mecánicas ---
@@ -136,6 +137,8 @@ struct Settings {
 		int maxActivePoints = 3;
 		float spawnMinSec = 3.0f;
 		float spawnMaxSec = 6.0f;
+		// Al disolver un punto, el siguiente aparece a lo más en este tiempo (−1 = sin adelantar).
+		float spawnAfterDissolveSec = 0.5f;
 		float startPressure = 0.4f;
 		float risePerSec = 0.03f; // sin atender: de 0,4 a 1 en 20 s
 		float lowReliefPerSec = 0.11f; // con 1 token (neto -0,08/s: disuelve en ~5 s)

@@ -409,3 +409,21 @@ El tutorial ahora sí tiene botón propio. Los botones mantienen su tamaño (11 
 **Decisión:** la pantalla entre etapas dura **2,5 s** (`hibrido.transitionSec`; antes 4 s).
 **Motivo:** pedido de Julián.
 **Commit:** `08fbc65`
+
+### 2026-12-01 · Marea: al disolver un punto aparece otro enseguida
+**Decisión:** cuando la pareja disuelve un punto, el siguiente aparece a lo más 0,5 s después (`marea.spawnAfterDissolveSec`; −1 lo desactiva), en vez de esperar los 3–6 s habituales. Se mantiene el máximo de 3 puntos a la vez.
+**Motivo:** pedido de Julián: que vayan apareciendo más puntos al resolver uno. Así el ritmo lo marca la pareja: cuanto más rápido disuelven, más puntos reciben. También aplica a las rondas de Marea del Modo híbrido.
+
+### 2026-12-01 · Botón «Volver ahora» al final del Modo testeo y del Modo híbrido
+**Decisión:** en la pantalla final de una secuencia, bajo «Volviendo al menú en N s», hay un botón pequeño «Volver ahora» (6 × 2 cm) que se elige con un token 1,5 s encima o con un clic. Solo aparece al final, no entre juegos.
+**Motivo:** pedido de Julián, para no esperar la cuenta regresiva.
+
+### 2026-12-01 · Tutorial: ejemplos animados de cada juego, separados frente a unidos
+**Decisión:** después de la exploración libre, el tutorial muestra tres ejemplos animados (Ensamblaje, Resonancia y Marea), de 14 s cada uno (`tutorial.demoSec`). Cada ejemplo tiene dos paneles lado a lado en bucle:
+- **Separados** (izquierda, amarillo) y **Unidos** (derecha, verde), con fichas A y B dibujadas, el «+N» de cada acción y dos líneas de texto que resumen la diferencia.
+- **Ensamblaje:** separados llevan una pieza cada uno, pero no se fija («no se fija»); unidos la fijan en su lugar.
+- **Resonancia:** separados llenan dos nodos a la vez en 3,5 s; unidos llenan uno en 1,5 s y activan el nodo doble.
+- **Marea:** separados disuelven dos puntos a la vez en ~5 s; unidos, uno en ~2 s, mientras el tercero «sigue subiendo».
+- Los tiempos de las animaciones se calculan con los valores de `settings.json`, así que siempre coinciden con el juego.
+- Avanzan solos; el investigador puede saltarlos con la flecha derecha. Se registran como «Paso completado: Ejemplo …».
+**Motivo:** pedido de Julián: que antes de jugar se vea cómo es cada juego y qué cambia al hacerlo juntos o separados, de forma clara y visual. Las animaciones no leen los tokens reales, para que todas las parejas vean lo mismo.

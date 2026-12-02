@@ -77,6 +77,8 @@ void ofApp::layoutButtons() {
 	menuGroups.push_back({ "Sesión completa", ofRectangle(tx - pad, ty - header - pad, w + 2 * pad, 2 * h + gap + header + 2 * pad) });
 
 	resultButtons = { { ofRectangle(ofGetWidth() * 0.5f - w * 0.5f, ofGetHeight() * 0.75f, w, h * 0.7f), "Volver al menú" } };
+	float bw = settings().cm(6.0f), bh = settings().cm(2.0f);
+	backNowButton = { { ofRectangle(ofGetWidth() * 0.5f - bw * 0.5f, ofGetHeight() * 0.8f + settings().cm(1.6f), bw, bh), "Volver ahora" } };
 }
 
 //--------------------------------------------------------------
@@ -123,12 +125,15 @@ void ofApp::update() {
 			resultsTime = 0;
 			for (auto & b : resultButtons)
 				b.dwell = 0;
+			for (auto & b : backNowButton)
+				b.dwell = 0;
 		}
 	} else if (state == APP_RESULTS) {
 		resultsTime += dt;
 		if (testMode) {
 			// Modo testeo: tras unos segundos de resultados, sigue el próximo juego (o vuelve al menú)
-			if (resultsTime >= settings().testResultsSec) {
+			bool backNow = lastTestStep() && updateDwell(backNowButton, dt) >= 0;
+			if (backNow || resultsTime >= settings().testResultsSec) {
 				testStep++;
 				if (!startTestStep()) {
 					testMode = false;
@@ -254,6 +259,23 @@ void ofApp::draw() {
 			Ui::text(next.empty() ? "Fin del " + testName + ". Volviendo al menú en " + ofToString(left) + " s"
 								  : "Siguiente: " + next + " en " + ofToString(left) + " s",
 				ofGetWidth() * 0.5f, ofGetHeight() * 0.8f, 1);
+			if (next.empty()) {
+				// Botón pequeño para no esperar la cuenta regresiva (token 1,5 s encima, o clic)
+				auto & b = backNowButton[0];
+				ofPushStyle();
+				ofNoFill();
+				ofSetLineWidth(2);
+				ofSetColor(b.dwell > 0 ? Ui::accent : Ui::neutral);
+				ofDrawRectRounded(b.rect, 10);
+				ofSetColor(255);
+				Ui::text(b.label, b.rect.getCenter().x, b.rect.getCenter().y, 0);
+				if (b.dwell > 0) {
+					ofSetColor(Ui::accent);
+					Ui::ring(glm::vec2(b.rect.getRight() + settings().cm(0.9f), b.rect.getCenter().y), settings().cm(0.45f),
+						b.dwell / settings().menuDwellSec, 4);
+				}
+				ofPopStyle();
+			}
 		} else {
 			drawButtons(resultButtons);
 		}
@@ -522,8 +544,16 @@ void ofApp::mousePressed(int x, int y, int button) {
 	if (simulator.mousePressed(x, y)) return;
 
 	// Clic directo del investigador (sin permanencia)
-	auto & buttons = state == APP_MENU ? menuButtons : resultButtons;
 	if (state == APP_PLAYING) return;
+	if (state == APP_RESULTS && testMode) {
+		// En una secuencia solo hay botón al final: "Volver ahora"
+		if (lastTestStep() && backNowButton[0].rect.inside(x, y)) {
+			testMode = false;
+			goToMenu();
+		}
+		return;
+	}
+	auto & buttons = state == APP_MENU ? menuButtons : resultButtons;
 	for (int i = 0; i < (int)buttons.size(); ++i) {
 		if (!buttons[i].rect.inside(x, y)) continue;
 		if (state == APP_MENU && buttons[i].game == -1)

@@ -70,6 +70,8 @@ private:
 	std::vector<Button> menuButtons;
 	std::vector<std::pair<std::string, ofRectangle>> menuGroups; // título y marco de cada grupo del menú
 	std::vector<Button> resultButtons;
+	std::vector<Button> backNowButton; // "Volver ahora": fin del modo testeo / híbrido, sin esperar la cuenta
+	bool lastTestStep() const { return testMode && testStep + 1 >= (int)testOrder.size(); }
 	bool showDebug = true;
 	bool showInstructions = false;
 	bool testMode = false; // "Modo testeo": los juegos seguidos en orden fijo

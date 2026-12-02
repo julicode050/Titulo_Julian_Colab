@@ -110,21 +110,22 @@
         "risePerSec": 0.03,
         "seed": 4321,
         "sessionSec": 60.0,
+        "spawnAfterDissolveSec": 0.5,
         "spawnMaxSec": 6.0,
         "spawnMinSec": 3.0,
         "startPressure": 0.4
     },
     "menu": {
         "dwellSec": 1.5,
+        "hybridOrder": [
+            "tutorial",
+            "hibrido"
+        ],
         "testOrder": [
             "tutorial",
             "ensamblaje",
             "resonancia",
             "marea"
-        ],
-        "hybridOrder": [
-            "tutorial",
-            "hibrido"
         ],
         "testResultsSec": 8.0
     },
@@ -161,6 +162,7 @@
         "tokenSideCm": 2.5
     },
     "tutorial": {
+        "demoSec": 14.0,
         "holdSec": 1.0,
         "readyGapCm": 6.0,
         "readySec": 1.5,

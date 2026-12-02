@@ -1,4 +1,5 @@
 #include "Tutorial.h"
+#include "TutorialDemo.h"
 
 void Tutorial::start() {
 	finished = false;
@@ -22,6 +23,9 @@ std::string Tutorial::stepName(Step s) {
 	case MOVE_JOINED: return "Moverse unidos";
 	case SEPARATE: return "Separarse";
 	case EXPLORE: return "Exploración libre";
+	case DEMO_ENSAMBLAJE: return "Ejemplo Ensamblaje";
+	case DEMO_RESONANCIA: return "Ejemplo Resonancia";
+	case DEMO_MAREA: return "Ejemplo Marea";
 	default: return "";
 	}
 }
@@ -52,8 +56,8 @@ void Tutorial::enterStep(Step s) {
 void Tutorial::completeStep(bool skipped) {
 	durations.push_back({ stepName(step), skipped ? -1.0f : stepTime });
 	event(skipped ? "step_skipped" : "step_completed", stepName(step));
-	completedAt = ofGetElapsedTimef();
-	if (step == EXPLORE) {
+	if (step < EXPLORE) completedAt = ofGetElapsedTimef(); // sin "¡Bien!" sobre los ejemplos
+	if (step == DEMO_MAREA) {
 		finished = true;
 		event("game_end", "segundos=" + ofToString(elapsed, 1));
 		return;
@@ -127,6 +131,12 @@ void Tutorial::update(float dt, const TokenTracker & tracker) {
 		if (readyHold >= t.readySec) completeStep();
 		return;
 	}
+	case DEMO_ENSAMBLAJE:
+	case DEMO_RESONANCIA:
+	case DEMO_MAREA:
+		// Ejemplos animados: avanzan solos (o con la flecha derecha)
+		if (stepTime >= t.demoSec) completeStep();
+		return;
 	default:
 		break;
 	}
@@ -176,6 +186,9 @@ std::string Tutorial::stepText(const TokenTracker & tracker) const {
 	case MOVE_JOINED: return "Sin separarse, lleven los tokens unidos al círculo";
 	case SEPARATE: return "Ahora sepárense";
 	case EXPLORE: return "Exploren libremente: muévanse, únanse y sepárense";
+	case DEMO_ENSAMBLAJE:
+	case DEMO_RESONANCIA:
+	case DEMO_MAREA: return TutorialDemo::title(TutorialDemo::Game(step - DEMO_ENSAMBLAJE));
 	default: return "";
 	}
 }
@@ -204,7 +217,7 @@ void Tutorial::draw(const TokenTracker & tracker) {
 
 	// Encabezado: avance (puntos) y la instrucción del paso
 	ofPushStyle();
-	int total = guidedSteps + 1;
+	int total = guidedSteps + 1 + demoSteps;
 	float dotGap = cm(1.0f);
 	for (int i = 0; i < total; ++i) {
 		glm::vec2 p(cx + (i - (total - 1) * 0.5f) * dotGap, cm(1.2f));
@@ -212,7 +225,10 @@ void Tutorial::draw(const TokenTracker & tracker) {
 		ofDrawCircle(p, i == step ? cm(0.22f) : cm(0.15f));
 	}
 	ofSetColor(Ui::neutral);
-	Ui::text(step == EXPLORE ? "Exploración libre" : "Paso " + ofToString(step + 1) + " de " + ofToString(guidedSteps), cx, cm(2.1f), 0);
+	std::string counter = step == EXPLORE ? "Exploración libre"
+		: isDemo(step)                     ? "Así se juega · ejemplo " + ofToString(step - DEMO_ENSAMBLAJE + 1) + " de " + ofToString(demoSteps)
+										   : "Paso " + ofToString(step + 1) + " de " + ofToString(guidedSteps);
+	Ui::text(counter, cx, cm(2.1f), 0);
 	ofSetColor(255);
 	Ui::text(stepText(tracker), cx, cm(3.3f), 1);
 
@@ -224,6 +240,7 @@ void Tutorial::draw(const TokenTracker & tracker) {
 		if (g.isJoined()) joined = true;
 	if (step == PLACE && tokens.size() == 1) hint = "Falta un token";
 	if (step == MOVE_JOINED && !joined) hint = "Primero vuelvan a unirse";
+	if (isDemo(step)) hint = "Miren qué cambia si van separados o unidos";
 	if (step == EXPLORE) {
 		if (readyCovered[0] != readyCovered[1])
 			hint = "Esperando a la otra persona";
@@ -270,6 +287,16 @@ void Tutorial::draw(const TokenTracker & tracker) {
 		}
 	}
 
+	// Ejemplos animados: dos paneles lado a lado, separados (izquierda) y unidos (derecha)
+	if (isDemo(step)) {
+		Ui::timerBar(1.0f - stepTime / std::max(0.1f, t.demoSec), Ui::neutral);
+		float w = ofGetWidth() * 0.42f, gap = ofGetWidth() * 0.04f;
+		float top = cm(5.5f), h = cm(15.5f);
+		auto game = TutorialDemo::Game(step - DEMO_ENSAMBLAJE);
+		TutorialDemo::drawPanel(game, false, ofRectangle(cx - gap * 0.5f - w, top, w, h), stepTime);
+		TutorialDemo::drawPanel(game, true, ofRectangle(cx + gap * 0.5f, top, w, h), stepTime);
+	}
+
 	// Destello al completar un paso
 	float k = (now - completedAt) / 1.0f;
 	if (k >= 0 && k < 1) {
@@ -286,11 +313,12 @@ void Tutorial::drawResults() {
 	float y = ofGetHeight() * 0.25f;
 	ofSetColor(255);
 	Ui::text("¡Listos para jugar!", cx, y, 2);
+	y -= cm(0.6f); // hay más filas que antes (los ejemplos)
 	for (size_t i = 0; i < durations.size(); ++i) {
 		auto & [name, sec] = durations[i];
 		std::string value = sec < 0 ? "saltado" : num(std::round(sec * 10) / 10) + " s";
 		ofSetColor(Ui::neutral);
-		Ui::text(name + "   " + value, cx, y + cm(2.5f) + i * cm(1.1f), 0);
+		Ui::text(name + "   " + value, cx, y + cm(2.5f) + i * cm(1.0f), 0);
 	}
 }
 
@@ -306,7 +334,9 @@ std::vector<std::string> Tutorial::instructions() const {
 		"  4. Llevar los tokens unidos a un circulo.",
 		"  5. Separarse.",
 		"Exploracion libre: estela de cada token (amarilla sola, verde unidos).",
-		"Termina cuando cada uno deja su token sobre \"Listo\" a la vez (" + num(t.readySec) + " s).",
+		"La exploracion termina cuando cada uno deja su token sobre \"Listo\" a la vez (" + num(t.readySec) + " s).",
+		"Ejemplos animados (" + num(t.demoSec) + " s cada uno): Ensamblaje, Resonancia y Marea,",
+		"  separados (izquierda, amarillo) frente a unidos (derecha, verde).",
 		"",
 		"Investigador: flecha derecha salta el paso actual (queda en el registro).",
 	};

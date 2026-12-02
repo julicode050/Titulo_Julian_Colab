@@ -6,7 +6,8 @@
 // Tutorial "Conoce tu token": primer paso del modo testeo, antes de los tres juegos.
 // Pasos guiados que avanzan solos cuando la pareja cumple cada uno (poner los tokens, moverlos,
 // unirse, moverse unidos, separarse) y después una exploración libre. La exploración termina
-// cuando cada persona deja su token sobre un botón "Listo" al mismo tiempo.
+// cuando cada persona deja su token sobre un botón "Listo" al mismo tiempo. Al final, tres
+// ejemplos animados (uno por juego) comparan lado a lado qué pasa separados y unidos.
 // Se registra en el CSV como el juego "Tutorial" (inicio, cada paso, fin).
 class Tutorial : public Minigame {
 public:
@@ -23,8 +24,10 @@ public:
 	void skipStep();
 
 private:
-	enum Step { PLACE, MOVE, JOIN, MOVE_JOINED, SEPARATE, EXPLORE, DONE };
+	enum Step { PLACE, MOVE, JOIN, MOVE_JOINED, SEPARATE, EXPLORE, DEMO_ENSAMBLAJE, DEMO_RESONANCIA, DEMO_MAREA, DONE };
 	static constexpr int guidedSteps = 5; // pasos antes de la exploración libre
+	static constexpr int demoSteps = 3; // ejemplos animados al final
+	static bool isDemo(Step s) { return s >= DEMO_ENSAMBLAJE && s <= DEMO_MAREA; }
 
 	struct Target {
 		glm::vec2 pos;
@@ -48,7 +51,7 @@ private:
 	float stepTime = 0; // segundos en el paso actual
 	float hold = 0; // segundos seguidos cumpliendo la condición del paso
 	float elapsed = 0;
-	float completedAt = -10; // para el destello al completar un paso
+	float completedAt = -10; // para el destello "¡Bien!" al completar un paso (no en los ejemplos)
 	bool finished = false;
 	bool skipRequested = false;
 	std::vector<std::pair<std::string, float>> durations; // paso -> segundos (negativo = saltado)

@@ -76,6 +76,7 @@ void Settings::load(const std::string & path) {
 		read(t, "readySec", tutorial.readySec);
 		read(t, "readyGapCm", tutorial.readyGapCm);
 		read(t, "trailSec", tutorial.trailSec);
+		read(t, "demoSec", tutorial.demoSec);
 	}
 	if (j.contains("ensamblaje")) {
 		auto & e = j["ensamblaje"];
@@ -119,6 +120,7 @@ void Settings::load(const std::string & path) {
 		read(m, "maxActivePoints", marea.maxActivePoints);
 		read(m, "spawnMinSec", marea.spawnMinSec);
 		read(m, "spawnMaxSec", marea.spawnMaxSec);
+		read(m, "spawnAfterDissolveSec", marea.spawnAfterDissolveSec);
 		read(m, "startPressure", marea.startPressure);
 		read(m, "risePerSec", marea.risePerSec);
 		read(m, "lowReliefPerSec", marea.lowReliefPerSec);
@@ -207,6 +209,7 @@ void Settings::save(const std::string & path) const {
 		{ "readySec", tutorial.readySec },
 		{ "readyGapCm", tutorial.readyGapCm },
 		{ "trailSec", tutorial.trailSec },
+		{ "demoSec", tutorial.demoSec },
 	};
 	j["registro"] = {
 		{ "separator", registro.separator },
@@ -253,6 +256,7 @@ void Settings::save(const std::string & path) const {
 		{ "maxActivePoints", marea.maxActivePoints },
 		{ "spawnMinSec", marea.spawnMinSec },
 		{ "spawnMaxSec", marea.spawnMaxSec },
+		{ "spawnAfterDissolveSec", marea.spawnAfterDissolveSec },
 		{ "startPressure", marea.startPressure },
 		{ "risePerSec", marea.risePerSec },
 		{ "lowReliefPerSec", marea.lowReliefPerSec },

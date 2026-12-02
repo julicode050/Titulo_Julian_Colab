@@ -134,6 +134,8 @@ void Marea::update(float dt, const TokenTracker & tracker) {
 			score += pts;
 			(p.actor == "Par" ? dissolvedPair : dissolvedSolo)++;
 			popup(p.pos, pts);
+			// Disolver trae un punto nuevo enseguida: el ritmo lo marca la pareja.
+			if (s.spawnAfterDissolveSec >= 0) nextSpawn = std::min(nextSpawn, s.spawnAfterDissolveSec);
 			event("point_dissolved", "punto=" + ofToString(p.id) + " puntaje=" + ofToString(pts), p.actor);
 		} else if (p.pressure >= 1) {
 			// Reventado: resta. Así dejar puntos sin atender (por ir unidos a otro) tiene un precio.
@@ -232,6 +234,7 @@ std::vector<std::string> Marea::instructions() const {
 		"OBJETIVO: disolver los puntos de presión antes de que revienten.",
 		"",
 		"- Los puntos aparecen de a poco (máx. " + ofToString(s.maxActivePoints) + " a la vez) y su presión sube sola.",
+		s.spawnAfterDissolveSec >= 0 ? "  Al disolver uno, aparece otro enseguida." : "",
 		"- Un token encima baja la presión: lo disuelve en ~" + num(std::round(soloSec)) + " s.",
 		"- Los 2 tokens UNIDOS la bajan más rápido: ~" + num(std::round(pairSec)) + " s.",
 		"- Punto disuelto: +" + num(s.dissolveScore) + ".  Punto que revienta (~" + num(std::round(burstSec)) + " s sin atender): -" + num(s.burstPenalty) + ".",
