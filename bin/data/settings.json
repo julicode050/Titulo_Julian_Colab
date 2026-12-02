@@ -107,6 +107,7 @@
         "maxActivePoints": 5,
         "minSpawnDistanceCm": 5.0,
         "pointRadiusCm": 2.6,
+        "pointsPerMinute": 15.0,
         "risePerSec": 0.03,
         "seed": 4321,
         "sessionSec": 60.0,

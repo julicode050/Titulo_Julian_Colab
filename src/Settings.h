@@ -145,6 +145,10 @@ struct Settings {
 		float spawnMinSec = 1.5f; // desde 2026-12-02 (antes 3 a 6 s)
 		float spawnMaxSec = 3.0f;
 		int startPoints = 2; // puntos que aparecen juntos al empezar (partida o ronda del modo híbrido)
+		// Total de puntos por partida o ronda, proporcional a su duración (15 por minuto: 15 en la
+		// partida de 60 s, 5 en una ronda de 20 s). Es posible disolverlos todos a tiempo; si lo
+		// logran, la partida o ronda termina antes. 0 = sin límite.
+		float pointsPerMinute = 15.0f;
 		// Al disolver un punto, el siguiente aparece a lo más en este tiempo (−1 = sin adelantar).
 		float spawnAfterDissolveSec = 0.5f;
 		float startPressure = 0.4f;

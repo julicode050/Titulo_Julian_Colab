@@ -24,11 +24,23 @@ void Marea::begin(unsigned seed, float seconds) {
 	finished = false;
 	dissolvedSolo = dissolvedPair = burstCount = 0;
 	score = 0;
+	spawned = 0;
+	allDoneSec = 0;
+	auto & s = settings().marea;
+	totalPoints = s.pointsPerMinute > 0 ? std::max(1, (int)std::round(seconds / 60.0f * s.pointsPerMinute)) : 0;
 	resetScoreDisplay();
-	event("game_start");
+	event("game_start", "puntos=" + ofToString(totalPoints));
 	// Varios puntos de entrada, para que haya trabajo desde el comienzo.
-	for (int i = 0; i < std::min(settings().marea.startPoints, settings().marea.maxActivePoints); ++i)
+	int first = std::min(s.startPoints, s.maxActivePoints);
+	if (totalPoints > 0) first = std::min(first, totalPoints);
+	for (int i = 0; i < first; ++i)
 		spawnPoint();
+}
+
+int Marea::remaining() const {
+	if (totalPoints <= 0) return -1;
+	int alive = (int)std::count_if(points.begin(), points.end(), [](auto & p) { return p.alive; });
+	return alive + (totalPoints - spawned);
 }
 
 void Marea::spawnPoint() {
@@ -55,6 +67,7 @@ void Marea::spawnPoint() {
 	pt.pos = best;
 	pt.pressure = s.startPressure;
 	points.push_back(pt);
+	spawned++;
 	event("point_spawned", "punto=" + ofToString(pt.id));
 }
 
@@ -98,7 +111,8 @@ void Marea::update(float dt, const TokenTracker & tracker) {
 	// Aparición escalonada
 	nextSpawn -= dt;
 	int alive = (int)std::count_if(points.begin(), points.end(), [](auto & p) { return p.alive; });
-	if (nextSpawn <= 0 && alive < s.maxActivePoints) {
+	bool more = totalPoints <= 0 || spawned < totalPoints; // quedan puntos por aparecer
+	if (more && nextSpawn <= 0 && alive < s.maxActivePoints) {
 		spawnPoint();
 		nextSpawn = randomRange(s.spawnMinSec, s.spawnMaxSec);
 	}
@@ -156,7 +170,10 @@ void Marea::update(float dt, const TokenTracker & tracker) {
 	}
 	points.erase(std::remove_if(points.begin(), points.end(), [](auto & p) { return !p.alive && p.fade <= 0; }), points.end());
 
-	if (elapsed >= duration) {
+	// Termina al acabar el tiempo o, si hay un total, cuando ya se resolvieron todos los puntos.
+	// (Con todos resueltos se espera un instante, para que se vea la última animación.)
+	allDoneSec = remaining() == 0 ? allDoneSec + dt : 0;
+	if (elapsed >= duration || allDoneSec >= 0.8f) {
 		finished = true;
 		event("game_end", "disueltosSolo=" + ofToString(dissolvedSolo) + " disueltosUnidos=" + ofToString(dissolvedPair)
 				+ " reventados=" + ofToString(burstCount) + " total=" + ofToString(score));
@@ -171,6 +188,10 @@ void Marea::draw(const TokenTracker & tracker) {
 
 	Ui::timerBar(1.0f - elapsed / duration, Ui::neutral);
 	drawScore(score);
+	if (remaining() >= 0) {
+		ofSetColor(Ui::neutral);
+		Ui::text("Quedan " + ofToString(remaining()) + " de " + ofToString(totalPoints), ofGetWidth() * 0.5f, cm(3.3f), 0);
+	}
 
 	ofPushStyle();
 	for (auto & p : points) {
@@ -235,7 +256,8 @@ void Marea::drawResults() {
 	ofSetColor(255);
 	int dissolved = dissolvedSolo + dissolvedPair;
 	Ui::text("Puntaje   " + num(score), cx, y, 2);
-	Ui::text("Disueltos   " + ofToString(dissolved) + "  (+" + num(dissolved * s.dissolveScore) + ")", cx, y + cm(3), 1);
+	Ui::text("Disueltos   " + ofToString(dissolved) + (totalPoints > 0 ? " de " + ofToString(totalPoints) : "") + "  (+"
+			+ num(dissolved * s.dissolveScore) + ")", cx, y + cm(3), 1);
 	Ui::text("con 1 token   " + ofToString(dissolvedSolo) + "     unidos   " + ofToString(dissolvedPair), cx, y + cm(4.5f), 1);
 	Ui::text("Reventados   " + ofToString(burstCount) + "  (-" + num(burstCount * s.burstPenalty) + ")", cx, y + cm(6.0f), 1);
 }

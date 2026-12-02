@@ -123,6 +123,7 @@ void Settings::load(const std::string & path) {
 		read(m, "spawnMinSec", marea.spawnMinSec);
 		read(m, "spawnMaxSec", marea.spawnMaxSec);
 		read(m, "startPoints", marea.startPoints);
+		read(m, "pointsPerMinute", marea.pointsPerMinute);
 		read(m, "spawnAfterDissolveSec", marea.spawnAfterDissolveSec);
 		read(m, "startPressure", marea.startPressure);
 		read(m, "risePerSec", marea.risePerSec);
@@ -272,6 +273,7 @@ void Settings::save(const std::string & path) const {
 		{ "spawnMinSec", marea.spawnMinSec },
 		{ "spawnMaxSec", marea.spawnMaxSec },
 		{ "startPoints", marea.startPoints },
+		{ "pointsPerMinute", marea.pointsPerMinute },
 		{ "spawnAfterDissolveSec", marea.spawnAfterDissolveSec },
 		{ "startPressure", marea.startPressure },
 		{ "risePerSec", marea.risePerSec },

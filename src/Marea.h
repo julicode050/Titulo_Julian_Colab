@@ -50,6 +50,10 @@ private:
 	float duration = 60; // segundos de la partida (sessionSec, o la ronda del modo híbrido)
 	float nextSpawn = 0;
 	int nextId = 1;
+	int totalPoints = 0; // puntos de esta partida o ronda (0 = sin límite)
+	int spawned = 0;
+	float allDoneSec = 0; // segundos con todos los puntos resueltos
+	int remaining() const; // puntos que faltan resolver (en pantalla o por aparecer)
 	bool finished = false;
 	int dissolvedSolo = 0, dissolvedPair = 0, burstCount = 0;
 	float score = 0;
