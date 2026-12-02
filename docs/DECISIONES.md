@@ -491,3 +491,13 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Motivo:** Julián pidió que Claude probara el arreglo del botón «Siguiente». El Mac no permite enviar teclas desde el terminal, así que se agregaron estas opciones y los toques se simularon por TUIO (UDP 3333, el mismo camino que la pantalla táctil). También sirven para llegar rápido a un paso al probar en la mesa.
 **Prueba del arreglo del botón (02-12):** con la regla anterior (sin espera, 1 frame sin dedo) la prueba reprodujo el error: la práctica de Ensamblaje se saltó 0,2 s después de tocar «Practicar», por un parpadeo del dedo. Con la regla nueva (1 s de espera, 0,3 s sin dedo) pasaron los cuatro casos: dedo mantenido con parpadeos (no salta), toque normal (avanza), toque antes de 1 s (se ignora) y toque normal siguiente (avanza). Verificado en el CSV de la sesión; las capturas de pantalla no funcionaron (sin permiso de grabación de pantalla).
 **Commit:** `e1d2da7`
+
+### 2026-12-02 · Tutorial: paso del modo ancla antes de los juegos
+**Decisión:** después de la exploración libre y antes del ejemplo de Ensamblaje, el tutorial enseña el modo ancla en dos pasos:
+- **Ejemplo animado** con dos paneles: «ANCLA TOCADA» (una mano sobre el ancla, el token funciona y llena un nodo, «+1») y «ANCLA SUELTA» (el ancla pulsa vacía, el token se ve apagado con anillo punteado y «no cuenta», el nodo no se llena). Avanza con «Practicar».
+- **Práctica guiada** con una lista de cuatro tareas que se cumplen en orden: 1) cada uno toca su ancla y pone su token; 2) una persona suelta su ancla (su token se apaga); 3) la vuelve a tocar; 4) con las dos anclas tocadas, encajan los tokens. Las anclas se resaltan con su nombre y estado («Ancla A · tocada / suelta»). Al terminar la lista aparece el botón «Siguiente».
+- **Si el modo ancla está apagado, el tutorial lo enciende** al llegar a este paso (queda en el registro como «Modo ancla encendido»), y queda encendido.
+- Cada tarea cumplida se registra como «Tarea modo ancla: Tocar ambas anclas / Soltar un ancla / Volver a tocarla / Unirse con ambas anclas».
+- El tutorial queda en 14 pasos.
+**Motivo:** pedido de Julián. El primer paso del tutorial solo pedía tocar el ancla; no se explicaba qué pasa al soltarla ni que unirse exige las dos anclas.
+**Prueba (02-12, toques TUIO simulados, con el modo ancla apagado al inicio):** el tutorial encendió el modo ancla, y se registraron en orden «Ancla tocada» A y B, «Tocar ambas anclas», «Ancla soltada» B, «Soltar un ancla», «Ancla tocada» B y «Volver a tocarla». La tarea 4 (unirse) no se simuló, porque requiere la geometría exacta del encaje; queda por probar en la mesa.

@@ -325,8 +325,78 @@ namespace {
 		}
 	}
 
+	// ---------------- Modo ancla ----------------
+	// Un token recorre el panel y pasa sobre un nodo. Con el ancla tocada (una mano encima), el
+	// token funciona y llena el nodo; con el ancla suelta, el token se apaga y no cuenta.
+	void drawAncla(const Panel & P, const ofRectangle & r, bool released, float t) {
+		glm::vec2 anchor(-7, 3), nodePos(5.5f, -0.5f);
+		std::vector<Key> path = { { 0, { 0.5f, -3 } }, { 1.5f, nodePos }, { 3.5f, nodePos }, { 5.0f, { 0.5f, 2.5f } }, { 6.5f, { 0.5f, -3 } } };
+		glm::vec2 tp = along(path, t);
+		float ar = cm(1.8f);
+		glm::vec2 aq = P.at(anchor);
+
+		// Ancla
+		if (!released) {
+			ofFill();
+			P.color(Ui::accent, 170);
+			ofDrawCircle(aq, ar);
+			P.color(Ui::background);
+			Ui::text("A", aq.x, aq.y, 1);
+			// Mano (dedo) apoyada sobre el ancla
+			P.color(ofColor(255), 230);
+			ofDrawCircle(aq + glm::vec2(cm(0.9f), cm(0.9f)), cm(0.6f));
+		} else {
+			float pulse = 0.5f + 0.5f * sin(t * 2.4f);
+			ofFill();
+			P.color(Ui::accent, 25 + 35 * pulse);
+			ofDrawCircle(aq, ar);
+			ofNoFill();
+			ofSetLineWidth(2 + 2 * pulse);
+			P.color(Ui::accent, 120 + 100 * pulse);
+			ofDrawCircle(aq, ar * (0.92f + 0.08f * pulse));
+			ofFill();
+			P.color(Ui::accent);
+			Ui::text("A", aq.x, aq.y, 1);
+		}
+		glm::vec2 lq = P.at(anchor + glm::vec2(0, -2.8f));
+		P.color(Ui::neutral);
+		Ui::text("ancla", lq.x, lq.y, 0);
+
+		// Nodo: se llena solo si el token funciona y está encima (2 s)
+		float fill = 0;
+		if (!released)
+			for (float s = 0; s < t; s += 1.0f / 30)
+				if (glm::distance(along(path, s), nodePos) < 1.5f) fill += 1.0f / 30 / 2.0f;
+		fill = ofClamp(fill, 0, 1);
+		node(P, nodePos, fill, false, fill >= 1);
+
+		// Token
+		glm::vec2 q = P.at(tp);
+		if (!released) {
+			token(P, tp, "A");
+		} else {
+			ofFill();
+			P.color(Ui::neutral, 90);
+			ofDrawCircle(q, cm(0.5f));
+			ofSetLineWidth(2);
+			for (int k = 0; k < 12; k += 2) {
+				float a0 = k * TWO_PI / 12, a1 = (k + 1) * TWO_PI / 12;
+				ofDrawLine(q + glm::vec2(cos(a0), sin(a0)) * cm(1.2f), q + glm::vec2(cos(a1), sin(a1)) * cm(1.2f));
+			}
+			P.color(Ui::neutral);
+			Ui::text("no cuenta", q.x, q.y + cm(1.9f), 0);
+		}
+		if (!released) {
+			popup(P, nodePos, "+1", t, 3.5f, kGreen);
+			caption(P, r, "Con la mano en su ancla", "el token funciona", Ui::accent);
+		} else {
+			caption(P, r, "Si se suelta el ancla", "el token se apaga y no cuenta", Ui::neutral);
+		}
+	}
+
 	// Duración de una vuelta de cada animación (s)
 	float loopSec(Game g, bool joined) {
+		if (g == ANCLA) return 7.0f;
 		if (g == ENSAMBLAJE) return joined ? 8.0f : 9.2f;
 		if (g == RESONANCIA) {
 			auto & s = settings().resonancia;
@@ -344,12 +414,14 @@ std::string title(Game g) {
 	switch (g) {
 	case ENSAMBLAJE: return "Ensamblaje Progresivo";
 	case RESONANCIA: return "Resonancia Dividida";
+	case ANCLA: return "Modo ancla";
 	default: return "Marea de Presión";
 	}
 }
 
 void drawPanel(Game game, bool joined, const ofRectangle & r, float time) {
-	const ofColor & col = joined ? Ui::accentJoined : Ui::accent;
+	const ofColor & col = game == ANCLA ? (joined ? Ui::neutral : Ui::accent) : joined ? Ui::accentJoined : Ui::accent;
+	std::string header = game == ANCLA ? (joined ? "ANCLA SUELTA" : "ANCLA TOCADA") : joined ? "UNIDOS" : "SEPARADOS";
 	ofPushStyle();
 	// Marco y encabezado
 	ofFill();
@@ -360,7 +432,7 @@ void drawPanel(Game game, bool joined, const ofRectangle & r, float time) {
 	ofSetColor(col, 160);
 	ofDrawRectRounded(r, 18);
 	ofSetColor(col);
-	Ui::text(joined ? "UNIDOS" : "SEPARADOS", r.getCenter().x, r.y + cm(1.1f), 1);
+	Ui::text(header, r.getCenter().x, r.y + cm(1.1f), 1);
 
 	float L = std::max(1.0f, loopSec(game, joined));
 	float t = fmod(std::max(0.0f, time), L);
@@ -370,6 +442,7 @@ void drawPanel(Game game, bool joined, const ofRectangle & r, float time) {
 
 	if (game == ENSAMBLAJE) drawEnsamblaje(P, r, joined, t);
 	else if (game == RESONANCIA) drawResonancia(P, r, joined, t);
+	else if (game == ANCLA) drawAncla(P, r, joined, t);
 	else drawMarea(P, r, joined, t);
 	ofPopStyle();
 }

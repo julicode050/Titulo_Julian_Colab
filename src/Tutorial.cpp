@@ -1,4 +1,5 @@
 #include "Tutorial.h"
+#include "Anchors.h"
 #include "TutorialDemo.h"
 
 void Tutorial::start() {
@@ -23,6 +24,8 @@ std::string Tutorial::stepName(Step s) {
 	case MOVE_JOINED: return "Moverse unidos";
 	case SEPARATE: return "Separarse";
 	case EXPLORE: return "Exploración libre";
+	case DEMO_ANCLA: return "Ejemplo Modo ancla";
+	case PRACTICE_ANCLA: return "Práctica Modo ancla";
 	case DEMO_ENSAMBLAJE: return "Ejemplo Ensamblaje";
 	case PRACTICE_ENSAMBLAJE: return "Práctica Ensamblaje";
 	case DEMO_RESONANCIA: return "Ejemplo Resonancia";
@@ -56,11 +59,15 @@ void Tutorial::enterStep(Step s) {
 	} else if (isPractice(s)) {
 		practiceRound = 0;
 		startPractice();
+	} else if (s == PRACTICE_ANCLA) {
+		anchorTask = 0;
+		anchorHold = 0;
 	}
 	// Botón "Siguiente" abajo al centro, entre las anclas
 	float bw = cm(7.0f), bh = cm(2.2f);
 	nextRect.set(cx - bw * 0.5f, ofGetHeight() - cm(0.5f) - bh, bw, bh);
 	fingerAwaySec = 0; // un dedo que estaba encima (o acaba de soltar "Practicar") no cuenta
+	nextShownSec = 0;
 	nextRequested = false;
 }
 
@@ -79,11 +86,12 @@ void Tutorial::startPractice() {
 
 std::string Tutorial::nextLabel() const {
 	if (isDemo(step)) return "Practicar";
+	if (step == PRACTICE_ANCLA) return "Siguiente";
 	return step == PRACTICE_MAREA ? "Terminar" : "Siguiente juego";
 }
 
 bool Tutorial::click(float x, float y) {
-	if (finished || !(isDemo(step) || isPractice(step)) || !nextRect.inside(x, y)) return false;
+	if (finished || !hasNextButton() || !nextRect.inside(x, y)) return false;
 	nextRequested = true;
 	return true;
 }
@@ -175,6 +183,8 @@ void Tutorial::update(float dt, const TokenTracker & tracker) {
 		if (readyHold >= t.readySec) completeStep();
 		return;
 	}
+	case DEMO_ANCLA:
+	case PRACTICE_ANCLA:
 	case DEMO_ENSAMBLAJE:
 	case DEMO_RESONANCIA:
 	case DEMO_MAREA:
@@ -187,12 +197,36 @@ void Tutorial::update(float dt, const TokenTracker & tracker) {
 			g->update(dt, tracker);
 			if (g->isFinished()) startPractice(); // otra figura / ronda, hasta que decidan seguir
 		}
+		if (step == PRACTICE_ANCLA && anchorTask < anchorTaskCount) {
+			// Tareas en orden; cada una se cumple al sostenerla un momento. `tracker` ya excluye
+			// los tokens sin ancla, así que un token "apagado" no aparece en él.
+			int touched = (int)anchorsActive.size();
+			bool pair = false;
+			for (auto & g : tracker.getGroups())
+				if (g.isJoined()) pair = true;
+			bool ok = anchorTask == 0 ? touched >= 2 && tokens.size() >= 2 // ambas anclas y ambos tokens
+				: anchorTask == 1     ? touched == 1 // una persona suelta su ancla
+				: anchorTask == 2     ? touched >= 2 && tokens.size() >= 2 // la vuelve a tocar
+									  : pair; // unidos (solo cuenta con las dos anclas)
+			anchorHold = ok ? anchorHold + dt : 0;
+			if (anchorHold >= (anchorTask == 1 ? 0.5f : t.holdSec)) {
+				static const char * names[] = { "Tocar ambas anclas", "Soltar un ancla", "Volver a tocarla", "Unirse con ambas anclas" };
+				event("anchor_task", names[anchorTask]);
+				anchorTask++;
+				anchorHold = 0;
+				fingerAwaySec = 0;
+				nextShownSec = 0;
+			}
+			nextRequested = false;
+			return; // el botón aparece al terminar la lista
+		}
+		nextShownSec += dt;
 		// El botón recién aparecido no responde durante nextCooldownSec (está en el mismo lugar
 		// que el anterior), y un toque solo cuenta si el dedo estuvo fuera al menos tapGapSec.
 		bool fingerIn = false;
 		for (auto & f : tracker.getFingers())
 			if (nextRect.inside(f.x, f.y)) fingerIn = true;
-		bool armed = stepTime >= t.nextCooldownSec;
+		bool armed = nextShownSec >= t.nextCooldownSec;
 		bool tapped = fingerIn && armed && fingerAwaySec >= t.tapGapSec;
 		fingerAwaySec = fingerIn ? 0 : fingerAwaySec + dt;
 		if (!armed) nextRequested = false; // un clic durante la espera tampoco cuenta
@@ -248,9 +282,11 @@ std::string Tutorial::stepText(const TokenTracker & tracker) const {
 	case MOVE_JOINED: return "Sin separarse, lleven los tokens unidos al círculo";
 	case SEPARATE: return "Ahora sepárense";
 	case EXPLORE: return "Exploren libremente: muévanse, únanse y sepárense";
+	case DEMO_ANCLA: return "Modo ancla: cada token necesita que alguien toque su ancla";
+	case PRACTICE_ANCLA: return anchorTask < anchorTaskCount ? anchorTaskText(anchorTask) : "¡Listo! Toquen «Siguiente» con un dedo";
 	case DEMO_ENSAMBLAJE:
 	case DEMO_RESONANCIA:
-	case DEMO_MAREA: return TutorialDemo::title(TutorialDemo::Game(gameOf(step)));
+	case DEMO_MAREA: return TutorialDemo::title(gameOf(step));
 	default: return "";
 	}
 }
@@ -282,7 +318,7 @@ void Tutorial::draw(const TokenTracker & tracker) {
 		practiceGame()->draw(tracker);
 		ofPushStyle();
 		ofSetColor(Ui::neutral);
-		Ui::text("Práctica · " + TutorialDemo::title(TutorialDemo::Game(gameOf(step))) + " · no cuenta para el juego", cx,
+		Ui::text("Práctica · " + TutorialDemo::title(gameOf(step)) + " · no cuenta para el juego", cx,
 			nextRect.y - cm(0.8f), 0);
 		for (auto & tk : tracker.getTokens()) {
 			if (tracker.isActive(tk)) continue;
@@ -305,7 +341,8 @@ void Tutorial::draw(const TokenTracker & tracker) {
 	}
 	ofSetColor(Ui::neutral);
 	std::string counter = step == EXPLORE ? "Exploración libre"
-		: isDemo(step)                     ? "Así se juega · juego " + ofToString(gameOf(step) + 1) + " de " + ofToString(demoSteps)
+		: step == DEMO_ANCLA || step == PRACTICE_ANCLA ? std::string("Antes de jugar · modo ancla")
+		: isDemo(step)                     ? "Así se juega · juego " + ofToString((int)gameOf(step) + 1) + " de " + ofToString(demoSteps)
 										   : "Paso " + ofToString(step + 1) + " de " + ofToString(guidedSteps);
 	Ui::text(counter, cx, cm(2.1f), 0);
 	ofSetColor(255);
@@ -320,6 +357,8 @@ void Tutorial::draw(const TokenTracker & tracker) {
 	if (step == PLACE && tokens.size() == 1) hint = "Falta un token";
 	if (step == MOVE_JOINED && !joined) hint = "Primero vuelvan a unirse";
 	if (isDemo(step)) hint = "Así se juega separados y unidos. Cuando terminen de mirar, toquen «Practicar» con un dedo";
+	if (step == DEMO_ANCLA) hint = "Miren qué pasa con el ancla tocada y suelta. Luego toquen «Practicar» con un dedo";
+	if (step == PRACTICE_ANCLA && anchorTask < anchorTaskCount) hint = "A: ancla abajo a la izquierda · B: ancla abajo a la derecha";
 	if (step == EXPLORE) {
 		if (readyCovered[0] != readyCovered[1])
 			hint = "Esperando a la otra persona";
@@ -370,12 +409,13 @@ void Tutorial::draw(const TokenTracker & tracker) {
 	if (isDemo(step)) {
 		float w = ofGetWidth() * 0.42f, gap = ofGetWidth() * 0.04f;
 		float top = cm(5.5f), h = cm(15.5f);
-		auto game = TutorialDemo::Game(gameOf(step));
+		auto game = gameOf(step);
 		TutorialDemo::drawPanel(game, false, ofRectangle(cx - gap * 0.5f - w, top, w, h), stepTime);
 		TutorialDemo::drawPanel(game, true, ofRectangle(cx + gap * 0.5f, top, w, h), stepTime);
 	}
 
-	if (isDemo(step)) drawNextButton();
+	if (step == PRACTICE_ANCLA) drawAnchorPractice(tracker);
+	if (hasNextButton()) drawNextButton();
 
 	// Destello al completar un paso
 	float k = (now - completedAt) / 1.0f;
@@ -388,11 +428,67 @@ void Tutorial::draw(const TokenTracker & tracker) {
 	drawTokens(tracker);
 }
 
+std::string Tutorial::anchorTaskText(int i) {
+	switch (i) {
+	case 0: return "Cada uno toque su ancla y ponga su token sobre la pantalla";
+	case 1: return "Ahora una persona suelte su ancla: su token se apaga";
+	case 2: return "Vuelva a tocarla: el token se enciende";
+	default: return "Con las dos anclas tocadas, encajen los tokens";
+	}
+}
+
+// Práctica del modo ancla: lista de tareas al centro y las anclas resaltadas.
+void Tutorial::drawAnchorPractice(const TokenTracker & tracker) const {
+	float cx = ofGetWidth() * 0.5f;
+	float t = ofGetElapsedTimef();
+	ofPushStyle();
+	// Lista de tareas: hecha (verde), actual (blanca, con su avance), pendiente (gris)
+	float y0 = ofGetHeight() * 0.36f, dy = cm(1.6f), x = cx - cm(11.0f);
+	for (int i = 0; i < anchorTaskCount; ++i) {
+		glm::vec2 dot(x, y0 + i * dy);
+		bool done = i < anchorTask, current = i == anchorTask;
+		ofColor c = done ? Ui::accentJoined : current ? ofColor(255) : Ui::neutral;
+		ofSetColor(c);
+		if (done) {
+			ofFill();
+			ofDrawCircle(dot, cm(0.35f));
+		} else {
+			ofNoFill();
+			ofSetLineWidth(2);
+			ofDrawCircle(dot, cm(0.35f));
+			ofFill();
+			if (current && anchorHold > 0) {
+				float need = i == 1 ? 0.5f : settings().tutorial.holdSec;
+				Ui::ring(dot, cm(0.35f), anchorHold / need, 4);
+			}
+		}
+		std::string s = anchorTaskText(i);
+		float w = Ui::textWidth(s, 0);
+		Ui::text(s, x + cm(0.9f) + w * 0.5f, dot.y, 0);
+	}
+	// Anclas resaltadas, con su nombre
+	if (anchorsOn) {
+		for (auto & z : Anchors::layout()) {
+			float pulse = 0.5f + 0.5f * sin(t * 3.0f);
+			bool on = anchorsActive.count(z.label) > 0;
+			ofNoFill();
+			ofSetLineWidth(3);
+			ofSetColor(on ? Ui::accentJoined : Ui::accent, 120 + 120 * pulse);
+			ofDrawCircle(z.center, z.radius + cm(0.8f) + cm(0.4f) * pulse);
+			ofFill();
+			ofSetColor(on ? Ui::accentJoined : Ui::accent);
+			Ui::text(std::string("Ancla ") + z.label + (on ? " · tocada" : " · suelta"), z.center.x,
+				z.center.y - z.radius - cm(2.0f), 0);
+		}
+	}
+	ofPopStyle();
+}
+
 void Tutorial::drawNextButton() const {
 	ofPushStyle();
 	// Mientras no responde (recién aparecido), se ve atenuado y sin pulso.
 	float cool = std::max(0.01f, settings().tutorial.nextCooldownSec);
-	float on = ofClamp(stepTime / cool, 0, 1);
+	float on = ofClamp(nextShownSec / cool, 0, 1);
 	float a = 0.3f + 0.7f * on * on;
 	float pulse = on >= 1 ? 0.5f + 0.5f * sin(ofGetElapsedTimef() * 3.0f) : 0.0f;
 	ofFill();
@@ -442,6 +538,8 @@ std::vector<std::string> Tutorial::instructions() const {
 		"  5. Separarse.",
 		"Exploracion libre: estela de cada token (amarilla sola, verde unidos).",
 		"La exploracion termina cuando cada uno deja su token sobre \"Listo\" a la vez (" + num(t.readySec) + " s).",
+		"Modo ancla (lo enciende si estaba apagado): ejemplo ancla tocada / suelta y practica",
+		"  guiada: tocar ambas anclas, soltar una, volver a tocarla, unirse con ambas tocadas.",
 		"Por cada juego: ejemplo animado en bucle, separados (izquierda, amarillo) y unidos",
 		"  (derecha, verde); luego una practica con el juego real que no cuenta (figuras de",
 		"  Ensamblaje, rondas de Resonancia, rondas de " + num(t.practiceMareaSec) + " s de Marea, que se repiten).",

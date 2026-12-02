@@ -109,6 +109,8 @@ void Session::onGame(GameEventArgs & e) {
 		event = "Punto disuelto";
 	} else if (e.name == "step_completed") {
 		event = "Paso completado: " + e.detail; // Tutorial
+	} else if (e.name == "anchor_task") {
+		event = "Tarea modo ancla: " + e.detail; // Tutorial, práctica del modo ancla
 	} else if (e.name == "step_skipped") {
 		event = "Paso saltado: " + e.detail; // Tutorial (el investigador lo saltó)
 	} else if (e.name == "phase_start") {

@@ -135,6 +135,12 @@ void ofApp::update() {
 			if (auto * t = dynamic_cast<Tutorial *>(games[currentGame].get())) t->skipStep();
 			launch.skipSteps--;
 		}
+		if (auto * t = dynamic_cast<Tutorial *>(games[currentGame].get())) {
+			// El paso del modo ancla del tutorial lo necesita encendido: si está apagado, se enciende
+			// (queda en el registro como «Modo ancla encendido»).
+			if (t->needsAnchorMode() && !anchors.enabled()) anchors.toggle();
+			t->setAnchors(anchors.enabled(), anchors.activeLabels());
+		}
 		games[currentGame]->update(dt, tracker.forGames()); // sin los tokens inactivos (modo ancla)
 		if (games[currentGame]->isFinished()) {
 			state = APP_RESULTS;

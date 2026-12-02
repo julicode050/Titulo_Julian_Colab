@@ -3,8 +3,10 @@
 #include "Marea.h"
 #include "Minigame.h"
 #include "Resonancia.h"
+#include "TutorialDemo.h"
 #include <deque>
 #include <map>
+#include <set>
 
 // Tutorial "Conoce tu token": primer paso del modo testeo, antes de los tres juegos.
 // Pasos guiados que avanzan solos cuando la pareja cumple cada uno (poner los tokens, moverlos,
@@ -29,14 +31,35 @@ public:
 	// Clic del investigador sobre el botón "Siguiente" de un ejemplo o práctica. true si lo tocó.
 	bool click(float x, float y);
 
+	// Modo ancla: ofApp informa cada frame qué anclas están tocadas. En el paso del modo ancla el
+	// tutorial pide encenderlo (needsAnchorMode) si estaba apagado.
+	void setAnchors(bool enabled, const std::set<std::string> & active) {
+		anchorsOn = enabled;
+		anchorsActive = active;
+	}
+	bool needsAnchorMode() const { return !finished && (step == DEMO_ANCLA || step == PRACTICE_ANCLA); }
+
 private:
 	enum Step { PLACE, MOVE, JOIN, MOVE_JOINED, SEPARATE, EXPLORE,
+		DEMO_ANCLA, PRACTICE_ANCLA, // modo ancla: ejemplo y práctica guiada (antes de los juegos)
 		DEMO_ENSAMBLAJE, PRACTICE_ENSAMBLAJE, DEMO_RESONANCIA, PRACTICE_RESONANCIA, DEMO_MAREA, PRACTICE_MAREA, DONE };
 	static constexpr int guidedSteps = 5; // pasos antes de la exploración libre
-	static constexpr int demoSteps = 3; // ejemplos animados (cada uno seguido de su práctica)
-	static bool isDemo(Step s) { return s == DEMO_ENSAMBLAJE || s == DEMO_RESONANCIA || s == DEMO_MAREA; }
+	static constexpr int demoSteps = 3; // juegos con ejemplo animado y práctica
+	static bool isDemo(Step s) { return s == DEMO_ANCLA || s == DEMO_ENSAMBLAJE || s == DEMO_RESONANCIA || s == DEMO_MAREA; }
+	// Prácticas con un juego real (la del modo ancla es una lista de tareas, aparte)
 	static bool isPractice(Step s) { return s == PRACTICE_ENSAMBLAJE || s == PRACTICE_RESONANCIA || s == PRACTICE_MAREA; }
-	static int gameOf(Step s) { return (s - DEMO_ENSAMBLAJE) / 2; } // 0 Ensamblaje, 1 Resonancia, 2 Marea
+	static TutorialDemo::Game gameOf(Step s) {
+		switch (s) {
+		case DEMO_ANCLA:
+		case PRACTICE_ANCLA: return TutorialDemo::ANCLA;
+		case DEMO_ENSAMBLAJE:
+		case PRACTICE_ENSAMBLAJE: return TutorialDemo::ENSAMBLAJE;
+		case DEMO_RESONANCIA:
+		case PRACTICE_RESONANCIA: return TutorialDemo::RESONANCIA;
+		default: return TutorialDemo::MAREA;
+		}
+	}
+	bool hasNextButton() const { return isDemo(step) || isPractice(step) || (step == PRACTICE_ANCLA && anchorTask >= anchorTaskCount); }
 	Minigame * practiceGame();
 
 	struct Target {
@@ -78,11 +101,21 @@ private:
 	// Un toque cuenta solo si el dedo estuvo fuera del botón un rato antes: un contacto que
 	// parpadea (se pierde un frame y vuelve) no es un toque nuevo.
 	float fingerAwaySec = 0;
+	float nextShownSec = 0; // desde cuándo se ve el botón (para la espera inicial)
 	bool nextRequested = false;
 	int practiceRound = 0; // la práctica se repite (con otra variante) hasta tocar "Siguiente"
 	std::string nextLabel() const;
 	void startPractice();
 	void drawNextButton() const;
+
+	// Práctica del modo ancla: lista de tareas que se cumplen en orden
+	static constexpr int anchorTaskCount = 4;
+	static std::string anchorTaskText(int i);
+	void drawAnchorPractice(const TokenTracker & tracker) const;
+	int anchorTask = 0;
+	float anchorHold = 0;
+	bool anchorsOn = false;
+	std::set<std::string> anchorsActive;
 
 	// Juegos reales para las prácticas
 	Ensamblaje ensamblaje;
