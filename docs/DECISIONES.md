@@ -563,3 +563,8 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Motivo:** primera sesión con una pareja externa; Julián pidió que la cargara Claude. Ordenar por tiempo sigue la limitación conocida de las separaciones con fecha retroactiva.
 **Verificación:** las 13.143 fórmulas quedaron iguales; respaldo previo en el Escritorio (`Planilla_analisis_sesiones_respaldo_antes_PACITA01.xlsx`). Los resultados se calculan al abrir la planilla en Excel.
 **Commit:** (sin cambios de código; esta entrada)
+
+### 2026-12-02 · PACITA01: datos de la sesión e impresiones
+**Decisión:** en Sesiones, consentimiento «Sí» (firmado) y cámaras «1 cenital». Las impresiones de Julián se registran en **Afinidad** (A5–A7, fuente «Observación libre»): las participantes valoraron el tutorial; fueron captando las mecánicas a medida que avanzaban los juegos; muchas veces eligieron estar por separado, y se unían y separaban cada vez que hacía falta.
+**Motivo:** datos que Julián entregó después del testeo. Que la pareja elija separarse con frecuencia es relevante para la hipótesis: el encaje funciona como opción, no como obligación (el registro muestra 40 uniones en el Híbrido).
+**Commit:** (esta entrada)
