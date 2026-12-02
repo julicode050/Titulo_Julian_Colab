@@ -542,3 +542,4 @@ Los 15 clips son **sintetizados** (campanitas, barridos y ruido filtrado) con `t
 **Motivo:** pedido de Julián: las prácticas se repetían hasta tocar el botón y el tutorial podía no terminar nunca, sobre todo en Resonancia y Marea.
 **Reemplaza a:** «las prácticas se repiten con otra variante hasta tocar el botón» (02-12).
 **Prueba (02-12, rondas acortadas a 4 s):** la práctica de Resonancia terminó sola a los 4,2 s, el ejemplo de Marea esperó el toque y la práctica de Marea terminó sola 4 s después, cerrando el tutorial.
+**Commit:** `2010bfa`
