@@ -607,6 +607,6 @@ Julián reporta **mucho parpadeo de los pads** en esta sesión: parte de las 48 
 **Commit:** (esta entrada)
 
 ### 2026-12-03 · EX04: consentimiento; persona A pasa a «ONE»
-**Decisión:** en Sesiones (fila 8), consentimiento «Sí» y el código de la persona A cambia de «CAR» a **«ONE»**.
+**Decisión:** en Sesiones (fila 8), consentimiento «Sí», cámara «1 cenital», y el código de la persona A cambia de «CAR» a **«ONE»**.
 **Motivo:** «CAR» ya era la persona B de EX02 y es otra persona; un código distinto evita confundirlas en el análisis.
 **Commit:** (esta entrada)
