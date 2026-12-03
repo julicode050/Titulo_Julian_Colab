@@ -600,3 +600,8 @@ Julián reporta **mucho parpadeo de los pads** en esta sesión: parte de las 48 
 **Reemplaza a:** «sin parpadeo; se quitan las 14 marcas» (03-12, entrada anterior).
 **Motivo:** con duda, el video decide; el mismo criterio en todas las sesiones permite compararlas.
 **Commit:** (esta entrada)
+
+### 2026-12-03 · Cuarto testeo (EX04) cargado en la planilla
+**Decisión:** el CSV `EX04_2026-12-03_18-11-41.csv` (Tutorial y Modo híbrido completo; 181 eventos, 38 uniones y 37 separaciones) se agrega a **Registro** (filas 663–843), ordenado por `t (s)`. En **Sesiones** (fila 8): persona A «CAR», persona B «POL», ambos diestros, orden «Tutorial → Híbrido»; consentimiento y cámara en blanco hasta que Julián los confirme. En **Afinidad** (A16–A18), las impresiones de Julián: se apoyaron más en la comunicación no verbal y en la **fricción material** (encajados, cuando uno se mueve el otro también se mueve, o recibe ese feedback mecánico); les gustó y lo pasaron bien. Con el mismo criterio que en EX02 y EX03, se marcan 7 separaciones como «Posible separación falsa».
+**Motivo:** pedido de Julián. La fricción material como canal de coordinación es un hallazgo directo sobre el token: el encaje físico transmite el movimiento del otro sin palabras.
+**Commit:** (esta entrada)
