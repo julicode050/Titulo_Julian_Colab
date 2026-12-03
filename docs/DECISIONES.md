@@ -579,3 +579,8 @@ Julián reporta **mucho parpadeo de los pads** en esta sesión: parte de las 48 
 **Decisión:** el código de la primera pareja externa cambia de «PACITA01» a **«EX01»**, en línea con «EX02». Se cambió en la planilla (Registro, Sesiones y Afinidad: 276 celdas), en los dos CSV de la sesión (contenido y nombre: `EX01_2026-12-02_15-20-31.csv` y `_tokens.csv`; los originales quedaron en la Papelera) y en este registro y en `PENDING.md`.
 **Motivo:** pedido de Julián: un código uniforme para los experimentos (EX01, EX02…).
 **Commit:** (esta entrada)
+
+### 2026-12-03 · Se quita el framework AGL del enlazado de openFrameworks
+**Decisión:** en `libs/openFrameworksCompiled/project/osx/config.osx.default.mk` (fuera del repositorio, en la instalación de openFrameworks) se comenta la línea `PLATFORM_FRAMEWORKS += AGL`.
+**Motivo:** después de actualizar macOS/Xcode (SDK 27.2), `make` fallaba al enlazar con `ld: framework 'AGL' not found`. Apple eliminó AGL, un framework de OpenGL antiguo, y ni openFrameworks 0.12.1 ni el prototipo lo usan. Si se reinstala openFrameworks o se compila en otro computador con el SDK nuevo, hay que repetir el cambio.
+**Commit:** (esta entrada)
