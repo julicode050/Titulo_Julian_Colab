@@ -584,3 +584,8 @@ Julián reporta **mucho parpadeo de los pads** en esta sesión: parte de las 48 
 **Decisión:** en `libs/openFrameworksCompiled/project/osx/config.osx.default.mk` (fuera del repositorio, en la instalación de openFrameworks) se comenta la línea `PLATFORM_FRAMEWORKS += AGL`.
 **Motivo:** después de actualizar macOS/Xcode (SDK 27.2), `make` fallaba al enlazar con `ld: framework 'AGL' not found`. Apple eliminó AGL, un framework de OpenGL antiguo, y ni openFrameworks 0.12.1 ni el prototipo lo usan. Si se reinstala openFrameworks o se compila en otro computador con el SDK nuevo, hay que repetir el cambio.
 **Commit:** (esta entrada)
+
+### 2026-12-03 · Tercer testeo (EX03) cargado en la planilla
+**Decisión:** la sesión se jugó con el código «EX3» y se renombra a **«EX03»** para seguir la serie (CSV y `_tokens.csv` renombrados y corregidos por dentro; los originales quedaron en la Papelera). Un arranque vacío de las 17:36 con el mismo código no se carga. El CSV (Tutorial y Modo híbrido completo; 188 eventos, 38 uniones y 37 separaciones) se agrega a **Registro** (filas 475–662), ordenado por `t (s)`. En **Sesiones** (fila 7): persona A «DOM», persona B «VIC», ambos diestros, orden «Tutorial → Híbrido»; consentimiento y cámara quedan en blanco hasta que Julián los confirme. Con el mismo criterio que en EX02, se marcan en la columna Nota las 14 separaciones seguidas de una nueva unión en ≤ 1 s, como «Posible separación falsa», para revisarlas con el video.
+**Motivo:** pedido de Julián. Aplicar el mismo criterio a todas las sesiones permite comparar; no se borra ningún dato.
+**Commit:** (esta entrada)
