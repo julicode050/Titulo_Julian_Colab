@@ -610,3 +610,8 @@ Julián reporta **mucho parpadeo de los pads** en esta sesión: parte de las 48 
 **Decisión:** en Sesiones (fila 8), consentimiento «Sí», cámara «1 cenital», y el código de la persona A cambia de «CAR» a **«ONE»**.
 **Motivo:** «CAR» ya era la persona B de EX02 y es otra persona; un código distinto evita confundirlas en el análisis.
 **Commit:** (esta entrada)
+
+### 2026-12-03 · Fin de las sesiones: cuatro parejas
+**Decisión:** no se harán más sesiones. El estudio queda con **cuatro parejas** (EX01–EX04), todas con Tutorial y Modo híbrido. El siguiente paso es el análisis del video: tipo de unión, separaciones marcadas, Estados, Episodios y Entrevistas. Con esto, el Modo testeo no se usó con participantes.
+**Motivo:** decisión de Julián al cerrar el 03-12.
+**Commit:** (esta entrada)

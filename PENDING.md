@@ -4,6 +4,8 @@ Open commitments and the rules still to review while testing. Tick items off as 
 
 **Cleaned 2026-12-01:** finished items and outdated rules were removed. The full previous version is in Git (commit `3bf280d`), and every decision with its reason is in [docs/DECISIONES.md](docs/DECISIONES.md).
 
+**State on 2026-12-03 (end of day):** four external tests loaded (EX01–EX04), all Tutorial + Modo híbrido. Flickering much lower after cleaning the pads. No code changes; openFrameworks needed AGL removed from linking after the macOS/Xcode update (outside the repo). Report: [docs/reportes/2026-12-03.md](docs/reportes/2026-12-03.md).
+
 **State on 2026-12-02 (end of day):** first two external tests done (EX01: FER and PAC; EX02: REN and CAR), both Tutorial + Modo híbrido, both loaded in the analysis sheet. EX02 had heavy pad flickering (false separations marked). `testeo` merged into `main` at Julián's request. Report: [docs/reportes/2026-12-02.md](docs/reportes/2026-12-02.md).
 
 **State on 2026-12-01 (end of day):** branch `testeo` has the tutorial (guided steps, exploration, an example and a practice per game, advancing by finger tap), the Modo híbrido, sound, and Marea with up to 5 points. Julián tried all of it at the table; impressions not recorded yet. Report: [docs/reportes/2026-12-01-final.md](docs/reportes/2026-12-01-final.md).
@@ -32,6 +34,7 @@ Open commitments and the rules still to review while testing. Tick items off as 
 - [x] Check that the **clock** (top-right, 7.5 × 2.3 cm; pair code now small above the time, 2026-12-01) and the **score** (top-centre, Resonancia and Marea) don't cover nodes or points near the top edge. *Claude, 2026-12-01: checked in the code. Resonancia was already safe; Marea points and Ensamblaje piece tips could reach under the clock/score and now stay below that strip. Only a quick look at the table is left.* **OK at the table (Julián, 2026-12-02).**
 - [ ] **Thesis, spec 3.3:** rewrite it. With modo ancla on, the software (not the token's shape) prevents one-person use; the physical interlock sustains codependence.
 
+- [x] **Decide how many more pairs.** Decided 2026-12-03: no more; the study has 4 pairs (EX01–EX04, all in Modo híbrido). **Next: video analysis.**
 - [ ] **Run it on the Windows laptop** (2026-12-02): follow [docs/GUIA_WINDOWS.md](docs/GUIA_WINDOWS.md). Bring `ofxTuio` on a USB stick (not in Git) and note which TUIO bridge the Mac uses. Tell Claude about any build errors and whether touches arrive as mouse clicks.
 
 ## 2. Tell Claude after testing
@@ -75,7 +78,7 @@ All values are in `bin/data/settings.json` and can be changed without recompilin
 ## 5. Documentation
 - [ ] More bodystorming, and **photos for the final report**.
 - [x] Claude: update [docs/TOKENS.md](docs/TOKENS.md) with the fabricated geometry (done 2026-12-01, version 2).
-- [ ] Claude: progress report when Julián asks. *Last: [docs/reportes/2026-12-02.md](docs/reportes/2026-12-02.md).*
+- [ ] Claude: progress report when Julián asks. *Last: [docs/reportes/2026-12-03.md](docs/reportes/2026-12-03.md).*
 
 ## 6. Later / ideas
 - [x] 💡 **Participant's idea (two-person test, 2026-12-01):** a single minigame that goes through stages and mixes the three mechanics. **Implemented 2026-12-01 as «Modo híbrido»** (branch `testeo`, menu «Sesión completa», key 5). See section 1 to try it.
