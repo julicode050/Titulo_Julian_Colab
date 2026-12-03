@@ -594,3 +594,9 @@ Julián reporta **mucho parpadeo de los pads** en esta sesión: parte de las 48 
 **Decisión:** en **Afinidad** (A11–A15, «Observación libre») se registran las impresiones de Julián: les pareció divertido; eran amigos de antes y tuvieron buena comunicación; se coordinaron y cada uno dirigía en momentos con «acá» o «allá»; entendieron la diferencia entre estar separados y unidos, y eligieron según cuál daba más puntaje. **No hubo parpadeo**: Julián limpió los pads antes de la sesión. Por eso se quitan las 14 marcas de «Posible separación falsa» de EX03: sin parpadeo, las separaciones breves se tratan como reales (cambios de estrategia rápidos).
 **Motivo:** la marca dependía de que hubiera parpadeo. Que la limpieza lo haya evitado sugiere que la suciedad de los pads causó el parpadeo de EX02; limpiarlos pasa a ser parte de la preparación de cada sesión. La elección de ruta según el puntaje es relevante para la hipótesis: la pareja trata el encaje como una opción estratégica.
 **Commit:** (esta entrada)
+
+### 2026-12-03 · EX03: consentimiento, cámara y marcas de separación repuestas
+**Decisión:** en Sesiones (fila 7), consentimiento «Sí» y cámara «1 cenital». Julián precisa que **puede haber habido algo de parpadeo** que no vio, aunque mucho menos que en EX02. Por eso se reponen las 14 marcas de «Posible separación falsa» de EX03 (mismo criterio: separación seguida de una nueva unión en ≤ 1 s), y la observación de Afinidad A15 dice «mucho menos parpadeo» en vez de «sin parpadeo».
+**Reemplaza a:** «sin parpadeo; se quitan las 14 marcas» (03-12, entrada anterior).
+**Motivo:** con duda, el video decide; el mismo criterio en todas las sesiones permite compararlas.
+**Commit:** (esta entrada)
